@@ -1635,7 +1635,10 @@
           </div>
 
           <div id="cf-result" class="hidden flip-in soft-scroll" style="flex:1; min-height:0; overflow-y:auto; border-radius:24px; padding:16px 28px; background:#fff; border:5px solid #FBBF24; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:10px;">
-            <span id="cf-res-badge" style="padding:4px 20px; border-radius:999px; font-size:24px; font-weight:900;"></span>
+            <div style="display:flex; align-items:center; justify-content:center; gap:12px; flex-wrap:wrap;">
+              <span id="cf-res-badge" style="padding:4px 20px; border-radius:999px; font-size:24px; font-weight:900;"></span>
+              <span id="cf-res-theory" style="padding:4px 20px; border-radius:999px; background:#FEF3C7; color:#92400E; border:2px solid #F59E0B; font-size:24px; font-weight:900;"></span>
+            </div>
             <div id="cf-res-emoji" style="font-size:70px; line-height:1;"></div>
             <h4 id="cf-res-title" style="font-size:46px; font-weight:900; -webkit-text-stroke:0.65px currentColor; color:#000000; line-height:1.15;"></h4>
             <p id="cf-res-desc" style="font-size:33px; font-weight:900; -webkit-text-stroke:0.4px currentColor; color:#1E293B; max-width:1280px; line-height:1.35;"></p>
@@ -1726,108 +1729,137 @@
     });
 
     /* =========================================================================
-       1. 題庫資料（第一賽制 12 題、第二賽制 12 題、加碼除錯搶答賽 8 題）
+       1. 第一賽制題庫（12 題：簡單 4 題 $200 / 中等 4 題 $400 / 困難 4 題 $600）
        ========================================================================= */
     const ROUND1_QUESTIONS = [
-      // ★ 簡單 ($200) - 4 題
       {
-        id: 1, diff: 1, diffLabel: "★ 簡單", reward: 200,
-        keyword: "關懷倫理學代表人物",
-        question: "提倡關懷倫理學的學者是下列哪一位？",
+        id: 1, diff: 1, diffLabel: "★ 簡單", reward: 200, keyword: "提倡關懷倫理學",
+        question: "提倡「關懷倫理學」(Ethics of Care) 的代表學者是下列哪一位？",
         options: ["康德 (Kant)", "斯普朗格 (Spranger)", "諾丁絲 (Noddings)", "布伯 (Buber)"],
         answer: "C",
-        explanation: "關懷倫理學的代表學者為 Noddings（諾丁絲）與 Gilligan（姬莉根）。她們挑戰康德、皮亞傑、柯爾柏格偏重男性理性的「公正倫理學」，強調人際關係的關懷、責任與設身處地替人著想。"
+        explanation: "諾丁絲（Nel Noddings）是關懷倫理學的重要代表學者，主張道德教育的價值在於建立真誠的「關懷關係」，並提出身教楷模、對話、實踐、肯定四大方法。"
       },
       {
-        id: 2, diff: 1, diffLabel: "★ 簡單", reward: 200,
-        keyword: "康德倫理觀",
-        question: "下列何者為康德 (Kant) 的倫理觀？",
+        id: 2, diff: 1, diffLabel: "★ 簡單", reward: 200, keyword: "康德倫理觀",
+        question: "下列何者為康德 (I. Kant) 的倫理觀？",
         options: ["義務論", "效益論", "契約論", "正義論"],
         answer: "A",
-        explanation: "康德屬於「主內派／嚴格主義／義務論（道義論）」。康德主張道德憑藉行為動機與無條件的「無上命令」，人應依內在的「實踐理性」自律履行義務，而非追求外在功利結果。"
+        explanation: "康德是「義務論（嚴格主義／主內派）」的代表人物，主張道德判斷以行為背後的「動機與善的意志」為唯一標準，出於純正義務心而行善才具道德價值。"
       },
       {
-        id: 3, diff: 1, diffLabel: "★ 簡單", reward: 200,
-        keyword: "康德道德判斷標準",
-        question: "康德主張對於道德判斷應以何者為憑藉？",
-        options: ["動機", "結果", "行為", "目的"],
-        answer: "A",
-        explanation: "康德屬於「主內派／動機論」，認為只有「善的動機（善良意志）」可作為道德判斷的標準，行為結果易受外在條件影響，不能作為衡量道德價值的依據。"
-      },
-      {
-        id: 4, diff: 1, diffLabel: "★ 簡單", reward: 200,
-        keyword: "諾丁斯道德教育要素",
+        id: 3, diff: 1, diffLabel: "★ 簡單", reward: 200, keyword: "諾丁斯道德教育要素",
         question: "廖老師經常對學生說：「我知道你很努力要完成這份作業...」，類似的作法屬於 Nel Noddings 關懷倫理學中的哪一個道德教育要素？",
         options: ["對話", "肯定", "楷模", "實踐"],
         answer: "B",
-        explanation: "Noddings 提出關懷倫理四大道德教育方法：身教楷模（以身作則）、對話（傾聽）、練習實踐關懷（社區服務）、相互肯定（肯定對方背後最好的動機）。廖老師肯定學生努力的動機，正屬於「肯定」。"
-      },
-      // ★★ 中等 ($400) - 4 題
-      {
-        id: 5, diff: 2, diffLabel: "★★ 中等", reward: 400,
-        keyword: "中庸之道與德行",
-        question: "有一位教育哲學家主張德行的最高原則是中庸，例如適度的勇氣是「勇敢」，不足是「怯懦」，過度則是「魯莽」。這位哲學家是？",
-        options: ["伏爾泰", "洛克", "蘇格拉底", "亞里斯多德"],
-        answer: "D",
-        explanation: "亞里斯多德的「德行倫理學（幸福論）」主張人生以追求幸福或至善為目的，德行是後天習慣養成的傾向，且以「中庸之道」（在過與不及之間取合適位置）為主要特徵。"
+        explanation: "Noddings 的四大關懷德育要素為：身教楷模、對話、實踐、肯定。廖老師看見並肯定學生背後努力的良好動機，正是「肯定（相互肯定）」的體現。"
       },
       {
-        id: 6, diff: 2, diffLabel: "★★ 中等", reward: 400,
-        keyword: "彌爾效益論判斷對象",
+        id: 4, diff: 1, diffLabel: "★ 簡單", reward: 200, keyword: "人性本善代表",
+        question: "下列哪一組中外思想家皆主張「人性本善」？",
+        options: ["孟子與盧梭", "荀子與耶穌", "告子與康德", "揚雄與亞里斯多德"],
+        answer: "A",
+        explanation: "孟子主張人皆有仁義禮智四端之心，盧梭主張人生而自由善良，皆屬「性善說」。荀子屬「性惡說」、告子與康德屬「非善非惡說」、揚雄與亞里斯多德屬「亦善亦惡說」。"
+      },
+      {
+        id: 5, diff: 2, diffLabel: "★★ 中等", reward: 400, keyword: "彌爾道德判斷對象",
         question: "效益論者彌爾 (J. S. Mill) 主張行為之善惡，視其傾向於產生快樂或痛苦之程度為衡，因而他倡議的道德判斷對象為何？",
         options: ["行為動機", "行為結果", "行為者本身品格", "動機與結果銜接"],
         answer: "B",
-        explanation: "彌爾與邊沁同屬「主外派／效益論（功利主義／結果論）」，判斷行為善惡的標準在於「行為結果」是否增進最大多數人的最大幸福或減少痛苦。"
+        explanation: "彌爾屬於「主外派／效益論（結果論）」，判斷行為善惡的標準在於「行為結果」是否增進最大多數人的最大幸福，而非行為動機（康德）或品格（亞里斯多德）。"
       },
       {
-        id: 7, diff: 2, diffLabel: "★★ 中等", reward: 400,
-        keyword: "皮亞傑無律階段",
-        question: "依皮亞傑 (J. Piaget) 的道德認知發展論，「只要我喜歡有什麼不可以」的行為模式，是處於哪個道德發展階段？",
-        options: ["無律", "他律", "自律", "超我"],
-        answer: "A",
-        explanation: "皮亞傑將道德發展分為三期：①無律期（約5歲以下）：自我中心強、尚無規則概念；②他律期（5~8歲）：服從成人權威、依後果大小判斷；③自律期（8歲以上）：能依動機與意圖獨立判斷。"
-      },
-      {
-        id: 8, diff: 2, diffLabel: "★★ 中等", reward: 400,
-        keyword: "孟子四端之說",
-        question: "115 教檢新題：班級討論中小明因緊張表達不佳，同組同學卻冷眼旁觀。教師引導學生設身處地關懷與幫助他人，此契合孟子四端之說中的何者？",
-        options: ["惻隱之心", "羞惡之心", "辭讓之心", "是非之心"],
-        answer: "A",
-        explanation: "孟子主張性善論，人皆有四端之心：①惻隱之心（憐憫與關懷他人痛苦）→仁；②羞惡之心（對惡行感羞恥厭惡）→義；③辭讓之心（謙讓尊重）→禮；④是非之心（辨別善惡）→智。"
-      },
-      // ★★★ 困難 ($600) - 4 題
-      {
-        id: 9, diff: 3, diffLabel: "★★★ 困難", reward: 600,
-        keyword: "康德三大批判",
+        id: 6, diff: 2, diffLabel: "★★ 中等", reward: 400, keyword: "康德道德著作",
         question: "下列康德 (I. Kant) 的哪一本著作專注於探討道德問題，而成為倫理學的名著？",
         options: ["純粹理性批判", "實踐理性批判", "判斷力批判", "溝通行動理論"],
         answer: "B",
-        explanation: "康德三大批判分別對應真、善、美：《純粹理性批判》探討知識與真理（真）；《實踐理性批判》探討道德與自由意志（善）；《判斷力批判》探討審美與藝術（美）。《溝通行動理論》為哈伯瑪斯著作。"
+        explanation: "康德三大批判中：《純粹理性批判》探討知識（真）、《實踐理性批判》專注探討道德與義務律（善）、《判斷力批判》探討美學與審美（美）。"
       },
       {
-        id: 10, diff: 3, diffLabel: "★★★ 困難", reward: 600,
-        keyword: "倫理學分支",
-        question: "下列哪一種倫理學分支，目的在於探討道德的性質、道德言語與語句邏輯，以建立倫理學討論的基礎？",
+        id: 7, diff: 2, diffLabel: "★★ 中等", reward: 400, keyword: "中庸之道與德行",
+        question: "有位教育哲學家主張德行的最高原則是「中庸」，例如適度的勇氣是勇敢，不足是怯懦、過度是魯莽。這位哲學家是？",
+        options: ["伏爾泰", "洛克", "蘇格拉底", "亞里斯多德"],
+        answer: "D",
+        explanation: "亞里斯多德（Aristotle）在德行倫理學中主張「中庸之道」，認為德行是介於「過度」與「不及」之間的合適狀態，須透過日常實踐與習慣養成。"
+      },
+      {
+        id: 8, diff: 2, diffLabel: "★★ 中等", reward: 400, keyword: "孟子四端說",
+        question: "115 教檢新題：小明因緊張表達不佳，同組卻冷眼旁觀；教師引導學生設身處地為他人著想並給予關懷幫助，此契合孟子四端之說中的何者？",
+        options: ["惻隱之心", "羞惡之心", "辭讓之心", "是非之心"],
+        answer: "A",
+        explanation: "孟子四端分別為：惻隱之心（仁，對他人痛苦不幸產生憐憫與關懷）、羞惡之心（義）、辭讓之心（禮）、是非之心（智）。引導學生關懷與幫助他人即「惻隱之心」。"
+      },
+      {
+        id: 9, diff: 3, diffLabel: "★★★ 困難", reward: 600, keyword: "後設倫理學",
+        question: "下列哪一種倫理學分支，目的在於探討道德的性質、道德語言的意義與邏輯關係，以建立倫理學討論的基礎？",
         options: ["規範倫理學", "後設倫理學", "描述倫理學", "應用倫理學"],
         answer: "B",
-        explanation: "倫理學分為規範倫理學（德行論、效益論、義務論）與非規範倫理學；其中「後設倫理學」專注從語言與邏輯角度分析善惡概念、道德語句的意義與性質。"
+        explanation: "「後設倫理學」屬於非規範倫理學，專門從語言與邏輯角度分析善惡、道德判斷與道德語句的意義；規範倫理學（德行論、效益論、義務論）則探討行為對錯的原則。"
       },
       {
-        id: 11, diff: 3, diffLabel: "★★★ 困難", reward: 600,
-        keyword: "中西動機論與結果論",
-        question: "以下關於墨子、孟子、荀子、康德 (I. Kant)、彌爾 (J. S. Mill) 的道德論，哪一個選項是正確的？",
-        options: ["孟子和荀子都是動機論者", "彌爾和康德都是動機論者", "墨子和荀子都是結果論者", "孟子和康德都是結果論者"],
+        id: 10, diff: 3, diffLabel: "★★★ 困難", reward: 600, keyword: "動機論與結果論比較",
+        question: "以下關於墨子、孟子、荀子、康德、彌爾的道德論比較，哪一個選項是正確的？",
+        options: [
+          "孟子和荀子都是動機論者",
+          "彌爾和康德都是動機論者",
+          "墨子和荀子都是結果論者",
+          "孟子和康德都是結果論者"
+        ],
         answer: "C",
-        explanation: "動機論（主內派）代表為「康德、孟子」；結果論（主外派）代表為「彌爾、邊沁、荀子、墨子」。荀子重視後天禮法約束的結果，墨子主張兼愛交利，皆屬結果論者。"
+        explanation: "墨子講究兼愛交利、荀子主張透過後天禮法約束達成向善的結果，兩人皆屬「結果論（主外派）」；孟子（順從四端本心）與康德（善的意志）則屬「動機論（主內派）」。"
       },
       {
-        id: 12, diff: 3, diffLabel: "★★★ 困難", reward: 600,
-        keyword: "社會契約論",
-        question: "林老師表述：「道德乃是理性的人為了彼此的利益，在別人同樣也會遵循的前提之下，所採納的一套人我相待的規則。」此最接近哪一種道德理論？",
+        id: 11, diff: 3, diffLabel: "★★★ 困難", reward: 600, keyword: "社會契約論",
+        question: "林老師表述：「道德乃是理性的人為了彼此的利益，在別人同樣也會遵循的前提之下，所採納的一套人我相待的規則。」這最接近哪一種道德理論？",
         options: ["效益論", "心理利己論", "倫理利己論", "社會契約論"],
         answer: "D",
-        explanation: "「社會契約論」認為道德規範是理性個體在互利與彼此共同遵守的前提下，經由協議或契約所建立的行為規則，藉以保障個人權益並維持社會合作秩序。"
+        explanation: "「社會契約論」認為道德是理性個體在互利互惠、共同遵守的前提下所達成的一套社會約定與相處規則。"
+      },
+      {
+        id: 12, diff: 3, diffLabel: "★★★ 困難", reward: 600, keyword: "康德核心概念辨析",
+        question: "下列哪一項「不是」康德 (I. Kant) 倫理學中的核心概念？",
+        options: ["中庸", "義務", "目的王國", "自律 (autonomy)"],
+        answer: "A",
+        explanation: "「中庸」是亞里斯多德德行倫理學（以及儒家）的核心概念；康德義務論的核心概念則包含「義務心」、「目的王國」、「無上命令」與「意志自律」。"
       }
+    ];
+
+    /* =========================================================================
+       2. 機會卡（15張）與命運卡（15張）— 100% 結合教育倫理學理論
+       ========================================================================= */
+    const CHANCE_CARDS = [
+      { id: "c1",  theory: "諾丁斯・關懷倫理學（肯定）", emoji: "💗", title: "溫暖關懷與相互肯定", desc: "看見對方背後最好的動機並給予真誠肯定！直接獲得關懷金幣 +$300！" },
+      { id: "c2",  theory: "康德・義務論（主內派）", emoji: "⭐", title: "善的意志無敵加持", desc: "出於純正義務心而非自利而行善！本組「下一題答對」獲得獎金直接雙倍（2×）！" },
+      { id: "c3",  theory: "皮亞傑・道德認知發展論", emoji: "🍄", title: "邁向自律道德期", desc: "不再盲從權威，能從行為動機獨立判斷是非！直接獲得獎金 +$400！" },
+      { id: "c4",  theory: "亞里斯多德・德行倫理學", emoji: "⚖️", title: "實踐中庸之道", desc: "在過與不及之間取得最合宜的平衡！穩穩入帳金幣 +$250！" },
+      { id: "c5",  theory: "邊沁・效益論（主外派）", emoji: "🪙", title: "最大多數人的最大幸福", desc: "行為結果增進全體快樂總量！本組 +$200，全場其他 4 組同享 +$100！" },
+      { id: "c6",  theory: "孟子・性善論（四端說）", emoji: "🌱", title: "擴充惻隱之心", desc: "仁義禮智非由外鑠，推己及人關懷同儕！獲得品德獎學金 +$300！" },
+      { id: "c7",  theory: "康德・目的王國", emoji: "🏛️", title: "把人當作目的看待", desc: "尊重每位學生的主體價值，絕不工具化他人！獲得榮譽金幣 +$350！" },
+      { id: "c8",  theory: "社會契約論", emoji: "🤝", title: "理性互利契約", desc: "在彼此共同遵守規範的前提下共創雙贏！本組 +$250，且下一題答對雙倍 ⭐！" },
+      { id: "c9",  theory: "柯爾柏格・道德討論法", emoji: "🎓", title: "「加一原則」認知躍升", desc: "透過兩難思辨提升至更高一階道德判斷！立刻獲得智慧金幣 +$300！" },
+      { id: "c10", theory: "奧姆森・超義務道德", emoji: "✨", title: "共榮道德的楷模行動", desc: "展現超越義務要求的利他與奉獻精神！獲得典範楷模大獎 +$350！" },
+      { id: "c11", theory: "亞里斯多德・幸福論", emoji: "💎", title: "實踐德行達至最高善", desc: "在日常生活中持續養成良好習慣，邁向幸福人生！獲得 +$500 超級大獎！" },
+      { id: "c12", theory: "教育正義・補償性正義（仁慈模式）", emoji: "🛡️", title: "補償性正義資源挹注", desc: "對弱勢給予額外補償！從第一名獲得 $150 並由系統加碼 +$200（若本組即第一名直接 +$350）！" },
+      { id: "c13", theory: "彌爾・功利主義（質與量）", emoji: "🎰", title: "彌爾的快樂計算機", desc: "計算行為帶來的高層次快樂效益！按下計算，隨機抽出 +$200、+$350、+$500 或 +$600！" },
+      { id: "c14", theory: "姬莉根・女性關懷倫理第三階段", emoji: "💌", title: "均等與不傷害的關懷", desc: "兼顧自己與他人的需求！選擇場上任一組結盟，本組與對方「各獲得 +$250」！" },
+      { id: "c15", theory: "杜威・道德發展說（自律期）", emoji: "🚀", title: "良心層次與經驗改造", desc: "兼顧動機良善與結果圓滿！立刻獲得 +$300，外加「下一題雙倍 ⭐」！" }
+    ];
+
+    const FATE_CARDS = [
+      { id: "f1",  theory: "羅爾斯・正義論（原初立場）", emoji: "🎭", title: "無知之幕的公平檢視", desc: "忘掉身分地位！若非第一名，與目前第一名平分雙方差額（若本組已是第一名，直接 +$250）！" },
+      { id: "f2",  theory: "康德・嚴格主義（無上命令）", emoji: "📜", title: "義務論的嚴格考驗", desc: "絲毫不能夾雜功利與投機動機！本組接受道德律檢視，扣除 -$200！" },
+      { id: "f3",  theory: "姬莉根・女性關懷倫理第二階段", emoji: "🤲", title: "自我犧牲的道德", desc: "為維持和諧而犧牲自己！將 $200 讓給最後一名（若本組即最後一名，改由第一名給本組 $200）！" },
+      { id: "f4",  theory: "柯爾柏格・道德兩難情境", emoji: "🌀", title: "漢斯偷藥兩難困境", desc: "陷入法規秩序與生命價值的激烈拉扯！思考超時，本組扣除 -$150！" },
+      { id: "f5",  theory: "羅爾斯・正義論（差異原則）", emoji: "🐎", title: "差異原則・優先照顧弱勢", desc: "資源分配應優先改善最不利者處境！若目前排名為最後兩名直接 +$500，否則小獎 +$100！" },
+      { id: "f6",  theory: "洛克／告子・性非善非惡說", emoji: "🌪️", title: "環境交互影響（白板說）", desc: "趨善或趨惡視環境交接而定！隨機與場上另一組產生 $200 的資金流動！" },
+      { id: "f7",  theory: "荀子・性惡論（化性起偽）", emoji: "⚖️", title: "化性起偽・禮法約束", desc: "先經嚴格規範約束扣除 -$150，但成功轉化向善，獲得「下一題雙倍 ⭐」補償！" },
+      { id: "f8",  theory: "霍布斯・性惡論（外力制約）", emoji: "🎯", title: "外在權威制裁挑戰", desc: "運用外在約束力制衡對手！指定場上任一其他組別扣除 -$200！" },
+      { id: "f9",  theory: "當代倫理學・道德運氣", emoji: "🪙", title: "道德運氣的考驗", desc: "行為評價受不可控外在因素影響！擲出命運金幣：正面獲得 +$400，反面扣除 -$200！" },
+      { id: "f10", theory: "麥金泰・社群主義", emoji: "🌈", title: "社群共善大團結", desc: "社群共同價值大於個人私利！本組捐出 $200 共享給社群，其餘 4 組各得 +$50！" },
+      { id: "f11", theory: "柏拉圖・亦善亦惡說（節制之德）", emoji: "🛡️", title: "理性駕馭慾望・制衡獨大", desc: "防止慾望過度膨脹！直擊目前第一名扣除 -$300（若本組即第一名，改扣 -$150 並獲下題雙倍 ⭐）！" },
+      { id: "f12", theory: "羅爾斯・原初立場角色互換", emoji: "🔄", title: "換位思考・資金大交換", desc: "站在他人立場體驗處境！指定任一組「直接交換全部資金」（或放棄交換改領 +$100）！" },
+      { id: "f13", theory: "教育正義・平等主義模式", emoji: "⚖️", title: "平等主義・均富重分配", desc: "不論能力強弱皆享平等分配！全場 5 組資金集中後「平均分配」，瞬間重回起跑線！" },
+      { id: "f14", theory: "主外派・獎懲與服從", emoji: "⚡", title: "外在懲罰威嚇效應", desc: "透過外在懲罰建立秩序！除了本組通過檢核毫髮無傷外，其餘 4 組全部扣除 -$150！" },
+      { id: "f15", theory: "結果論・行為後果評估", emoji: "🎡", title: "後果主義風險輪盤", desc: "善惡取決於難以預料的最終結果！轉動輪盤：可能大賺 +$600／+$200，也可能慘扣 -$200／-$300！" }
     ];
 
     const ROUND2_QUESTIONS = [
@@ -2008,45 +2040,6 @@
           { key: "D", text: "道德運氣", debug: "錯誤原因：「道德運氣」指行為評價受到個人無法控制的外在運氣因素影響。" }
         ]
       }
-    ];
-
-    /* =========================================================================
-       2. 機會卡（15張）與命運卡（15張）
-       ========================================================================= */
-    const CHANCE_CARDS = [
-      { id: "c1",  emoji: "💗", title: "諾丁斯的溫暖關懷", desc: "展現真誠的專注與肯定！直接獲得關懷金幣 +$300！" },
-      { id: "c2",  emoji: "⭐", title: "無敵星星：善的意志", desc: "康德善的意志爆發！本組「下一題答對」獲得的獎金直接雙倍（2×）！" },
-      { id: "c3",  emoji: "🍄", title: "超級蘑菇：自律覺醒", desc: "突破他律、邁向道德自律！直接獲得獎金 +$400！" },
-      { id: "c4",  emoji: "⚖️", title: "亞里斯多德中庸之道", desc: "不偏不倚、恰到好處！穩穩入帳金幣 +$250！" },
-      { id: "c5",  emoji: "🪙", title: "彌爾的快樂計算機", desc: "最大多數人的最大幸福！本組 +$200，全場其他組同享 +$100！" },
-      { id: "c6",  emoji: "🌱", title: "孟子惻隱之心獎學金", desc: "仁者愛人！獲得品德教育獎學金 +$300！" },
-      { id: "c7",  emoji: "🏛️", title: "目的王國榮譽徽章", desc: "尊重每個人為目的本身！獲得榮譽金幣 +$350！" },
-      { id: "c8",  emoji: "🤝", title: "社會契約互利紅利", desc: "遵守理性契約共創雙贏！本組 +$250，且下一題答對雙倍 ⭐！" },
-      { id: "c9",  emoji: "🎓", title: "蘇格拉底產婆術頓悟", desc: "思辨力大爆發！立刻獲得智慧金幣 +$300！" },
-      { id: "c10", emoji: "✨", title: "典範學習楷模獎", desc: "成為全班效法的品德楷模！直接入帳 +$350！" },
-      { id: "c11", emoji: "💎", title: "隱藏金幣磚塊連擊", desc: "連頂問號磚塊大爆金幣！本組直接獲得 +$500 超級大獎！" },
-      { id: "c12", emoji: "🛡️", title: "補償性正義紅利", desc: "從目前第一名獲得 $150 學習紅利，加上系統加碼 +$200（若本組即第一名直接 +$350）！" },
-      { id: "c13", emoji: "🎰", title: "幸運蘑菇拉霸機", desc: "手氣大爆發！按下拉霸，隨機抽出 +$200、+$350、+$500 或 +$600 獎金！" },
-      { id: "c14", emoji: "💌", title: "關懷同盟送暖紅包", desc: "選擇場上任一組結盟！本組與對方「各獲得 +$250」，共創雙贏！" },
-      { id: "c15", emoji: "🚀", title: "道德認知跳級加速", desc: "一口氣邁向後習俗自律期！立刻獲得 +$300，外加「下一題雙倍 ⭐」！" }
-    ];
-
-    const FATE_CARDS = [
-      { id: "f1",  emoji: "🎭", title: "羅爾斯無知之幕", desc: "忘掉身分地位！若非第一名，與目前第一名平分雙方差額（若本組已是第一名，直接 +$250）！" },
-      { id: "f2",  emoji: "📜", title: "義務論嚴格考驗", desc: "絕不允許任何投機取巧！本組接受嚴格考驗，扣除 -$200！" },
-      { id: "f3",  emoji: "🤲", title: "功利主義大犧牲", desc: "將 $200 分送給目前最後一名（若本組即為最後一名，改由第一名給本組 $200）！" },
-      { id: "f4",  emoji: "🌀", title: "掉進水管：道德兩難", desc: "陷入電車難題猶豫不決！本組扣除 -$150！" },
-      { id: "f5",  emoji: "🐎", title: "差異原則黑馬逆轉", desc: "優先照顧弱勢！若目前排名為最後兩名，直接暴衝 +$500；否則小獎 +$100！" },
-      { id: "f6",  emoji: "🌪️", title: "命運大風吹", desc: "隨機與場上另一組進行資金流動：隨機對手給本組或本組給對手 $200！" },
-      { id: "f7",  emoji: "⚖️", title: "過度與不及的代價", desc: "偏離中庸之道！本組扣除 -$150，但獲得「下一題雙倍 ⭐」補償！" },
-      { id: "f8",  emoji: "🎯", title: "紅龜殼狙擊挑戰書", desc: "向對手丟出紅龜殼！指定場上任一其他組別扣除 -$200！" },
-      { id: "f9",  emoji: "🪙", title: "道德運氣金幣", desc: "外在運氣決定勝負！擲金幣：正面獲得 +$400，反面扣除 -$200！" },
-      { id: "f10", emoji: "🌈", title: "關懷同心圓募款", desc: "愛心捐款給全班：本組捐出 $200，其餘 4 組各得 +$50！" },
-      { id: "f11", emoji: "🐢", title: "藍龜殼精準打擊", desc: "直擊目前第一名扣除 -$300！（若本組即為第一名，改扣 -$150 並獲下題雙倍 ⭐）" },
-      { id: "f12", emoji: "🔄", title: "命運資金大交換", desc: "神級逆轉機會！指定場上任一組「直接交換全部資金」（或放棄交換改領 +$100）！" },
-      { id: "f13", emoji: "⚖️", title: "平等主義均富重分配", desc: "全場 5 組資金全部集中後「平均分配」，所有組別瞬間回到同一起跑線！" },
-      { id: "f14", emoji: "⚡", title: "全場閃電縮小攻擊", desc: "閃電劈下！除了本組毫髮無傷外，其餘 4 組全部扣除 -$150！" },
-      { id: "f15", emoji: "🎡", title: "刺激命運大輪盤", desc: "心跳加速！轉動命運輪盤：可能抱回 +$600 或 +$200，也可能慘扣 -$200 或 -$300！" }
     ];
 
     /* =========================================================================
@@ -3415,6 +3408,7 @@
       badge.style.background = type === "chance" ? "#D1FAE5" : "#EDE9FE";
       badge.style.color = type === "chance" ? "#065F46" : "#5B21B6";
       badge.textContent = type === "chance" ? "⭐ 機會卡" : "🔮 命運卡";
+      document.getElementById("cf-res-theory").textContent = `📚 ${card.theory}`;
       document.getElementById("cf-res-emoji").textContent = card.emoji;
       document.getElementById("cf-res-title").textContent = card.title;
       document.getElementById("cf-res-desc").textContent = card.desc;
@@ -3427,10 +3421,10 @@
           const b = document.createElement("button");
           b.className = "btn btn-purple";
           b.style.cssText = "padding:10px 20px; font-size:24px;";
-          b.textContent = `🎯 扣 ${o.avatar} ${o.name} -$200`;
+          b.textContent = `🎯 制裁 ${o.avatar} ${o.name} -$200`;
           b.onclick = () => {
             SoundEngine.pipeFail();
-            cfFinishTurn({ [o.id]: -200 }, `🎯 ${t.name} 丟出紅龜殼，${o.name} 扣除 $200！`);
+            cfFinishTurn({ [o.id]: -200 }, `🎯 霍布斯外力制約！${t.name} 指定 ${o.name} 扣除 -$200！`);
           };
           act.appendChild(b);
         });
@@ -3442,7 +3436,7 @@
           b.textContent = `💌 與 ${o.avatar} ${o.name} 各得 +$250`;
           b.onclick = () => {
             SoundEngine.powerUp();
-            cfFinishTurn({ [t.id]: 250, [o.id]: 250 }, `💌 ${t.name} 與 ${o.name} 溫馨結盟，各獲得 +$250！`);
+            cfFinishTurn({ [t.id]: 250, [o.id]: 250 }, `💌 姬莉根均等關懷！${t.name} 與 ${o.name} 各獲得 +$250！`);
           };
           act.appendChild(b);
         });
@@ -3455,7 +3449,7 @@
           b.onclick = () => {
             const diff = o.money - t.money;
             SoundEngine.powerUp();
-            cfFinishTurn({ [t.id]: diff, [o.id]: -diff }, `🔄 大逆轉！${t.name} 與 ${o.name} 交換全部資金！`);
+            cfFinishTurn({ [t.id]: diff, [o.id]: -diff }, `🔄 原初立場換位！${t.name} 與 ${o.name} 交換全部資金！`);
           };
           act.appendChild(b);
         });
@@ -3465,20 +3459,20 @@
         keepBtn.textContent = "🙅 不交換（改領 +$100）";
         keepBtn.onclick = () => {
           SoundEngine.coin();
-          cfFinishTurn({ [t.id]: 100 }, `🪙 ${t.name} 放棄交換，穩穩領取 +$100！`);
+          cfFinishTurn({ [t.id]: 100 }, `🪙 ${t.name} 維持原狀，穩穩領取 +$100！`);
         };
         act.appendChild(keepBtn);
       } else if (card.id === "f9") {
         act.innerHTML = `<button id="cf-coin-btn" onclick="cfCoinFlip(${t.id})" class="btn btn-sun" style="padding:13px 34px; font-size:28px;">🪙 按下擲出道德運氣金幣！</button>`;
       } else if (card.id === "c13") {
-        act.innerHTML = `<button id="cf-slot-btn" onclick="cfLuckySlot(${t.id})" class="btn btn-sun" style="padding:13px 34px; font-size:28px;">🎰 按下啟動幸運拉霸機！</button>`;
+        act.innerHTML = `<button id="cf-slot-btn" onclick="cfLuckySlot(${t.id})" class="btn btn-sun" style="padding:13px 34px; font-size:28px;">🎰 啟動彌爾快樂計算機！</button>`;
       } else if (card.id === "f15") {
-        act.innerHTML = `<button id="cf-wheel-btn" onclick="cfFateWheel(${t.id})" class="btn btn-purple" style="padding:13px 34px; font-size:28px;">🎡 按下轉動命運大輪盤！</button>`;
+        act.innerHTML = `<button id="cf-wheel-btn" onclick="cfFateWheel(${t.id})" class="btn btn-purple" style="padding:13px 34px; font-size:28px;">🎡 轉動後果主義風險輪盤！</button>`;
       } else {
         const b = document.createElement("button");
         b.className = "btn btn-mint";
         b.style.cssText = "padding:13px 36px; font-size:28px;";
-        b.textContent = "✨ 立即套用卡片效果！";
+        b.textContent = "✨ 立即套用理論效果！";
         b.onclick = () => cfApplyCard(card.id, t);
         act.appendChild(b);
       }
@@ -3557,17 +3551,17 @@
       else if (cid === "c7") { SoundEngine.powerUp(); cfFinishTurn({ [t.id]: 350 }, `🏛️ ${t.name} 獲得 +$350！`); }
       else if (cid === "c8") { t.doubleNext = true; SoundEngine.powerUp(); cfFinishTurn({ [t.id]: 250 }, `🤝 ${t.name} +$250 且下題雙倍 ⭐！`); }
       else if (cid === "c9") { SoundEngine.coin(); cfFinishTurn({ [t.id]: 300 }, `🎓 ${t.name} 獲得 +$300！`); }
-      else if (cid === "c10"){ SoundEngine.powerUp(); cfFinishTurn({ [t.id]: 350 }, `✨ ${t.name} 獲得 +$350！`); }
-      else if (cid === "c11"){ SoundEngine.fanfare(); cfFinishTurn({ [t.id]: 500 }, `💎 連擊大獎！${t.name} 獲得 +$500！`); }
+      else if (cid === "c10"){ SoundEngine.powerUp(); cfFinishTurn({ [t.id]: 350 }, `✨ 超義務道德楷模！${t.name} 獲得 +$350！`); }
+      else if (cid === "c11"){ SoundEngine.fanfare(); cfFinishTurn({ [t.id]: 500 }, `💎 亞里斯多德最高善！${t.name} 獲得幸福大獎 +$500！`); }
       else if (cid === "c12"){
         if (first.id === t.id) {
           SoundEngine.powerUp(); cfFinishTurn({ [t.id]: 350 }, `🛡️ ${t.name} 已是第一名，直接獲得 +$350！`);
         } else {
           const take = Math.min(150, first.money);
-          SoundEngine.powerUp(); cfFinishTurn({ [first.id]: -take, [t.id]: take + 200 }, `🛡️ 補償紅利！${t.name} 獲得 +$${take + 200}（含 ${first.name} 轉移 $${take}）！`);
+          SoundEngine.powerUp(); cfFinishTurn({ [first.id]: -take, [t.id]: take + 200 }, `🛡️ 補償性正義！${t.name} 獲得 +$${take + 200}（含 ${first.name} 轉移 $${take}）！`);
         }
       }
-      else if (cid === "c15"){ t.doubleNext = true; SoundEngine.powerUp(); cfFinishTurn({ [t.id]: 300 }, `🚀 ${t.name} 跳級加速 +$300，外加下題雙倍 ⭐！`); }
+      else if (cid === "c15"){ t.doubleNext = true; SoundEngine.powerUp(); cfFinishTurn({ [t.id]: 300 }, `🚀 杜威自律期！${t.name} 獲得 +$300 與下題雙倍 ⭐！`); }
       else if (cid === "f1") {
         if (first.id === t.id) {
           SoundEngine.coin(); cfFinishTurn({ [t.id]: 250 }, `🎭 ${t.name} 已是第一名，直接獲得 +$250！`);
@@ -3577,46 +3571,46 @@
           cfFinishTurn({ [first.id]: -halfDiff, [t.id]: halfDiff }, `🎭 無知之幕！${t.name} 與 ${first.name} 平分差額 $${halfDiff}！`);
         }
       }
-      else if (cid === "f2") { SoundEngine.pipeFail(); cfFinishTurn({ [t.id]: -200 }, `📜 ${t.name} 扣除 -$200！`); }
+      else if (cid === "f2") { SoundEngine.pipeFail(); cfFinishTurn({ [t.id]: -200 }, `📜 康德嚴格主義考驗！${t.name} 扣除 -$200！`); }
       else if (cid === "f3") {
         if (last.id === t.id) {
           const amt = Math.min(200, first.money);
-          SoundEngine.powerUp(); cfFinishTurn({ [first.id]: -amt, [t.id]: amt }, `🤲 逆轉！${t.name} 從第一名獲得 +$${amt}！`);
+          SoundEngine.powerUp(); cfFinishTurn({ [first.id]: -amt, [t.id]: amt }, `🤲 關懷逆轉！${t.name} 從第一名獲得 +$${amt}！`);
         } else {
           const amt = Math.min(200, t.money);
-          SoundEngine.pipeFail(); cfFinishTurn({ [t.id]: -amt, [last.id]: amt }, `🤲 ${t.name} 給予最後一名 ${last.name} $${amt}！`);
+          SoundEngine.pipeFail(); cfFinishTurn({ [t.id]: -amt, [last.id]: amt }, `🤲 自我犧牲階段！${t.name} 讓給 ${last.name} $${amt}！`);
         }
       }
-      else if (cid === "f4") { SoundEngine.pipeFail(); cfFinishTurn({ [t.id]: -150 }, `🌀 ${t.name} 掉進水管扣除 -$150！`); }
+      else if (cid === "f4") { SoundEngine.pipeFail(); cfFinishTurn({ [t.id]: -150 }, `🌀 陷入道德兩難！${t.name} 扣除 -$150！`); }
       else if (cid === "f5") {
         const amt = rankPos >= 4 ? 500 : 100;
-        SoundEngine.powerUp(); cfFinishTurn({ [t.id]: amt }, `🐎 黑馬逆轉！${t.name} 獲得 +$${amt}！`);
+        SoundEngine.powerUp(); cfFinishTurn({ [t.id]: amt }, `🐎 羅爾斯差異原則！${t.name} 獲得 +$${amt}！`);
       }
       else if (cid === "f6") {
         const others = state.teams.filter(x => x.id !== t.id);
         const target = others[Math.floor(Math.random() * others.length)];
         if (Math.random() < 0.5) {
           const amt = Math.min(200, target.money);
-          SoundEngine.coin(); cfFinishTurn({ [target.id]: -amt, [t.id]: amt }, `🌪️ 大風吹！${t.name} 獲得 ${target.name} 的 $${amt}！`);
+          SoundEngine.coin(); cfFinishTurn({ [target.id]: -amt, [t.id]: amt }, `🌪️ 白板說環境影響！${t.name} 獲得 ${target.name} 的 $${amt}！`);
         } else {
           const amt = Math.min(200, t.money);
-          SoundEngine.pipeFail(); cfFinishTurn({ [t.id]: -amt, [target.id]: amt }, `🌪️ 大風吹！${t.name} 吹送 $${amt} 給 ${target.name}！`);
+          SoundEngine.pipeFail(); cfFinishTurn({ [t.id]: -amt, [target.id]: amt }, `🌪️ 白板說環境影響！${t.name} 轉移 $${amt} 給 ${target.name}！`);
         }
       }
       else if (cid === "f7") {
         t.doubleNext = true;
-        SoundEngine.coin(); cfFinishTurn({ [t.id]: -150 }, `⚖️ ${t.name} -$150，但獲得下題雙倍 ⭐！`);
+        SoundEngine.coin(); cfFinishTurn({ [t.id]: -150 }, `⚖️ 荀子化性起偽！${t.name} -$150，但獲得下題雙倍 ⭐！`);
       }
       else if (cid === "f10") {
         const d = {}; state.teams.forEach(x => { d[x.id] = x.id === t.id ? -200 : 50; });
-        SoundEngine.coin(); cfFinishTurn(d, `🌈 ${t.name} 捐出 $200，其餘各組 +$50！`);
+        SoundEngine.coin(); cfFinishTurn(d, `🌈 社群主義共善！${t.name} 捐出 $200，其餘各組 +$50！`);
       }
       else if (cid === "f11") {
         if (first.id === t.id) {
           t.doubleNext = true;
-          SoundEngine.pipeFail(); cfFinishTurn({ [t.id]: -150 }, `🐢 藍龜殼反彈！${t.name} 扣除 -$150，獲得下題雙倍 ⭐！`);
+          SoundEngine.pipeFail(); cfFinishTurn({ [t.id]: -150 }, `🛡️ 理性節制！${t.name} 扣除 -$150，獲得下題雙倍 ⭐！`);
         } else {
-          SoundEngine.pipeFail(); cfFinishTurn({ [first.id]: -300 }, `🐢 藍龜殼直擊第一名 ${first.name}，扣除 -$300！`);
+          SoundEngine.pipeFail(); cfFinishTurn({ [first.id]: -300 }, `🛡️ 柏拉圖節制之德制衡第一名 ${first.name}，扣除 -$300！`);
         }
       }
       else if (cid === "f13") {
@@ -3629,7 +3623,7 @@
       else if (cid === "f14") {
         const d = {};
         state.teams.forEach(x => { if (x.id !== t.id) d[x.id] = -150; });
-        SoundEngine.pipeFail(); cfFinishTurn(d, `⚡ 閃電劈下！除 ${t.name} 外，其餘 4 組皆扣除 -$150！`);
+        SoundEngine.pipeFail(); cfFinishTurn(d, `⚡ 主外派外在懲罰！除 ${t.name} 外，其餘 4 組皆扣除 -$150！`);
       }
     }
 
