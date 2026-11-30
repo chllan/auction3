@@ -1278,6 +1278,18 @@
                 </div>
               </div>
 
+              <!-- 已有存檔時顯示：繼續進度 & 重新開始（防誤按重整） -->
+              <div id="home-resume-bar" class="hidden" style="display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 16px; border-radius:18px; background:linear-gradient(90deg,#ECFDF5,#EFF6FF); border:3px solid #34D399;">
+                <div style="display:flex; flex-direction:column; gap:2px;">
+                  <span style="font-size:20px; font-weight:900; color:#065F46;">💾 偵測到進行中的課堂進度（重整不遺失）</span>
+                  <span id="home-resume-info" style="font-size:17px; font-weight:800; color:#047857;"></span>
+                </div>
+                <div style="display:flex; gap:10px;">
+                  <button onclick="resumeSavedGame()" class="btn btn-mint" style="padding:11px 20px; font-size:21px;">▶️ 繼續進度</button>
+                  <button onclick="confirmResetAll()" class="btn btn-soft" style="padding:11px 16px; font-size:19px; color:#BE123C; border-color:#FECDD3; background:#FFF1F2;">🔄 重新開始</button>
+                </div>
+              </div>
+
               <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; padding-top:14px; border-top:3px solid #F3E8FF;">
                 <div style="display:flex; gap:10px;">
                   <button onclick="startNewGame('round2')" class="btn btn-purple" style="padding:14px 20px; font-size:21px;">🎁 直進第二賽制</button>
@@ -2276,6 +2288,8 @@
 
     const state = {
       view: "home",
+      lastGameView: "round1",
+      hasActiveGame: false,
       startMoney: 1000,
       defaultTimer: 45,
       teams: [],
@@ -2291,15 +2305,140 @@
     };
 
     /* =========================================================================
+       5.5 自動存檔與讀取系統（localStorage，重整網頁進度不遺失）
+       ========================================================================= */
+    const SAVE_KEY = "ethics_monopoly_save_v1";
+
+    function saveState() {
+      try {
+        const payload = {
+          view: state.view,
+          lastGameView: state.lastGameView,
+          hasActiveGame: state.hasActiveGame,
+          startMoney: state.startMoney,
+          defaultTimer: state.defaultTimer,
+          teams: state.teams.map(t => ({ id: t.id, money: t.money, doubleNext: !!t.doubleNext })),
+          r1: {
+            activeQId: state.r1.activeQ ? state.r1.activeQ.id : null,
+            revealed: state.r1.revealed,
+            settled: state.r1.settled,
+            done: Array.from(state.r1.done),
+            choices: state.r1.choices,
+            lastGains: state.r1.lastGains,
+            cp6: state.r1.cp6
+          },
+          r2: {
+            activeIdx: state.r2.activeIdx,
+            picker: state.r2.picker,
+            locked: state.r2.locked,
+            settled: state.r2.settled,
+            done: Array.from(state.r2.done),
+            bets: state.r2.bets,
+            choices: state.r2.choices,
+            lastDeltas: state.r2.lastDeltas,
+            cp6: state.r2.cp6
+          },
+          bonus: {
+            idx: state.bonus.idx,
+            ansRevealed: state.bonus.ansRevealed,
+            debugRevealed: Array.from(state.bonus.debugRevealed)
+          }
+        };
+        localStorage.setItem(SAVE_KEY, JSON.stringify(payload));
+      } catch (e) {
+        // 忽略瀏覽器無痕或 iframe 限制
+      }
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(SAVE_KEY);
+        if (!raw) return false;
+        const d = JSON.parse(raw);
+        if (!d || !Array.isArray(d.teams)) return false;
+
+        state.startMoney = d.startMoney || 1000;
+        state.defaultTimer = d.defaultTimer || 45;
+        state.hasActiveGame = !!d.hasActiveGame;
+        state.lastGameView = d.lastGameView || "round1";
+        state.view = d.view || "home";
+
+        state.teams = FIXED_TEAMS.map(ft => {
+          const savedT = d.teams.find(x => x.id === ft.id);
+          const m = savedT ? savedT.money : state.startMoney;
+          return { ...ft, money: m, displayMoney: m, doubleNext: !!(savedT && savedT.doubleNext) };
+        });
+
+        if (d.r1) {
+          state.r1 = {
+            activeQ: d.r1.activeQId ? (ROUND1_QUESTIONS.find(q => q.id === d.r1.activeQId) || null) : null,
+            revealed: !!d.r1.revealed,
+            settled: !!d.r1.settled,
+            done: new Set(d.r1.done || []),
+            choices: d.r1.choices || {},
+            lastGains: d.r1.lastGains || {},
+            cp6: !!d.r1.cp6
+          };
+        }
+
+        if (d.r2) {
+          state.r2 = {
+            activeIdx: typeof d.r2.activeIdx === "number" ? d.r2.activeIdx : null,
+            picker: d.r2.picker || 0,
+            locked: !!d.r2.locked,
+            settled: !!d.r2.settled,
+            done: new Set(d.r2.done || []),
+            bets: d.r2.bets || {},
+            choices: d.r2.choices || {},
+            lastDeltas: d.r2.lastDeltas || {},
+            cp6: !!d.r2.cp6
+          };
+        }
+
+        if (d.bonus) {
+          state.bonus = {
+            idx: d.bonus.idx || 0,
+            ansRevealed: !!d.bonus.ansRevealed,
+            debugRevealed: new Set(d.bonus.debugRevealed || [])
+          };
+        }
+
+        state.timers.r1.dur = state.timers.r1.sec = state.defaultTimer;
+        state.timers.r2.dur = state.timers.r2.sec = state.defaultTimer;
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function clearSavedState() {
+      try { localStorage.removeItem(SAVE_KEY); } catch (e) {}
+    }
+
+    /* =========================================================================
        6. 初始化與首頁控制
        ========================================================================= */
     function init() {
-      resetTeams(state.startMoney);
+      const loaded = loadState();
+      if (!loaded) {
+        resetTeams(state.startMoney);
+      }
+
+      document.querySelectorAll(".home-sec-btn").forEach(b => {
+        const s = parseInt(b.dataset.sec);
+        b.className = `home-sec-btn btn ${s === state.defaultTimer ? "btn-sky" : "btn-soft"}`;
+      });
+
       renderHome();
       updateTimerUI("r1");
       updateTimerUI("r2");
       updateTimerUI("bonus");
       fitStage();
+
+      if (loaded && state.hasActiveGame && state.view !== "home") {
+        switchView(state.view, true);
+        showToast("💾 已自動恢復上次遊戲進度！");
+      }
     }
 
     function resetTeams(money) {
@@ -2316,13 +2455,22 @@
       document.getElementById("start-m-1000").className = `btn ${state.startMoney === 1000 ? "btn-sun" : "btn-soft"}`;
       document.getElementById("start-m-2000").className = `btn ${state.startMoney === 2000 ? "btn-sun" : "btn-soft"}`;
 
+      const resumeBar = document.getElementById("home-resume-bar");
+      if (resumeBar) {
+        resumeBar.classList.toggle("hidden", !state.hasActiveGame);
+        if (state.hasActiveGame) {
+          document.getElementById("home-resume-info").textContent =
+            `第一賽制已完成 ${state.r1.done.size}/12 題｜第二賽制已完成 ${state.r2.done.size}/12 題`;
+        }
+      }
+
       const box = document.getElementById("home-teams-showcase");
-      box.innerHTML = FIXED_TEAMS.map(t => `
+      box.innerHTML = state.teams.map(t => `
         <div class="team-chip" style="background:${t.bg}; border-color:${t.border};">
           <div style="font-size:42px; line-height:1;">${t.avatar}</div>
           <div>
             <div style="font-size:25px; font-weight:900; color:var(--ink);">${t.name}</div>
-            <div class="font-num" style="font-size:19px; font-weight:900; color:#B45309;">$${state.startMoney.toLocaleString()}</div>
+            <div class="font-num" style="font-size:19px; font-weight:900; color:#B45309;">$${(state.hasActiveGame ? t.money : state.startMoney).toLocaleString()}</div>
           </div>
         </div>
       `).join("") + `
@@ -2339,8 +2487,9 @@
     function setStartMoney(val) {
       SoundEngine.coin();
       state.startMoney = val;
-      resetTeams(val);
+      if (!state.hasActiveGame) resetTeams(val);
       renderHome();
+      saveState();
     }
 
     function setDefaultTimer(sec) {
@@ -2352,11 +2501,39 @@
       });
       setTimer("r1", sec);
       setTimer("r2", sec);
+      saveState();
     }
 
-    function startNewGame(targetView) {
+    function resumeSavedGame() {
       SoundEngine.init();
       SoundEngine.powerUp();
+      switchView(state.lastGameView || "round1");
+    }
+
+    function confirmResetAll() {
+      openCheckpoint(
+        "🔄 確定要重新開始遊戲嗎？",
+        "這會清空目前所有組別資金、雙倍效果與已作答題目，並恢復為全新開局喔！",
+        "取消，保留進度", () => {},
+        "🔄 確定清空重來", () => {
+          clearSavedState();
+          state.hasActiveGame = false;
+          state.lastGameView = "round1";
+          resetTeams(state.startMoney);
+          state.r1 = { activeQ: null, revealed: false, settled: false, done: new Set(), choices: {}, lastGains: {}, cp6: false };
+          state.r2 = { activeIdx: null, picker: 0, locked: false, settled: false, done: new Set(), bets: {}, choices: {}, lastDeltas: {}, cp6: false };
+          state.bonus = { idx: 0, ansRevealed: false, debugRevealed: new Set() };
+          renderHome();
+          showToast("🔄 已重設為全新遊戲！");
+        }
+      );
+    }
+
+    function doStartNewGame(targetView) {
+      SoundEngine.init();
+      SoundEngine.powerUp();
+      clearSavedState();
+      state.hasActiveGame = true;
       resetTeams(state.startMoney);
       state.r1 = { activeQ: null, revealed: false, settled: false, done: new Set(), choices: {}, lastGains: {}, cp6: false };
       state.r2 = { activeIdx: null, picker: 0, locked: false, settled: false, done: new Set(), bets: {}, choices: {}, lastDeltas: {}, cp6: false };
@@ -2367,14 +2544,33 @@
       switchView(targetView);
     }
 
+    function startNewGame(targetView) {
+      if (state.hasActiveGame) {
+        openCheckpoint(
+          "⚠️ 目前有進行中的遊戲進度！",
+          "請問要直接保留分數繼續遊玩，還是清空進度重新開一局呢？",
+          "▶️ 保留進度繼續玩", () => switchView(targetView),
+          "🔄 清空進度重新開局", () => doStartNewGame(targetView)
+        );
+      } else {
+        doStartNewGame(targetView);
+      }
+    }
+
     /* =========================================================================
        7. 視圖切換與常駐 5 組計分條
        ========================================================================= */
-    function switchView(v) {
-      SoundEngine.init();
-      SoundEngine.jump();
+    function switchView(v, silent = false) {
+      if (!silent) {
+        SoundEngine.init();
+        SoundEngine.jump();
+      }
       stopAllTimers();
       state.view = v;
+      if (v !== "home") {
+        state.hasActiveGame = true;
+        state.lastGameView = v;
+      }
 
       ["home", "round1", "round2", "bonus", "podium"].forEach(k => {
         document.getElementById(`view-${k}`).classList.toggle("hidden", k !== v);
@@ -2388,11 +2584,13 @@
       const showBar = v !== "home";
       document.getElementById("scoreboard-bar").classList.toggle("hidden", !showBar);
       if (showBar) renderScoreboard();
+      else renderHome();
 
       if (v === "round1") renderR1();
       if (v === "round2") renderR2();
       if (v === "bonus")  renderBonus();
       if (v === "podium") renderPodium();
+      saveState();
     }
 
     function getRankedTeams() {
@@ -2485,6 +2683,7 @@
       });
       renderScoreboard(deltas);
       animateScoreNumbers();
+      saveState();
       if (withConfetti && anyPos) fireConfetti(60);
     }
 
@@ -2684,6 +2883,7 @@
       state.timers.r1.sec = state.timers.r1.dur;
       updateTimerUI("r1");
       renderR1();
+      saveState();
     }
 
     function r1BackToDiff() {
@@ -2691,6 +2891,7 @@
       stopTimer("r1");
       state.r1.activeQ = null;
       renderR1();
+      saveState();
     }
 
     function renderR1Stage() {
@@ -2732,6 +2933,7 @@
       SoundEngine.powerUp();
       state.r1.revealed = true;
       renderR1Stage();
+      saveState();
       if (autoStart) {
         state.timers.r1.sec = state.timers.r1.dur;
         startTimer("r1");
@@ -2781,6 +2983,7 @@
       SoundEngine.jump();
       state.r1.choices[tid] = state.r1.choices[tid] === letter ? null : letter;
       renderR1Console(state.r1.activeQ);
+      saveState();
     }
 
     function r1ClearChoices() {
@@ -2788,6 +2991,7 @@
       SoundEngine.jump();
       state.r1.choices = {};
       renderR1Console(state.r1.activeQ);
+      saveState();
     }
 
     function r1Settle() {
@@ -2822,6 +3026,7 @@
       const doneCnt = state.r1.done.size;
       state.r1.activeQ = null;
       renderR1();
+      saveState();
 
       const afterCF = () => {
         if (doneCnt === 6 && !state.r1.cp6) {
@@ -2894,6 +3099,7 @@
       SoundEngine.jump();
       state.r2.picker = (state.r2.picker + 1) % state.teams.length;
       renderR2();
+      saveState();
     }
 
     function r2OpenChest(i) {
@@ -2908,6 +3114,7 @@
       state.timers.r2.sec = state.timers.r2.dur;
       updateTimerUI("r2");
       renderR2();
+      saveState();
     }
 
     function r2BackLobby() {
@@ -2915,6 +3122,7 @@
       stopTimer("r2");
       state.r2.activeIdx = null;
       renderR2();
+      saveState();
     }
 
     function renderR2Stage() {
@@ -3019,12 +3227,14 @@
       state.r2.bets[tid] = Math.max(0, Math.min(t.money, parseInt(val) || 0));
       SoundEngine.coin();
       renderR2Console(ROUND2_QUESTIONS[state.r2.activeIdx]);
+      saveState();
     }
 
     function r2LockAndReveal(autoStart) {
       SoundEngine.powerUp();
       state.r2.locked = true;
       renderR2Stage();
+      saveState();
       if (autoStart) {
         state.timers.r2.sec = state.timers.r2.dur;
         startTimer("r2");
@@ -3035,14 +3245,16 @@
       if (state.r2.settled) return;
       SoundEngine.jump();
       state.r2.choices[tid] = state.r2.choices[tid] === letter ? null : letter;
-      renderR2Console(ROUND2_QUESTIONS[state.r2.activeIdx]);
+      renderR2Console(state.r2.activeIdx);
+      saveState();
     }
 
     function r2ClearChoices() {
       if (state.r2.settled) return;
       SoundEngine.jump();
       state.r2.choices = {};
-      renderR2Console(ROUND2_QUESTIONS[state.r2.activeIdx]);
+      renderR2Console(state.r2.activeIdx);
+      saveState();
     }
 
     function r2Settle() {
@@ -3078,6 +3290,7 @@
       state.r2.picker = (state.r2.picker + 1) % state.teams.length;
       state.r2.activeIdx = null;
       renderR2();
+      saveState();
 
       const afterCF = () => {
         if (doneCnt === 6 && !state.r2.cp6) {
@@ -3341,12 +3554,14 @@
       state.bonus.debugRevealed = new Set();
       resetTimer("bonus");
       renderBonus();
+      saveState();
     }
 
     function bonusRevealAnswer() {
       SoundEngine.coin();
       state.bonus.ansRevealed = true;
       renderBonus();
+      saveState();
       showToast(`📢 本題正解為 (${BONUS_QUESTIONS[state.bonus.idx].answer})！快請同學說出其他選項錯在哪裡！`);
     }
 
@@ -3354,6 +3569,7 @@
       SoundEngine.jump();
       state.bonus.debugRevealed.add(k);
       renderBonus();
+      saveState();
     }
 
     function bonusRevealAllDebug() {
@@ -3361,6 +3577,7 @@
       state.bonus.ansRevealed = true;
       ["A","B","C","D"].forEach(k => state.bonus.debugRevealed.add(k));
       renderBonus();
+      saveState();
     }
 
     function bonusNext() {
