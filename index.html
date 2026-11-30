@@ -2630,7 +2630,6 @@
         const isAns = isRevealed && l === answerKey;
         const card = document.createElement("div");
         card.className = `option-card soft-scroll ${isAns ? "opt-correct" : ""}`;
-        card.style.cssText = "flex-direction:column; align-items:stretch; justify-content:flex-start; gap:8px;";
         card.innerHTML = `
           <div class="opt-badge">${l}</div>
           <div class="opt-text ${longClass}">${txt}</div>
@@ -3304,7 +3303,7 @@
         const dbgOpen = state.bonus.debugRevealed.has(o.key);
         const card = document.createElement("div");
         card.className = `option-card soft-scroll ${isAns ? "opt-correct" : ""}`;
-        card.style.cssText = "flex-direction:column; align-items:stretch; justify-content:space-between; gap:8px;";
+        card.style.cssText = "flex-direction:column; align-items:stretch; justify-content:flex-start; gap:8px;";
         card.innerHTML = `
           <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:8px;">
             <div style="display:flex; align-items:center; gap:10px; flex:1;">
