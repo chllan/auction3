@@ -664,6 +664,24 @@
       min-height: 0;
     }
 
+    /* 除錯搶答賽專用：題目區精簡貼合高度，把最大空間留給選項與除錯解析 */
+    #view-bonus .q-text-box {
+      flex: 0 0 auto;
+      max-height: 175px;
+      padding: 12px 20px;
+      margin: 8px 0 !important;
+    }
+    #view-bonus .q-text {
+      font-size: 32px;
+      line-height: 1.32;
+    }
+    #view-bonus .q-text.medium { font-size: 30px; }
+    #view-bonus .q-text.long   { font-size: 26px; }
+    #bonus-options {
+      flex: 1;
+      min-height: 0;
+    }
+
     .option-card {
       border-radius: 20px;
       padding: 14px 16px;
@@ -2612,6 +2630,7 @@
         const isAns = isRevealed && l === answerKey;
         const card = document.createElement("div");
         card.className = `option-card soft-scroll ${isAns ? "opt-correct" : ""}`;
+        card.style.cssText = "flex-direction:column; align-items:stretch; justify-content:flex-start; gap:8px;";
         card.innerHTML = `
           <div class="opt-badge">${l}</div>
           <div class="opt-text ${longClass}">${txt}</div>
@@ -2797,7 +2816,6 @@
       applyDeltas(deltas, true);
       renderR1Stage();
       openBigExplain("r1", true);
-      showToast(winners > 0 ? `🪙 正解 (${q.answer})！共 ${winners} 組答對獲得金幣！` : `😅 正解 (${q.answer})，本題無人答對！`);
     }
 
     function r1FinishQuestion() {
@@ -3053,7 +3071,6 @@
       applyDeltas(deltas, true);
       renderR2Stage();
       openBigExplain("r2", true);
-      showToast(`🪙 隱藏獎金揭曉：$${q.hiddenReward}！正解 (${q.answer})`);
     }
 
     function r2FinishQuestion() {
