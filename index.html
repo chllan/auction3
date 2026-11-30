@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="description" content="流水號14《教育倫理學》課堂互動遊戲：考古題拍賣會 × 隱藏分數挑戰 × 機會與命運 × 除錯搶答賽（16:9 教室大字投影版）" />
-  <title>教育倫理學大富翁：瑪利歐音效 × 教室超大字投影版</title>
+  <meta name="description" content="教育倫理學課堂互動遊戲：考古題拍賣會 × 隱藏分數挑戰 × 機會與命運 × 除錯搶答賽（16:9 教室大字投影版）" />
+  <title>教育倫理學挑戰賽：瑪利歐音效 × 教室超大字投影版</title>
   <style>
     /* =========================================================================
-       1. 全局變數與基礎重設（嚴格鎖死 16:9 零捲動投影舞台）
+       1. 全局變數與基礎重設（嚴格鎖死 16:9 零捲動投影舞台・全面標楷體）
        ========================================================================= */
     :root {
-      --font-main: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
-      --font-num: "Fredoka", "Nunito", "Arial Rounded MT Bold", "Microsoft JhengHei", sans-serif;
+      --font-main: "DFKai-SB", "BiauKai", "Kaiti TC", "STKaiti", "KaiTi", "標楷體", serif;
+      --font-num: "DFKai-SB", "BiauKai", "Kaiti TC", "STKaiti", "KaiTi", "標楷體", serif;
       --ink: #0F172A;
       --muted: #475569;
     }
@@ -194,8 +194,9 @@
     }
 
     .brand-title {
-      font-size: 24px;
+      font-size: 28px;
       font-weight: 900;
+      -webkit-text-stroke: 0.45px currentColor;
       color: var(--ink);
       white-space: nowrap;
     }
@@ -203,7 +204,7 @@
     .nav-tabs {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       padding: 4px 8px;
       border-radius: 18px;
       background: #F8FAFC;
@@ -212,7 +213,8 @@
 
     .nav-btn {
       padding: 6px 14px;
-      font-size: 18px;
+      font-size: 21px;
+      -webkit-text-stroke: 0.35px currentColor;
       border-radius: 12px;
     }
 
@@ -303,8 +305,9 @@
     }
 
     .team-label {
-      font-size: 20px;
+      font-size: 24px;
       font-weight: 900;
+      -webkit-text-stroke: 0.45px currentColor;
       color: var(--ink);
     }
 
@@ -312,7 +315,7 @@
       padding: 1px 7px;
       border-radius: 999px;
       font-family: var(--font-num);
-      font-size: 13px;
+      font-size: 15px;
       font-weight: 900;
       background: #E2E8F0;
       color: #334155;
@@ -331,8 +334,9 @@
     }
 
     .team-money {
-      font-size: 36px;
+      font-size: 40px;
       font-weight: 900;
+      -webkit-text-stroke: 0.65px currentColor;
       color: #B45309;
       line-height: 1.02;
     }
@@ -350,7 +354,7 @@
       border-radius: 7px;
       border: none;
       font-family: var(--font-num);
-      font-size: 12px;
+      font-size: 14px;
       font-weight: 900;
       cursor: pointer;
     }
@@ -426,15 +430,16 @@
     }
 
     .home-title {
-      font-size: 52px;
+      font-size: 68px;
       font-weight: 900;
+      -webkit-text-stroke: 1.1px currentColor;
       line-height: 1.18;
       color: var(--ink);
     }
 
     .home-sub {
       margin-top: 12px;
-      font-size: 21px;
+      font-size: 24px;
       font-weight: 700;
       color: var(--muted);
       line-height: 1.48;
@@ -444,20 +449,21 @@
       display: flex;
       align-items: center;
       gap: 12px;
-      padding: 14px 18px;
+      padding: 16px 20px;
       border-radius: 18px;
       background: linear-gradient(90deg, #FEF3C7, #FCE7F3);
       border: 3px solid #F9A8D4;
-      font-size: 21px;
+      font-size: 26px;
       font-weight: 900;
+      -webkit-text-stroke: 0.45px currentColor;
       color: #831843;
     }
 
     .home-setting-box {
       display: flex;
       flex-direction: column;
-      gap: 12px;
-      padding: 16px 18px;
+      gap: 14px;
+      padding: 18px 20px;
       border-radius: 20px;
       background: #FFFFFF;
       border: 3px solid #E9D5FF;
@@ -471,8 +477,9 @@
     }
 
     .setting-label {
-      font-size: 22px;
+      font-size: 27px;
       font-weight: 900;
+      -webkit-text-stroke: 0.45px currentColor;
       color: var(--ink);
     }
 
@@ -554,8 +561,9 @@
       gap: 6px;
       padding: 5px 16px;
       border-radius: 14px;
-      font-size: 26px;
+      font-size: 30px;
       font-weight: 900;
+      -webkit-text-stroke: 0.45px currentColor;
     }
 
     .q-text-box {
@@ -571,15 +579,16 @@
     }
 
     .q-text {
-      font-size: 60px;
+      font-size: 64px;
       font-weight: 900;
+      -webkit-text-stroke: 0.9px currentColor;
       color: #000000;
       line-height: 1.24;
       width: 100%;
     }
-    .q-text.medium { font-size: 52px; line-height: 1.26; }
-    .q-text.long   { font-size: 44px; line-height: 1.28; }
-    .q-text.xlong  { font-size: 38px; line-height: 1.30; }
+    .q-text.medium { font-size: 56px; line-height: 1.26; }
+    .q-text.long   { font-size: 48px; line-height: 1.28; }
+    .q-text.xlong  { font-size: 42px; line-height: 1.30; }
 
     .options-grid {
       display: grid;
@@ -597,12 +606,12 @@
       margin: 6px 0 !important;
     }
     #view-bonus .q-text {
-      font-size: 44px;
+      font-size: 48px;
       line-height: 1.24;
     }
-    #view-bonus .q-text.medium { font-size: 39px; }
-    #view-bonus .q-text.long   { font-size: 34px; }
-    #view-bonus .q-text.xlong  { font-size: 30px; }
+    #view-bonus .q-text.medium { font-size: 42px; }
+    #view-bonus .q-text.long   { font-size: 37px; }
+    #view-bonus .q-text.xlong  { font-size: 32px; }
     #bonus-options {
       flex: 1;
       min-height: 0;
@@ -621,16 +630,17 @@
     }
 
     .opt-badge {
-      width: 60px;
-      height: 60px;
+      width: 62px;
+      height: 62px;
       border-radius: 50%;
       flex-shrink: 0;
       display: flex;
       align-items: center;
       justify-content: center;
       font-family: var(--font-num);
-      font-size: 36px;
+      font-size: 40px;
       font-weight: 900;
+      -webkit-text-stroke: 0.7px currentColor;
       background: #FDE047;
       color: #000000;
       border: 3px solid #D97706;
@@ -643,14 +653,15 @@
     }
 
     .opt-text {
-      font-size: 52px;
+      font-size: 56px;
       font-weight: 900;
+      -webkit-text-stroke: 0.85px currentColor;
       color: #000000;
       line-height: 1.20;
       flex: 1;
     }
-    .opt-text.medium { font-size: 43px; line-height: 1.24; }
-    .opt-text.long   { font-size: 35px; line-height: 1.26; }
+    .opt-text.medium { font-size: 46px; line-height: 1.24; }
+    .opt-text.long   { font-size: 38px; line-height: 1.26; }
 
     .explain-bar {
       flex-shrink: 0;
@@ -665,8 +676,9 @@
     }
 
     .explain-preview-text {
-      font-size: 26px;
+      font-size: 28px;
       font-weight: 900;
+      -webkit-text-stroke: 0.4px currentColor;
       color: #000000;
       line-height: 1.3;
       overflow: hidden;
@@ -787,14 +799,15 @@
     .ans-btns { display: flex; gap: 4px; }
 
     .ans-opt-btn {
-      width: 42px;
-      height: 40px;
+      width: 44px;
+      height: 42px;
       border-radius: 10px;
       border: 2px solid #94A3B8;
       background: #fff;
       font-family: var(--font-num);
-      font-size: 22px;
+      font-size: 26px;
       font-weight: 900;
+      -webkit-text-stroke: 0.45px currentColor;
       color: #000000;
       cursor: pointer;
       transition: all 0.12s ease;
@@ -876,8 +889,9 @@
       border-radius: 28px;
       background: linear-gradient(135deg, #7C3AED, #EC4899);
       color: #fff;
-      font-size: 68px;
+      font-size: 76px;
       font-weight: 900;
+      -webkit-text-stroke: 0.9px currentColor;
       box-shadow: 0 8px 0 #5B21B6;
     }
 
@@ -972,19 +986,19 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 18px 28px;
+      padding: 14px 22px;
     }
 
     .cf-box {
       width: 100%;
-      max-width: 1260px;
+      max-width: 1510px;
       height: 100%;
-      max-height: 700px;
-      padding: 20px 28px;
+      max-height: 740px;
+      padding: 20px 30px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 12px;
+      gap: 14px;
       background: linear-gradient(145deg, #FFFFFF, #FDF2F8 55%, #EFF6FF 100%);
       border-color: #F9A8D4;
     }
@@ -993,26 +1007,26 @@
       flex: 1;
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 24px;
+      gap: 28px;
       align-items: stretch;
     }
 
     .cf-deck-btn {
-      border-radius: 26px;
-      border: 5px solid #fff;
-      padding: 24px;
+      border-radius: 30px;
+      border: 6px solid #fff;
+      padding: 28px;
       color: #fff;
       cursor: pointer;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 10px;
+      gap: 16px;
       text-align: center;
-      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.16);
-      transition: transform 0.18s cubic-bezier(.34,1.56,.64,1);
+      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.2);
+      transition: transform 0.18s cubic-bezier(.34,1.56,.64,1), filter 0.18s ease;
     }
-    .cf-deck-btn:hover { transform: translateY(-6px) scale(1.02); }
+    .cf-deck-btn:hover { transform: translateY(-8px) scale(1.025); filter: brightness(1.06); }
     .cf-chance { background: linear-gradient(135deg, #34D399, #0D9488); }
     .cf-fate   { background: linear-gradient(135deg, #8B5CF6, #EC4899); }
 
@@ -1116,11 +1130,11 @@
       <canvas id="confetti-canvas" width="1600" height="900"></canvas>
       <div id="urgent-vignette"></div>
 
-      <!-- ==================== 頂部導覽列（高 70px，單行不折行） ==================== -->
+      <!-- ==================== 頂部導覽列（高 58px，單行不折行） ==================== -->
       <header id="top-nav">
         <div class="brand-box">
           <div class="mario-q-icon">?</div>
-          <div class="brand-title">教育倫理學大富翁</div>
+          <div class="brand-title">教育倫理學挑戰賽</div>
         </div>
 
         <nav class="nav-tabs">
@@ -1155,7 +1169,6 @@
           <div class="home-grid">
             <div class="candy-panel home-left">
               <div>
-                <div class="home-badge">🪙 流水號 14《教育倫理學》× 超級瑪利歐音效版</div>
                 <h1 class="home-title">考古題拍賣會 ×<br/>隱藏分數大挑戰</h1>
               </div>
 
@@ -1168,16 +1181,16 @@
                 <div class="setting-row">
                   <span class="setting-label">🪙 每組起始資金</span>
                   <div style="display:flex; gap:10px;">
-                    <button id="start-m-1000" onclick="setStartMoney(1000)" class="btn btn-sun"  style="padding:9px 22px; font-size:22px;">$1,000</button>
-                    <button id="start-m-2000" onclick="setStartMoney(2000)" class="btn btn-soft" style="padding:9px 22px; font-size:22px;">$2,000</button>
+                    <button id="start-m-1000" onclick="setStartMoney(1000)" class="btn btn-sun"  style="padding:9px 22px; font-size:26px; -webkit-text-stroke:0.4px currentColor;">$1,000</button>
+                    <button id="start-m-2000" onclick="setStartMoney(2000)" class="btn btn-soft" style="padding:9px 22px; font-size:26px; -webkit-text-stroke:0.4px currentColor;">$2,000</button>
                   </div>
                 </div>
                 <div class="setting-row">
                   <span class="setting-label">⏳ 預設討論倒數</span>
                   <div style="display:flex; gap:8px;">
-                    <button onclick="setDefaultTimer(30)" data-sec="30" class="home-sec-btn btn btn-soft" style="padding:9px 18px; font-size:21px;">30 秒</button>
-                    <button onclick="setDefaultTimer(45)" data-sec="45" class="home-sec-btn btn btn-sky"  style="padding:9px 18px; font-size:21px;">45 秒</button>
-                    <button onclick="setDefaultTimer(60)" data-sec="60" class="home-sec-btn btn btn-soft" style="padding:9px 18px; font-size:21px;">60 秒</button>
+                    <button onclick="setDefaultTimer(30)" data-sec="30" class="home-sec-btn btn btn-soft" style="padding:9px 18px; font-size:25px; -webkit-text-stroke:0.4px currentColor;">30 秒</button>
+                    <button onclick="setDefaultTimer(45)" data-sec="45" class="home-sec-btn btn btn-sky"  style="padding:9px 18px; font-size:25px; -webkit-text-stroke:0.4px currentColor;">45 秒</button>
+                    <button onclick="setDefaultTimer(60)" data-sec="60" class="home-sec-btn btn btn-soft" style="padding:9px 18px; font-size:25px; -webkit-text-stroke:0.4px currentColor;">60 秒</button>
                   </div>
                 </div>
               </div>
@@ -1186,48 +1199,48 @@
             <div class="candy-panel home-right">
               <div>
                 <div style="display:flex; align-items:center; justify-content:space-between;">
-                  <h2 style="font-size:30px; font-weight:900;">🐾 本次參賽組別（共 5 組）</h2>
-                  <span style="padding:5px 16px; border-radius:999px; background:#FEF3C7; color:#B45309; font-weight:900; font-size:19px;">起始資金 $<span id="home-money-preview" class="font-num">1,000</span></span>
+                  <h2 style="font-size:36px; font-weight:900; -webkit-text-stroke:0.6px currentColor;">🐾 本次參賽組別（共 5 組）</h2>
+                  <span style="padding:5px 16px; border-radius:999px; background:#FEF3C7; color:#B45309; font-weight:900; font-size:23px; -webkit-text-stroke:0.35px currentColor;">起始資金 $<span id="home-money-preview" class="font-num">1,000</span></span>
                 </div>
                 <div id="home-teams-showcase" class="team-showcase"></div>
               </div>
 
               <div class="rule-cards">
                 <div class="rule-card" style="background:#EFF6FF; border-color:#93C5FD;">
-                  <div style="font-size:34px;">🔨</div>
-                  <div style="font-size:21px; font-weight:900; color:#1E3A8A;">第一賽制：拍賣會</div>
-                  <div style="font-size:17px; font-weight:700; color:#1D4ED8; margin-top:3px;">自選 ★/★★/★★★ 難度<br/>看關鍵字討論答題</div>
+                  <div style="font-size:38px;">🔨</div>
+                  <div style="font-size:26px; font-weight:900; -webkit-text-stroke:0.45px currentColor; color:#1E3A8A;">第一賽制：拍賣會</div>
+                  <div style="font-size:21px; font-weight:900; color:#1D4ED8; margin-top:4px; line-height:1.35;">自選 ★/★★/★★★ 難度<br/>看關鍵字討論答題</div>
                 </div>
                 <div class="rule-card" style="background:#FFFBEB; border-color:#FCD34D;">
-                  <div style="font-size:34px;">🎁</div>
-                  <div style="font-size:21px; font-weight:900; color:#78350F;">第二賽制：隱藏分數</div>
-                  <div style="font-size:17px; font-weight:700; color:#B45309; margin-top:3px;">12 格問號磚塊先下注<br/>開獎賺隱藏獎金＋下注</div>
+                  <div style="font-size:38px;">🎁</div>
+                  <div style="font-size:26px; font-weight:900; -webkit-text-stroke:0.45px currentColor; color:#78350F;">第二賽制：隱藏分數</div>
+                  <div style="font-size:21px; font-weight:900; color:#B45309; margin-top:4px; line-height:1.35;">12 格問號磚塊先下注<br/>開獎賺隱藏獎金＋下注</div>
                 </div>
                 <div class="rule-card" style="background:#F5F3FF; border-color:#C4B5FD;">
-                  <div style="font-size:34px;">🃏</div>
-                  <div style="font-size:21px; font-weight:900; color:#4C1D95;">每 3 題機會與命運</div>
-                  <div style="font-size:17px; font-weight:700; color:#6D28D9; margin-top:3px;">高分至低分依序抽卡<br/>結尾還有除錯搶答賽</div>
+                  <div style="font-size:38px;">🃏</div>
+                  <div style="font-size:26px; font-weight:900; -webkit-text-stroke:0.45px currentColor; color:#4C1D95;">每 3 題機會與命運</div>
+                  <div style="font-size:21px; font-weight:900; color:#6D28D9; margin-top:4px; line-height:1.35;">高分至低分依序抽卡<br/>結尾還有除錯搶答賽</div>
                 </div>
               </div>
 
               <!-- 已有存檔時顯示：繼續進度 & 重新開始（防誤按重整） -->
               <div id="home-resume-bar" class="hidden" style="display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 16px; border-radius:18px; background:linear-gradient(90deg,#ECFDF5,#EFF6FF); border:3px solid #34D399;">
                 <div style="display:flex; flex-direction:column; gap:2px;">
-                  <span style="font-size:20px; font-weight:900; color:#065F46;">💾 偵測到進行中的課堂進度（重整不遺失）</span>
-                  <span id="home-resume-info" style="font-size:17px; font-weight:800; color:#047857;"></span>
+                  <span style="font-size:23px; font-weight:900; -webkit-text-stroke:0.4px currentColor; color:#065F46;">💾 偵測到進行中的課堂進度（重整不遺失）</span>
+                  <span id="home-resume-info" style="font-size:20px; font-weight:800; color:#047857;"></span>
                 </div>
                 <div style="display:flex; gap:10px;">
-                  <button onclick="resumeSavedGame()" class="btn btn-mint" style="padding:11px 20px; font-size:21px;">▶️ 繼續進度</button>
-                  <button onclick="confirmResetAll()" class="btn btn-soft" style="padding:11px 16px; font-size:19px; color:#BE123C; border-color:#FECDD3; background:#FFF1F2;">🔄 重新開始</button>
+                  <button onclick="resumeSavedGame()" class="btn btn-mint" style="padding:11px 20px; font-size:24px;">▶️ 繼續進度</button>
+                  <button onclick="confirmResetAll()" class="btn btn-soft" style="padding:11px 16px; font-size:22px; color:#BE123C; border-color:#FECDD3; background:#FFF1F2;">🔄 重新開始</button>
                 </div>
               </div>
 
               <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; padding-top:14px; border-top:3px solid #F3E8FF;">
                 <div style="display:flex; gap:10px;">
-                  <button onclick="startNewGame('round2')" class="btn btn-purple" style="padding:14px 20px; font-size:21px;">🎁 直進第二賽制</button>
-                  <button onclick="startNewGame('bonus')"  class="btn btn-sun"    style="padding:14px 20px; font-size:21px;">⚡ 直進除錯搶答</button>
+                  <button onclick="startNewGame('round2')" class="btn btn-purple" style="padding:14px 20px; font-size:25px; -webkit-text-stroke:0.4px currentColor;">🎁 直進第二賽制</button>
+                  <button onclick="startNewGame('bonus')"  class="btn btn-sun"    style="padding:14px 20px; font-size:25px; -webkit-text-stroke:0.4px currentColor;">⚡ 直進除錯搶答</button>
                 </div>
-                <button onclick="startNewGame('round1')" class="btn btn-pink" style="padding:16px 36px; font-size:28px;">🚀 開始第一賽制！</button>
+                <button onclick="startNewGame('round1')" class="btn btn-pink" style="padding:16px 36px; font-size:34px; -webkit-text-stroke:0.55px currentColor;">🚀 開始第一賽制！</button>
               </div>
             </div>
           </div>
@@ -1545,7 +1558,7 @@
           <div class="candy-panel podium-wrap">
             <div>
               <div style="font-size:52px;">🏆⭐🪙</div>
-              <h2 style="font-size:42px; font-weight:900; color:var(--ink);">教育倫理學大富翁・最終頒獎典禮</h2>
+              <h2 style="font-size:42px; font-weight:900; color:var(--ink);">教育倫理學挑戰賽・最終頒獎典禮</h2>
               <p style="font-size:23px; font-weight:700; color:var(--muted); margin-top:4px;">恭喜第1、2、4、5、6組完成所有挑戰！揭曉最終資金排行榜</p>
             </div>
 
@@ -1563,43 +1576,41 @@
         </section>
       </main>
 
-      <!-- ==================== 彈窗 A：機會與命運（嚴格 top:148px，上方總分列 100% 清晰！） ==================== -->
+      <!-- ==================== 彈窗 A：機會與命運（嚴格 top:132px，上方總分列 100% 清晰！） ==================== -->
       <div id="modal-cf" class="hidden">
         <div class="candy-panel cf-box">
           <div style="display:flex; align-items:center; justify-content:space-between;">
-            <div style="display:flex; align-items:center; gap:12px;">
-              <span style="font-size:46px;">🃏</span>
+            <div style="display:flex; align-items:center; gap:14px;">
+              <span style="font-size:56px;">🃏</span>
               <div>
-                <h3 style="font-size:34px; font-weight:900; color:var(--ink); line-height:1.15;">機會與命運時刻！（上方比分即時可見）</h3>
-                <p style="font-size:20px; font-weight:700; color:var(--muted);">依目前資金排名「由高至低」輪流選擇抽取【🌟 機會卡】或【🔮 命運卡】</p>
+                <h3 style="font-size:48px; font-weight:900; color:var(--ink); line-height:1.12;">機會與命運時刻！</h3>
+                <p style="font-size:27px; font-weight:800; color:var(--muted); margin-top:4px;">依目前資金排名「由高至低」輪流選擇抽取【⭐ 機會卡】或【🔮 命運卡】</p>
               </div>
             </div>
-            <button onclick="closeChanceFate()" class="btn btn-soft" style="padding:10px 20px; font-size:20px;">✕ 結束抽卡</button>
+            <button onclick="closeChanceFate()" class="btn btn-soft" style="padding:12px 26px; font-size:26px;">✕ 結束抽卡</button>
           </div>
 
-          <div id="cf-queue" style="display:flex; flex-wrap:wrap; gap:10px; background:#fff; padding:10px 14px; border-radius:16px; border:2px solid #EDE9FE;"></div>
+          <div id="cf-queue" style="display:flex; flex-wrap:wrap; gap:12px; background:#fff; padding:12px 16px; border-radius:18px; border:3px solid #EDE9FE;"></div>
 
-          <div id="cf-turn-bar" style="text-align:center; padding:12px 18px; border-radius:16px; background:linear-gradient(90deg,#FEF3C7,#FCE7F3,#EDE9FE); border:2px solid #F9A8D4; font-size:26px; font-weight:900; color:var(--ink);"></div>
+          <div id="cf-turn-bar" style="text-align:center; padding:14px 20px; border-radius:18px; background:linear-gradient(90deg,#FEF3C7,#FCE7F3,#EDE9FE); border:3px solid #F9A8D4; font-size:38px; font-weight:900; color:var(--ink);"></div>
 
           <div id="cf-decks" class="cf-decks">
             <button onclick="drawCFCard('chance')" class="cf-deck-btn cf-chance">
-              <div style="font-size:74px;">⭐</div>
-              <div style="font-size:38px; font-weight:900;">抽取機會卡</div>
-              <div style="font-size:22px; font-weight:700; opacity:0.95;">溫暖關懷・善的意志雙倍・自律覺醒・全場普發</div>
+              <div style="font-size:112px; line-height:1;">⭐</div>
+              <div style="font-size:62px; font-weight:900; letter-spacing:2px;">抽取機會卡</div>
             </button>
             <button onclick="drawCFCard('fate')" class="cf-deck-btn cf-fate">
-              <div style="font-size:74px;">🔮</div>
-              <div style="font-size:38px; font-weight:900;">抽取命運卡</div>
-              <div style="font-size:22px; font-weight:700; opacity:0.95;">黑馬逆轉・無知之幕・功利犧牲・命運大風吹</div>
+              <div style="font-size:112px; line-height:1;">🔮</div>
+              <div style="font-size:62px; font-weight:900; letter-spacing:2px;">抽取命運卡</div>
             </button>
           </div>
 
-          <div id="cf-result" class="hidden flip-in" style="flex:1; border-radius:24px; padding:24px; background:#fff; border:4px solid #FBBF24; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:10px;">
-            <span id="cf-res-badge" style="padding:5px 18px; border-radius:999px; font-size:20px; font-weight:900;"></span>
-            <div id="cf-res-emoji" style="font-size:66px;"></div>
-            <h4 id="cf-res-title" style="font-size:36px; font-weight:900; color:var(--ink);"></h4>
-            <p id="cf-res-desc" style="font-size:25px; font-weight:700; color:var(--muted); max-width:900px; line-height:1.45;"></p>
-            <div id="cf-res-actions" style="margin-top:8px; display:flex; flex-wrap:wrap; justify-content:center; gap:12px;"></div>
+          <div id="cf-result" class="hidden flip-in" style="flex:1; border-radius:26px; padding:26px 34px; background:#fff; border:5px solid #FBBF24; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:14px;">
+            <span id="cf-res-badge" style="padding:6px 24px; border-radius:999px; font-size:28px; font-weight:900;"></span>
+            <div id="cf-res-emoji" style="font-size:90px; line-height:1;"></div>
+            <h4 id="cf-res-title" style="font-size:52px; font-weight:900; color:#000000; line-height:1.15;"></h4>
+            <p id="cf-res-desc" style="font-size:36px; font-weight:900; color:#1E293B; max-width:1280px; line-height:1.42;"></p>
+            <div id="cf-res-actions" style="margin-top:8px; display:flex; flex-wrap:wrap; justify-content:center; gap:14px;"></div>
           </div>
         </div>
       </div>
@@ -1607,93 +1618,86 @@
       <!-- ==================== 彈窗 B：超大字「⏰ 時間到！」全場公告 ==================== -->
       <div id="modal-timeup" class="full-modal hidden">
         <div class="timeup-card flip-in">
-          <div style="font-size:86px; line-height:1;">⏰🔥</div>
-          <div style="font-size:76px; font-weight:900; color:#DC2626; line-height:1.1; text-shadow: 0 4px 0 #FECACA;">時間到！停止討論！</div>
-          <p style="font-size:32px; font-weight:900; color:#78350F;">請各組立即停止討論，準備同時亮出你們的答案！</p>
-          <button onclick="closeTimeupModal()" class="btn btn-sun" style="padding:20px 48px; font-size:30px; margin-top:8px;">✅ 收到，準備公布答案</button>
+          <div style="font-size:96px; line-height:1;">⏰🔥</div>
+          <h2 style="font-size:78px; font-weight:900; color:#DC2626; line-height:1.12;">時間到！停止討論！</h2>
+          <p style="font-size:34px; font-weight:900; color:#7F1D1D;">請各組立刻舉牌／鎖定答案，準備公布正確答案！</p>
+          <button onclick="closeTimeupModal()" class="btn btn-pink" style="padding:18px 54px; font-size:34px; margin-top:8px;">✅ 知道了，開始結算！</button>
         </div>
       </div>
 
-      <!-- ==================== 彈窗 C：超大字「🔍 放大詳解公告」投影視窗 ==================== -->
-      <div id="modal-explain" class="full-modal hidden" style="padding: 14px;">
+      <!-- ==================== 彈窗 C：超大字「🔍 放大詳解公告」 ==================== -->
+      <div id="modal-explain" class="full-modal hidden">
         <div class="explain-modal-card flip-in">
-          <div style="display:flex; align-items:center; justify-content:space-between; border-bottom:4px solid #A7F3D0; padding-bottom:14px;">
-            <div style="display:flex; align-items:center; gap:14px;">
-              <span id="big-exp-ans" class="font-num" style="padding:10px 28px; border-radius:20px; background:#059669; color:#fff; font-size:46px; font-weight:900; box-shadow:0 5px 0 #047857;">正確答案：(A)</span>
-              <span id="big-exp-kw" style="padding:10px 24px; border-radius:20px; background:#FEF3C7; color:#78350F; font-size:34px; font-weight:900; border:3px solid #F59E0B;">🔍 重點關鍵字</span>
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:14px; flex-shrink:0;">
+            <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap;">
+              <span id="big-exp-ans" class="font-num" style="padding:10px 26px; border-radius:18px; background:#059669; color:#fff; font-size:38px; font-weight:900;">正確答案：(A)</span>
+              <span id="big-exp-kw" style="padding:10px 24px; border-radius:18px; background:#FEF3C7; color:#92400E; border:3px solid #F59E0B; font-size:32px; font-weight:900;">🔍 重點關鍵字</span>
             </div>
-            <button onclick="closeBigExplain()" class="btn btn-soft" style="padding:12px 24px; font-size:28px;">✕ 關閉詳解</button>
+            <button onclick="closeBigExplain()" class="btn btn-soft" style="padding:10px 24px; font-size:26px;">✕ 關閉詳解</button>
           </div>
 
-          <div style="background:#F8FAFC; border:3px solid #CBD5E1; border-radius:20px; padding:14px 24px;">
-            <div style="font-size:24px; font-weight:900; color:#475569; margin-bottom:4px;">📌 題目回顧</div>
-            <div id="big-exp-q" style="font-size:35px; font-weight:900; color:#000000; line-height:1.34;"></div>
+          <div style="background:#F8FAFC; border:3px solid #CBD5E1; border-radius:20px; padding:16px 24px; flex-shrink:0;">
+            <div style="font-size:22px; font-weight:900; color:#64748B; margin-bottom:4px;">📌 題目回顧</div>
+            <div id="big-exp-q" style="font-size:30px; font-weight:900; color:#1E293B; line-height:1.38;"></div>
           </div>
 
-          <div class="soft-scroll" style="flex:1; overflow-y:auto; background:#FFFFFF; border:4px solid #34D399; border-radius:24px; padding:22px 30px;">
-            <div style="font-size:30px; font-weight:900; color:#059669; margin-bottom:10px;">📖【重點整理與解析】</div>
-            <div id="big-exp-body" style="font-size:46px; font-weight:900; color:#000000; line-height:1.45;"></div>
+          <div class="soft-scroll" style="flex:1; min-height:0; overflow-y:auto; background:#FFFFFF; border:4px solid #34D399; border-radius:22px; padding:22px 30px;">
+            <div style="font-size:30px; font-weight:900; -webkit-text-stroke:0.45px currentColor; color:#047857; margin-bottom:10px;">📖【重點整理與解析】</div>
+            <div id="big-exp-body" style="font-size:48px; font-weight:900; -webkit-text-stroke:0.7px currentColor; color:#000000; line-height:1.45;"></div>
           </div>
 
-          <div style="text-align:right;">
-            <button onclick="closeBigExplain()" class="btn btn-mint" style="padding:16px 42px; font-size:30px;">✅ 講解完畢，返回遊戲</button>
+          <div style="display:flex; justify-content:flex-end; flex-shrink:0;">
+            <button id="big-exp-close-btn" onclick="closeBigExplain()" class="btn btn-mint" style="padding:14px 40px; font-size:32px; -webkit-text-stroke:0.45px currentColor;">✅ 講解完畢，返回遊戲</button>
           </div>
         </div>
       </div>
 
-      <!-- ==================== 彈窗 D：第 6 題課堂時間檢查點 ==================== -->
+      <!-- ==================== 彈窗 D：第 6 題檢查點 & 二次確認彈窗 ==================== -->
       <div id="modal-checkpoint" class="full-modal hidden">
-        <div class="candy-panel" style="width:100%; max-width:820px; padding:36px; text-align:center; display:flex; flex-direction:column; gap:18px; border-color:#FBBF24;">
-          <div style="font-size:70px;">⏰</div>
-          <h3 id="cp-title" style="font-size:38px; font-weight:900; color:var(--ink);">6 題完成！</h3>
-          <p id="cp-desc" style="font-size:25px; font-weight:700; color:var(--muted); line-height:1.5;"></p>
-          <div style="display:flex; gap:16px; margin-top:6px;">
-            <button id="cp-btn-1" class="btn btn-sky"  style="flex:1; padding:16px; font-size:23px;"></button>
-            <button id="cp-btn-2" class="btn btn-pink" style="flex:1; padding:16px; font-size:23px;"></button>
+        <div class="candy-panel flip-in" style="width:100%; max-width:860px; padding:36px 40px; text-align:center; display:flex; flex-direction:column; gap:20px; border-color:#F59E0B; background:linear-gradient(155deg,#FFFFFF,#FFFBEB);">
+          <h3 id="cp-title" style="font-size:42px; font-weight:900; color:var(--ink);"></h3>
+          <p id="cp-desc" style="font-size:28px; font-weight:800; color:var(--muted); line-height:1.5;"></p>
+          <div style="display:flex; justify-content:center; gap:18px; margin-top:10px;">
+            <button id="cp-btn-1" class="btn btn-soft" style="padding:14px 30px; font-size:26px;"></button>
+            <button id="cp-btn-2" class="btn btn-pink" style="padding:14px 34px; font-size:26px;"></button>
           </div>
         </div>
       </div>
 
-      <!-- Toast 通知 -->
+      <!-- ==================== 中上方大字公告條 ==================== -->
       <div id="toast-box"></div>
     </div>
   </div>
 
-  <!-- ==================== 核心遊戲腳本 ==================== -->
   <script>
     /* =========================================================================
-       0. 嚴格 16:9 舞台等比例縮放引擎
+       0. 16:9 舞台自動縮放與全螢幕切換
        ========================================================================= */
     function fitStage() {
       const stage = document.getElementById("stage");
-      if (!stage) return;
-      const scale = Math.min(window.innerWidth / 1600, window.innerHeight / 900);
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const scale = Math.min(vw / 1600, vh / 900);
       stage.style.transform = `translate(-50%, -50%) scale(${scale})`;
     }
-    fitStage();
-    window.addEventListener("DOMContentLoaded", fitStage);
-    window.addEventListener("load", fitStage);
     window.addEventListener("resize", fitStage);
-    window.addEventListener("orientationchange", () => setTimeout(fitStage, 80));
-    document.addEventListener("fullscreenchange", () => {
-      const btn = document.getElementById("btn-fullscreen");
-      if (btn) btn.textContent = document.fullscreenElement ? "🗗 退出全螢幕" : "🖥️ 全螢幕";
-      setTimeout(fitStage, 60);
-    });
 
     function toggleFullscreen() {
       SoundEngine.jump();
       if (!document.fullscreenElement) {
-        document.documentElement.requestFullscreen?.().catch(() => {
-          showToast("💡 可按鍵盤 F11 鍵切換全螢幕投影！");
-        });
+        document.documentElement.requestFullscreen?.().catch(() => {});
       } else {
-        document.exitFullscreen?.();
+        document.exitFullscreen?.().catch(() => {});
       }
     }
+    document.addEventListener("fullscreenchange", () => {
+      const btn = document.getElementById("btn-fullscreen");
+      if (btn) btn.textContent = document.fullscreenElement ? "🗗 退出全螢幕" : "🖥️ 全螢幕";
+      setTimeout(fitStage, 80);
+    });
 
     /* =========================================================================
-       1. 完整 32 題《教育倫理學》題庫（完整重點整理與解析）
+       1. 題庫資料（第一賽制 12 題、第二賽制 12 題、加碼除錯搶答賽 8 題）
        ========================================================================= */
     const ROUND1_QUESTIONS = [
       // ★ 簡單 ($200) - 4 題
@@ -1719,170 +1723,170 @@
         question: "康德主張對於道德判斷應以何者為憑藉？",
         options: ["動機", "結果", "行為", "目的"],
         answer: "A",
-        explanation: "康德認為「只有動機可作為道德判斷的標準，行為結果與道德無關」。因為結果受外在條件（假言命令）左右，唯有出於無條件的「義務心」與善的意志（無上命令），才是真正的道德所在。"
+        explanation: "康德屬於「主內派／動機論」，認為只有「善的動機（善良意志）」可作為道德判斷的標準，行為結果易受外在條件影響，不能作為衡量道德價值的依據。"
       },
       {
         id: 4, diff: 1, diffLabel: "★ 簡單", reward: 200,
-        keyword: "亞里斯多德幸福核心",
-        question: "依亞里斯多德 (Aristotle) 的倫理學主張，何者為幸福人生的核心？",
-        options: ["關懷 (care)", "德行 (virtue)", "效益 (utility)", "金錢"],
-        answer: "B",
-        explanation: "亞里斯多德的「德行論」又稱為「幸福論」，主張人生以追求幸福或至高至善為終極目的，而在日常生活中不斷行善、秉持中庸之道以實踐「德行」，正是幸福人生的核心。"
-      },
-      // ★★ 中等 ($400) - 4 題
-      {
-        id: 5, diff: 2, diffLabel: "★★ 中等", reward: 400,
         keyword: "諾丁斯道德教育要素",
         question: "廖老師經常對學生說：「我知道你很努力要完成這份作業...」，類似的作法屬於 Nel Noddings 關懷倫理學中的哪一個道德教育要素？",
         options: ["對話", "肯定", "楷模", "實踐"],
         answer: "B",
-        explanation: "Noddings 的關懷倫理學提出四大道德教育方法：身教楷模（以身作則）、對話（傾聽）、練習實踐關懷（社區服務）、相互肯定（肯定對方背後最好的動機）。廖老師肯定學生努力的動機，正屬於「肯定」。"
+        explanation: "Noddings 提出關懷倫理四大道德教育方法：身教楷模（以身作則）、對話（傾聽）、練習實踐關懷（社區服務）、相互肯定（肯定對方背後最好的動機）。廖老師肯定學生努力的動機，正屬於「肯定」。"
+      },
+      // ★★ 中等 ($400) - 4 題
+      {
+        id: 5, diff: 2, diffLabel: "★★ 中等", reward: 400,
+        keyword: "中庸之道與德行",
+        question: "有一位教育哲學家主張德行的最高原則是中庸，例如適度的勇氣是「勇敢」，不足是「怯懦」，過度則是「魯莽」。這位哲學家是？",
+        options: ["伏爾泰", "洛克", "蘇格拉底", "亞里斯多德"],
+        answer: "D",
+        explanation: "亞里斯多德的「德行倫理學（幸福論）」主張人生以追求幸福或至善為目的，德行是後天習慣養成的傾向，且以「中庸之道」（在過與不及之間取合適位置）為主要特徵。"
       },
       {
         id: 6, diff: 2, diffLabel: "★★ 中等", reward: 400,
-        keyword: "效益論者彌爾",
-        question: "效益論者彌爾 (Mill) 主張行為之善惡，視其傾向於產生快樂或痛苦之程度為衡，其道德判斷對象為何？",
+        keyword: "彌爾效益論判斷對象",
+        question: "效益論者彌爾 (J. S. Mill) 主張行為之善惡，視其傾向於產生快樂或痛苦之程度為衡，因而他倡議的道德判斷對象為何？",
         options: ["行為動機", "行為結果", "行為者本身品格", "動機與結果銜接"],
         answer: "B",
-        explanation: "彌爾屬於「主外派／功利主義／結果論」。與邊沁只計算快樂「分量」不同，彌爾強調快樂有「性質」高低差異，但兩者皆以「行為結果」是否增進最大多數人的幸福作為善惡判斷標準。"
+        explanation: "彌爾與邊沁同屬「主外派／效益論（功利主義／結果論）」，判斷行為善惡的標準在於「行為結果」是否增進最大多數人的最大幸福或減少痛苦。"
       },
       {
         id: 7, diff: 2, diffLabel: "★★ 中等", reward: 400,
         keyword: "皮亞傑無律階段",
-        question: "依皮亞傑的道德認知發展論，「只要我喜歡有什麼不可以」的行為模式，是處於哪個道德發展階段？",
+        question: "依皮亞傑 (J. Piaget) 的道德認知發展論，「只要我喜歡有什麼不可以」的行為模式，是處於哪個道德發展階段？",
         options: ["無律", "他律", "自律", "超我"],
         answer: "A",
-        explanation: "皮亞傑將道德認知發展分為：無律期（5歲以下，感官動作反應、自我中心、不了解規則）、他律期（5~8歲，服從大人權威）、自律期（8歲以上，能從動機判斷是非）。題幹完全無視規則，屬於「無律期」。"
+        explanation: "皮亞傑將道德發展分為三期：①無律期（約5歲以下）：自我中心強、尚無規則概念；②他律期（5~8歲）：服從成人權威、依後果大小判斷；③自律期（8歲以上）：能依動機與意圖獨立判斷。"
       },
       {
         id: 8, diff: 2, diffLabel: "★★ 中等", reward: 400,
-        keyword: "品德教育促進方案",
-        question: "我國教育部推動的「品德教育促進方案」，最主要受到下列哪一種倫理學說的影響？",
-        options: ["價值澄清法", "德行倫理學", "道德虛無主義", "道德認知發展論"],
-        answer: "B",
-        explanation: "當代品德教育運動（如 Lickona 及我國品德教育促進方案）強調建立核心德目（誠實、尊重、負責、關懷等）與日常良好習慣的養成，其理論核心最主要源自亞里斯多德的「德行倫理學」。"
+        keyword: "孟子四端之說",
+        question: "115 教檢新題：班級討論中小明因緊張表達不佳，同組同學卻冷眼旁觀。教師引導學生設身處地關懷與幫助他人，此契合孟子四端之說中的何者？",
+        options: ["惻隱之心", "羞惡之心", "辭讓之心", "是非之心"],
+        answer: "A",
+        explanation: "孟子主張性善論，人皆有四端之心：①惻隱之心（憐憫與關懷他人痛苦）→仁；②羞惡之心（對惡行感羞恥厭惡）→義；③辭讓之心（謙讓尊重）→禮；④是非之心（辨別善惡）→智。"
       },
       // ★★★ 困難 ($600) - 4 題
       {
         id: 9, diff: 3, diffLabel: "★★★ 困難", reward: 600,
-        keyword: "康德三大批判名著",
+        keyword: "康德三大批判",
         question: "下列康德 (I. Kant) 的哪一本著作專注於探討道德問題，而成為倫理學的名著？",
         options: ["純粹理性批判", "實踐理性批判", "判斷力批判", "溝通行動理論"],
         answer: "B",
-        explanation: "康德著名的三大批判各自對應不同哲學領域：①《純粹理性批判》探討知識論，追求「真」；②《實踐理性批判》探討道德倫理學，追求「善」；③《判斷力批判》探討美學，追求「美」。"
+        explanation: "康德三大批判分別對應真、善、美：《純粹理性批判》探討知識與真理（真）；《實踐理性批判》探討道德與自由意志（善）；《判斷力批判》探討審美與藝術（美）。《溝通行動理論》為哈伯瑪斯著作。"
       },
       {
         id: 10, diff: 3, diffLabel: "★★★ 困難", reward: 600,
-        keyword: "康德核心概念辨析",
-        question: "下列哪一項「不是」康德 (I. Kant) 倫理學中的核心概念？",
-        options: ["中庸", "義務", "目的王國", "自律 (autonomy)"],
-        answer: "A",
-        explanation: "「中庸之道」（過與不及都不可取）是亞里斯多德德行倫理學的核心特徵；而「義務心」、「意志自律」與「把人當作目的（目的王國）」才是康德義務論的核心概念。"
+        keyword: "倫理學分支",
+        question: "下列哪一種倫理學分支，目的在於探討道德的性質、道德言語與語句邏輯，以建立倫理學討論的基礎？",
+        options: ["規範倫理學", "後設倫理學", "描述倫理學", "應用倫理學"],
+        answer: "B",
+        explanation: "倫理學分為規範倫理學（德行論、效益論、義務論）與非規範倫理學；其中「後設倫理學」專注從語言與邏輯角度分析善惡概念、道德語句的意義與性質。"
       },
       {
         id: 11, diff: 3, diffLabel: "★★★ 困難", reward: 600,
-        keyword: "中西動機論 vs 結果論",
-        question: "以下關於墨子、孟子、荀子、康德、彌爾的道德論，哪一個選項是正確的？",
+        keyword: "中西動機論與結果論",
+        question: "以下關於墨子、孟子、荀子、康德 (I. Kant)、彌爾 (J. S. Mill) 的道德論，哪一個選項是正確的？",
         options: ["孟子和荀子都是動機論者", "彌爾和康德都是動機論者", "墨子和荀子都是結果論者", "孟子和康德都是結果論者"],
         answer: "C",
-        explanation: "中西道德論對照：①主外派／結果論＝彌爾、荀子（主張化性起偽，重視後天禮法約束的結果）、墨子（染於蒼則蒼，兼愛交利重實效）；②主內派／動機論＝康德、孟子（主張順從內在四端本心即可為善）。"
+        explanation: "動機論（主內派）代表為「康德、孟子」；結果論（主外派）代表為「彌爾、邊沁、荀子、墨子」。荀子重視後天禮法約束的結果，墨子主張兼愛交利，皆屬結果論者。"
       },
       {
         id: 12, diff: 3, diffLabel: "★★★ 困難", reward: 600,
-        keyword: "倫理學分支架構",
-        question: "哪一種倫理學分支主要在探討道德的性質、道德言語的意義與邏輯關係，以建立討論基礎？",
-        options: ["規範倫理學", "後設倫理學", "描述倫理學", "應用倫理學"],
-        answer: "B",
-        explanation: "在倫理學的分支架構中，「後設倫理學」主要從語言與邏輯角度分析道德語句的意義與善惡本質；而「規範倫理學」則包含德行論、效益論、義務論等具體的道德行為準則。"
+        keyword: "社會契約論",
+        question: "林老師表述：「道德乃是理性的人為了彼此的利益，在別人同樣也會遵循的前提之下，所採納的一套人我相待的規則。」此最接近哪一種道德理論？",
+        options: ["效益論", "心理利己論", "倫理利己論", "社會契約論"],
+        answer: "D",
+        explanation: "「社會契約論」認為道德規範是理性個體在互利與彼此共同遵守的前提下，經由協議或契約所建立的行為規則，藉以保障個人權益並維持社會合作秩序。"
       }
     ];
 
     const ROUND2_QUESTIONS = [
       {
-        id: 1, hiddenReward: 300, keyword: "諾丁斯四要素",
-        question: "N. Noddings 主張關懷取向的倫理關係包括四個層面，下列何者並未包括在內？",
-        options: ["以身作則", "道德思辨", "道德對話", "相互肯定"],
-        answer: "B",
-        explanation: "Noddings 關懷倫理學的四大道德教育方法為「身教楷模（以身作則）、對話（傾聽）、練習實踐關懷、相互肯定」。強調理性推理與辯論的「道德思辨」則屬於柯爾柏格的正義倫理學。"
+        id: 101, keyword: "善的意志與義務", hiddenReward: 400,
+        question: "哪位哲學家主張道德上的善要起於善的動機或善的意志，即一個人行善必須基於純正的道德義務動機，而不能為了其他自利的目的？",
+        options: ["亞里斯多德", "柏拉圖", "康德", "彌爾"],
+        answer: "C",
+        explanation: "康德（I. Kant）主張唯有出於純正「善的意志」與「義務心」的行為才具有道德價值，強調無條件的「無上命令」，反對帶有功利或自利條件的假言命令。"
       },
       {
-        id: 2, hiddenReward: 600, keyword: "姬莉根三階段",
+        id: 102, keyword: "姬莉根三階段", hiddenReward: 600,
         question: "關懷倫理學者姬莉根 (C. Gilligan) 提出女性道德發展的三階段，下列順序何者正確？\n甲、不傷害的道德　乙、個體生存　丙、自我犧牲",
         options: ["甲→丙→乙", "甲→乙→丙", "丙→乙→甲", "乙→丙→甲"],
         answer: "D",
-        explanation: "Gilligan 在《不同的聲音》中提出女性道德發展三階段：①個人生存道德（只關注自身利益）→ ②自我犧牲道德（為了他人需求犧牲自己，維持和諧）→ ③均等／不傷害道德（自己與他人需求都重要）。"
+        explanation: "Gilligan 在《不同的聲音》中提出女性道德發展三階段：①個人生存道德（只關注自身利益）→②自我犧牲道德（為他人需求犧牲自己、求社會一致）→③均等／不傷害的道德（兼顧自己與他人需求，避免傷害任何人）。"
       },
       {
-        id: 3, hiddenReward: 400, keyword: "皮亞傑自律期",
-        question: "小玲說：「王伯伯為了載人去醫院掛急診而闖了紅燈，他闖紅燈並沒有錯。」依此判斷，小玲已達皮亞傑哪一個道德發展期？",
+        id: 103, keyword: "皮亞傑自律期", hiddenReward: 300,
+        question: "小玲說：「王伯伯為了載人去醫院掛急診而闖了紅燈，他闖紅燈並沒有錯。」依此判斷，小玲已達皮亞傑 (Piaget) 所稱的哪一個道德發展期？",
         options: ["道德成規前期", "道德成規期", "自律道德期", "他律道德期"],
         answer: "C",
-        explanation: "皮亞傑的「自律道德期（8歲以上）」兒童能有選擇地接受社會規範，能從「行為背後的動機」判斷行為好壞，不再盲從成人權威或死守外在規則。"
+        explanation: "皮亞傑「自律道德期」（約8歲以上）的兒童能理解規則可依情境彈性考量，並能從行為背後的「動機與意圖」（救人急診）來判斷是非，而非盲從外在規則與後果。"
       },
       {
-        id: 4, hiddenReward: 500, keyword: "分蛋糕的公平",
-        question: "老師討論公平分蛋糕：給大哥哥大塊、給小妹妹小塊，只要讓兩人都吃得一樣飽、得到相同滿足就是公平。此符合哪一種正義？",
+        id: 104, keyword: "需求的正義", hiddenReward: 700,
+        question: "師生討論分蛋糕給十歲哥哥和兩歲妹妹，結論是「大小不一定要相同，只要讓他們都吃得一樣飽、得到同樣的滿足，就是公平」。此觀念較符合哪一種原則？",
         options: ["分配性正義", "補償性正義", "需求的正義", "報酬的正義"],
         answer: "C",
-        explanation: "正義分配模式區分如下：①需求的正義＝依個人需求分配，使每個人需求得到相同滿足；②功績主義模式＝分配性正義（能力強報酬多）；③仁慈模式＝補償性正義（對劣勢者給予額外補償）。"
+        explanation: "「需求的正義」強調依據每個人的實際生理或心理需求進行分配，讓不同個體的「需求都能獲得相同的滿足」，而非機械式地給予完全相同的份量。"
       },
       {
-        id: 5, hiddenReward: 700, keyword: "班級公約中立",
-        question: "在制定班級公約時，林老師提醒同學先忘掉自己的身分、地位與偏好，站在超然中立的立場制定公約。這種思維呼應了何種學說？",
-        options: ["羅爾斯 (J. Rawls) 的正義論", "麥金泰 (A. MacIntyre) 的社群論", "亞里斯多德 (Aristotle) 的德行論", "諾丁斯 (N. Noddings) 的關懷倫理學"],
+        id: 105, keyword: "羅爾斯無知之幕", hiddenReward: 500,
+        question: "在制定班級公約時，林老師提醒同學要先忘掉自己的身分、地位與偏好，站在超然中立的立場來制定。這種思維呼應了何種倫理學說？",
+        options: ["羅爾斯的正義論", "麥金泰的社群論", "亞里斯多德的德行論", "諾丁斯的關懷倫理學"],
         answer: "A",
-        explanation: "羅爾斯《正義論》提出「原初立場」與「無知之幕」，立約者忘掉自身的身分地位與偏好，建構在純粹程序正義之上，以達成「正義即公平」的原則。"
+        explanation: "羅爾斯（J. Rawls）在《正義論》提出「原初立場」與「無知之幕」，主張立約者應暫時忘掉自身身分、階級與偏好，才能基於純粹程序正義制定出對所有人都公平的原則。"
       },
       {
-        id: 6, hiddenReward: 300, keyword: "知德與行德",
+        id: 106, keyword: "亞里斯多德行德", hiddenReward: 400,
         question: "亞里斯多德 (Aristotle) 將美德分成「知德」與「行德」，並主張「行德」主要透過何種方式養成？",
         options: ["慎思明辨", "批判思考", "情操陶冶", "習慣養成"],
         answer: "D",
-        explanation: "亞里斯多德將美德分為「知德／理智德行（可教之德）」與「行德／道德德行（不可教之德）」，其中「行德」非單靠智力傳授所能養成，必須透過日常生活的「習慣養成」來實踐。"
+        explanation: "亞里斯多德區分「理智德行（知德，可教之德）」與「道德德行（行德，不可教之德）」，並指出行德必須透過日常生活中的不斷實踐與「習慣養成」方能建立。"
       },
       {
-        id: 7, hiddenReward: 400, keyword: "自動守規矩",
-        question: "陳老師期許學生即使在沒有師長監督的情況下，也能出於自律心自動遵守規矩。這種教育理念最接近下列何種道德主張？",
-        options: ["功利主義", "情緒主義", "德行論", "義務論"],
-        answer: "D",
-        explanation: "康德的「義務論／主內派」主張道德教育的最終目標是養成「意志的自律」，訴諸內在的實踐理性與義務心，讓學生心安理得、自願為善，而不依賴外在的監督與獎懲。"
-      },
-      {
-        id: 8, hiddenReward: 200, keyword: "嚴格規範獎懲",
-        question: "張老師認為兒童的道德觀必須透過外在嚴格的規範與獎懲制度來建立。張老師的作法最符合下列何種學說？",
+        id: 107, keyword: "主外派獎懲觀", hiddenReward: 200,
+        question: "陳老師認為要讓學生表現良好行為，必須透過嚴格的規範，並經常使用獎懲來建立學生的道德觀。陳老師的想法是基於下列何種道德學說？",
         options: ["主內派", "主外派", "折衷派", "精神分析派"],
         answer: "B",
-        explanation: "「主外派」強調道德教育手段應採用外在的「獎賞與懲罰」，其道德訓練過程是由外而內，依序為三階段：獎懲 → 服從 → 自制。"
+        explanation: "「主外派」（如效益論、功利主義）主張道德訓練是由外而內（獎懲→服從→自制），重視透過外在規範與獎賞懲罰來塑造良好的行為結果。"
       },
       {
-        id: 9, hiddenReward: 300, keyword: "孤兒院關懷",
-        question: "蔡老師帶領學生到孤兒院關懷院童，並進行反思與撰寫心得。此較屬於諾丁絲 (N. Noddings) 關懷倫理學中哪一種方法？",
+        id: 108, keyword: "關懷倫理實踐", hiddenReward: 500,
+        question: "蔡老師帶領學生到孤兒院關懷院童，並進行反思與撰寫心得。此較屬於諾丁絲 (N. Noddings) 關懷倫理學中哪一種道德教育方法？",
         options: ["身教", "實踐", "肯定", "合作"],
         answer: "B",
-        explanation: "Noddings 四大德育方法中的「實踐（練習實踐關懷，如社區服務）」，就是安排學生在真實情境中實際付出關懷行動，從實作與反思中學會同理與照顧他人。"
+        explanation: "Noddings 四大關懷德育方法包含：身教楷模、對話、實踐、肯定。帶領學生參與社區服務、探訪孤兒院並親身付出關懷，即屬於「實踐（練習實踐關懷）」。"
       },
       {
-        id: 10, hiddenReward: 400, keyword: "說謊損害福祉",
-        question: "陳同學問老師為何不能說謊，老師回應「說謊有違社會互信，會損害大眾福祉」。請問老師的道德論證偏向下列何種倫理學？",
+        id: 109, keyword: "效益論不說謊", hiddenReward: 300,
+        question: "陳同學問老師為何不能說謊，老師回應：「說謊有違社會互信，會損害大眾福祉。」請問老師的道德論證偏向下列何種倫理學？",
         options: ["德行論", "情緒論", "效益論", "義務論"],
         answer: "C",
-        explanation: "「效益論／功利主義」屬於主外派結果論，以行為後果是否增進「最大多數人的最大幸福」或是否損害大眾福祉，作為判斷是非善惡的依據。"
+        explanation: "老師從說謊所造成的「後果」（破壞社會互信、損害大眾整體福祉）來判斷行為的對錯，正是「效益論（功利主義／結果論）」的核心思維。"
       },
       {
-        id: 11, hiddenReward: 700, keyword: "把人當作目的",
-        question: "康德主張應該把人當作目的看待，不能把人當作工具利用。下列教師的作為何者最符合把學生當作目的看待？",
+        id: 110, keyword: "最高善即幸福", hiddenReward: 600,
+        question: "亞里斯多德在《尼各馬科倫理學》中主張，存在一個所有行為的共同最終目的（最高善），這個最高善即是？",
+        options: ["幸福", "節制", "睿智", "勇敢"],
+        answer: "A",
+        explanation: "亞里斯多德的德行倫理學又稱「幸福論」，主張人生追求的終極目的與最高善就是「幸福（Eudaimonia）」，而實踐德行正是通往幸福人生的核心。"
+      },
+      {
+        id: 111, keyword: "人為目的非工具", hiddenReward: 800,
+        question: "114 教檢新題：康德主張應該把人當作目的看待，不能把人當作工具利用。下列教師作為何者最符合把學生當作目的看待？",
         options: [
-          "鼓勵學生用功讀書，成為同儕欽羨的好榜樣",
-          "鼓勵學生勤奮努力，成為具職場即戰力的人",
-          "鼓勵學生有好表現，成為為校爭光的好學生",
-          "鼓勵學生自我探索，成為一個理性自律的人"
+          "鼓勵學生用功成為同儕榜樣",
+          "鼓勵學生努力成為職場即戰力",
+          "鼓勵學生表現優異為校爭光",
+          "鼓勵學生自我探索成為理性自律的人"
         ],
         answer: "D",
-        explanation: "114 教檢新題！康德主張「把人當作目的而非工具」，道德教育目標在養成自覺的品性、自由人格與「意志的自律」。A、B、C 皆將學生視為榮譽或職場的工具，唯有 D 尊重學生的主體價值。"
+        explanation: "康德「目的王國」強調每個理性個體本身就是目的，不可被工具化。(A)(B)(C) 皆把學生當成榜樣、職場或學校榮譽的工具；唯有 (D) 尊重學生主體性，培養理性自律的人格。"
       },
       {
-        id: 12, hiddenReward: 800, keyword: "飢餓遊戲差異原則",
-        question: "電影《飢餓遊戲》中「首都控制所有資源，其他 12 區相對貧困」。若依羅爾斯正義論中的「差異原則」，下列何者最符合？",
+        id: 112, keyword: "飢餓遊戲差異原則", hiddenReward: 700,
+        question: "114 教檢新題：教師藉由電影《飢餓遊戲》「首都控制所有資源，其他 12 區處於貧困」，引導學生運用羅爾斯 (J. Rawls) 差異原則思考資源分配，何者最符合？",
         options: [
           "首都及 12 區平均分配資源",
           "依據每個人的社會貢獻分配",
@@ -1978,7 +1982,7 @@
     ];
 
     /* =========================================================================
-       2. 機會卡（10張）與命運卡（10張）
+       2. 機會卡（15張）與命運卡（15張）
        ========================================================================= */
     const CHANCE_CARDS = [
       { id: "c1",  emoji: "💗", title: "諾丁斯的溫暖關懷", desc: "展現真誠的專注與肯定！直接獲得關懷金幣 +$300！" },
@@ -1988,9 +1992,14 @@
       { id: "c5",  emoji: "🪙", title: "彌爾的快樂計算機", desc: "最大多數人的最大幸福！本組 +$200，全場其他組同享 +$100！" },
       { id: "c6",  emoji: "🌱", title: "孟子惻隱之心獎學金", desc: "仁者愛人！獲得品德教育獎學金 +$300！" },
       { id: "c7",  emoji: "🏛️", title: "目的王國榮譽徽章", desc: "尊重每個人為目的本身！獲得榮譽金幣 +$350！" },
-      { id: "c8",  emoji: "🤝", title: "社會契約互利紅利", desc: "遵守理性契約共創雙贏！本組 +$250，且下一題答對雙倍 🔥！" },
+      { id: "c8",  emoji: "🤝", title: "社會契約互利紅利", desc: "遵守理性契約共創雙贏！本組 +$250，且下一題答對雙倍 ⭐！" },
       { id: "c9",  emoji: "🎓", title: "蘇格拉底產婆術頓悟", desc: "思辨力大爆發！立刻獲得智慧金幣 +$300！" },
-      { id: "c10", emoji: "✨", title: "典範學習楷模獎", desc: "成為全班效法的品德楷模！直接入帳 +$350！" }
+      { id: "c10", emoji: "✨", title: "典範學習楷模獎", desc: "成為全班效法的品德楷模！直接入帳 +$350！" },
+      { id: "c11", emoji: "💎", title: "隱藏金幣磚塊連擊", desc: "連頂問號磚塊大爆金幣！本組直接獲得 +$500 超級大獎！" },
+      { id: "c12", emoji: "🛡️", title: "補償性正義紅利", desc: "從目前第一名獲得 $150 學習紅利，加上系統加碼 +$200（若本組即第一名直接 +$350）！" },
+      { id: "c13", emoji: "🎰", title: "幸運蘑菇拉霸機", desc: "手氣大爆發！按下拉霸，隨機抽出 +$200、+$350、+$500 或 +$600 獎金！" },
+      { id: "c14", emoji: "💌", title: "關懷同盟送暖紅包", desc: "選擇場上任一組結盟！本組與對方「各獲得 +$250」，共創雙贏！" },
+      { id: "c15", emoji: "🚀", title: "道德認知跳級加速", desc: "一口氣邁向後習俗自律期！立刻獲得 +$300，外加「下一題雙倍 ⭐」！" }
     ];
 
     const FATE_CARDS = [
@@ -2000,10 +2009,15 @@
       { id: "f4",  emoji: "🌀", title: "掉進水管：道德兩難", desc: "陷入電車難題猶豫不決！本組扣除 -$150！" },
       { id: "f5",  emoji: "🐎", title: "差異原則黑馬逆轉", desc: "優先照顧弱勢！若目前排名為最後兩名，直接暴衝 +$500；否則小獎 +$100！" },
       { id: "f6",  emoji: "🌪️", title: "命運大風吹", desc: "隨機與場上另一組進行資金流動：隨機對手給本組或本組給對手 $200！" },
-      { id: "f7",  emoji: "⚖️", title: "過度與不及的代價", desc: "偏離中庸之道！本組扣除 -$150，但獲得「下一題雙倍 🔥」補償！" },
-      { id: "f8",  emoji: "🎯", title: "倫理思辨挑戰書", desc: "向對手丟出紅龜殼！指定場上任一其他組別扣除 -$200！" },
+      { id: "f7",  emoji: "⚖️", title: "過度與不及的代價", desc: "偏離中庸之道！本組扣除 -$150，但獲得「下一題雙倍 ⭐」補償！" },
+      { id: "f8",  emoji: "🎯", title: "紅龜殼狙擊挑戰書", desc: "向對手丟出紅龜殼！指定場上任一其他組別扣除 -$200！" },
       { id: "f9",  emoji: "🪙", title: "道德運氣金幣", desc: "外在運氣決定勝負！擲金幣：正面獲得 +$400，反面扣除 -$200！" },
-      { id: "f10", emoji: "🌈", title: "關懷同心圓募款", desc: "愛心捐款給全班：本組捐出 $200，其餘 4 組各得 +$50！" }
+      { id: "f10", emoji: "🌈", title: "關懷同心圓募款", desc: "愛心捐款給全班：本組捐出 $200，其餘 4 組各得 +$50！" },
+      { id: "f11", emoji: "🐢", title: "藍龜殼精準打擊", desc: "直擊目前第一名扣除 -$300！（若本組即為第一名，改扣 -$150 並獲下題雙倍 ⭐）" },
+      { id: "f12", emoji: "🔄", title: "命運資金大交換", desc: "神級逆轉機會！指定場上任一組「直接交換全部資金」（或放棄交換改領 +$100）！" },
+      { id: "f13", emoji: "⚖️", title: "平等主義均富重分配", desc: "全場 5 組資金全部集中後「平均分配」，所有組別瞬間回到同一起跑線！" },
+      { id: "f14", emoji: "⚡", title: "全場閃電縮小攻擊", desc: "閃電劈下！除了本組毫髮無傷外，其餘 4 組全部扣除 -$150！" },
+      { id: "f15", emoji: "🎡", title: "刺激命運大輪盤", desc: "心跳加速！轉動命運輪盤：可能抱回 +$600 或 +$200，也可能慘扣 -$200 或 -$300！" }
     ];
 
     /* =========================================================================
@@ -2223,6 +2237,7 @@
       r2: { activeIdx: null, picker: 0, locked: false, settled: false, done: new Set(), bets: {}, choices: {}, lastDeltas: {}, cp6: false },
       bonus: { idx: 0, ansRevealed: false, debugRevealed: new Set() },
       cf: { queue: [], turn: 0, onDone: null },
+      pendingSettle: null,
       timers: {
         r1:    { sec: 45, dur: 45, run: false, id: null, color: "#2EA3F2" },
         r2:    { sec: 45, dur: 45, run: false, id: null, color: "#8B5CF6" },
@@ -2268,7 +2283,8 @@
             idx: state.bonus.idx,
             ansRevealed: state.bonus.ansRevealed,
             debugRevealed: Array.from(state.bonus.debugRevealed)
-          }
+          },
+          pendingSettle: state.pendingSettle
         };
         localStorage.setItem(SAVE_KEY, JSON.stringify(payload));
       } catch (e) {
@@ -2294,6 +2310,22 @@
           const m = savedT ? savedT.money : state.startMoney;
           return { ...ft, money: m, displayMoney: m, doubleNext: !!(savedT && savedT.doubleNext) };
         });
+
+        // 若上次剛好在詳解視窗尚未結算時重整，直接補套用分數避免遺失
+        if (d.pendingSettle && d.pendingSettle.deltas) {
+          Object.entries(d.pendingSettle.deltas).forEach(([k, v]) => {
+            const t = state.teams.find(x => x.id === Number(k));
+            if (t && v !== 0) {
+              t.money = Math.max(0, t.money + v);
+              t.displayMoney = t.money;
+            }
+          });
+          (d.pendingSettle.doubleUsedIds || []).forEach(id => {
+            const t = state.teams.find(x => x.id === Number(id));
+            if (t) t.doubleNext = false;
+          });
+        }
+        state.pendingSettle = null;
 
         if (d.r1) {
           state.r1 = {
@@ -2393,18 +2425,18 @@
       const box = document.getElementById("home-teams-showcase");
       box.innerHTML = state.teams.map(t => `
         <div class="team-chip" style="background:${t.bg}; border-color:${t.border};">
-          <div style="font-size:42px; line-height:1;">${t.avatar}</div>
+          <div style="font-size:44px; line-height:1;">${t.avatar}</div>
           <div>
-            <div style="font-size:25px; font-weight:900; color:var(--ink);">${t.name}</div>
-            <div class="font-num" style="font-size:19px; font-weight:900; color:#B45309;">$${(state.hasActiveGame ? t.money : state.startMoney).toLocaleString()}</div>
+            <div style="font-size:30px; font-weight:900; -webkit-text-stroke:0.5px currentColor; color:var(--ink);">${t.name}</div>
+            <div class="font-num" style="font-size:24px; font-weight:900; -webkit-text-stroke:0.4px currentColor; color:#B45309;">$${(state.hasActiveGame ? t.money : state.startMoney).toLocaleString()}</div>
           </div>
         </div>
       `).join("") + `
         <div class="team-chip" style="background:#F8FAFC; border:3px dashed #CBD5E1; opacity:0.85;">
-          <div style="font-size:38px; line-height:1;">🎤</div>
+          <div style="font-size:40px; line-height:1;">🎤</div>
           <div>
-            <div style="font-size:21px; font-weight:900; color:#64748B;">第3組</div>
-            <div style="font-size:16px; font-weight:800; color:#94A3B8;">本場主持群</div>
+            <div style="font-size:26px; font-weight:900; -webkit-text-stroke:0.4px currentColor; color:#64748B;">第3組</div>
+            <div style="font-size:20px; font-weight:800; color:#94A3B8;">本場主持群</div>
           </div>
         </div>
       `;
@@ -2614,29 +2646,32 @@
     }
 
     /* =========================================================================
-       8. 倒數計時器（72px 特大數字 ＋ 最後 10 秒 Hurry Up 加速 ＋ 時間到超大彈窗）
+       8. 倒數計時器系統（支援 -5秒 / +5秒，最後 10 秒 Hurry Up 加速壓迫感）
        ========================================================================= */
-    const RING_CIRC = 263.89;
-
     function updateTimerUI(key) {
       const t = state.timers[key];
-      const textEl = document.getElementById(`${key}-timer-text`);
-      const ringEl = document.getElementById(`${key}-timer-ring`);
-      const btnEl  = document.getElementById(`${key}-timer-btn`);
-      const cardEl = document.getElementById(`${key}-timer-card`);
-      if (!textEl) return;
+      const card = document.getElementById(`${key}-timer-card`);
+      const ring = document.getElementById(`${key}-timer-ring`);
+      const text = document.getElementById(`${key}-timer-text`);
+      const btn  = document.getElementById(`${key}-timer-btn`);
+      if (!card || !ring || !text || !btn) return;
 
-      textEl.textContent = t.sec;
-      const ratio = t.dur > 0 ? Math.max(0, Math.min(1, t.sec / t.dur)) : 0;
-      ringEl.style.strokeDashoffset = RING_CIRC * (1 - ratio);
-      btnEl.textContent = t.run ? "⏸ 暫停" : "▶ 開始";
+      const isUrgent = t.run && t.sec <= 10 && t.sec > 0;
+      const pct = t.dur > 0 ? Math.max(0, Math.min(1, t.sec / t.dur)) : 0;
+      ring.style.strokeDashoffset = (263.89 * (1 - pct)).toFixed(2);
+      ring.style.stroke = isUrgent ? "#EF4444" : t.color;
 
-      const isUrg = t.run && t.sec > 0 && t.sec <= 10;
-      ringEl.style.stroke = isUrg ? "#EF4444" : t.color;
-      textEl.className = `ring-num ${isUrg ? "urgent" : ""}`;
-      cardEl.classList.toggle("timer-urgent", isUrg);
-      document.getElementById("urgent-vignette").classList.toggle("active", isUrg);
-      SoundEngine.setUrgent(isUrg);
+      text.textContent = t.sec;
+      text.className = `ring-num ${isUrgent ? "urgent" : ""}`;
+      if (!isUrgent) text.style.color = key === "r2" ? "#6D28D9" : key === "bonus" ? "#B45309" : "#0369A1";
+      else text.style.color = "";
+
+      card.classList.toggle("timer-urgent", isUrgent);
+      btn.textContent = t.run ? "⏸ 暫停" : "▶ 開始";
+
+      const anyUrgent = ["r1", "r2", "bonus"].some(k => state.timers[k].run && state.timers[k].sec <= 10 && state.timers[k].sec > 0);
+      document.getElementById("urgent-vignette").classList.toggle("active", anyUrgent);
+      SoundEngine.setUrgent(anyUrgent);
     }
 
     function setTimer(key, sec) {
@@ -2650,16 +2685,8 @@
     function adjustTimer(key, delta) {
       SoundEngine.jump();
       const t = state.timers[key];
-      t.sec = Math.max(1, t.sec + delta);
-      if (!t.run) t.dur = Math.max(t.sec, t.dur);
-      else t.dur = Math.max(t.dur, t.sec);
-      updateTimerUI(key);
-    }
-
-    function resetTimer(key) {
-      SoundEngine.jump();
-      stopTimer(key);
-      state.timers[key].sec = state.timers[key].dur;
+      t.sec = Math.max(1, Math.min(300, t.sec + delta));
+      if (t.sec > t.dur) t.dur = t.sec;
       updateTimerUI(key);
     }
 
@@ -2667,11 +2694,19 @@
       SoundEngine.init();
       SoundEngine.jump();
       const t = state.timers[key];
-      if (t.run) stopTimer(key);
-      else {
+      if (t.run) {
+        stopTimer(key);
+      } else {
         if (t.sec <= 0) t.sec = t.dur;
         startTimer(key);
       }
+    }
+
+    function resetTimer(key) {
+      SoundEngine.jump();
+      stopTimer(key);
+      state.timers[key].sec = state.timers[key].dur;
+      updateTimerUI(key);
     }
 
     function startTimer(key) {
@@ -2721,7 +2756,7 @@
     }
 
     /* =========================================================================
-       9. 超大字「🔍 放大詳解公告」視窗
+       9. 超大字「🔍 放大詳解公告」視窗（關閉後才執行待結算分數跳動！）
        ========================================================================= */
     function openBigExplain(mode, silent = false) {
       if (!silent) SoundEngine.powerUp();
@@ -2732,12 +2767,41 @@
       document.getElementById("big-exp-kw").textContent = `🔍 重點關鍵字：${q.keyword}`;
       document.getElementById("big-exp-q").innerHTML = q.question.replace(/\n/g, "<br>");
       document.getElementById("big-exp-body").textContent = q.explanation;
+
+      const closeBtn = document.getElementById("big-exp-close-btn");
+      if (closeBtn) {
+        if (state.pendingSettle) {
+          closeBtn.textContent = "🪙 講解完畢，結算分數！";
+          closeBtn.className = "btn btn-sun";
+        } else {
+          closeBtn.textContent = "✅ 講解完畢，返回遊戲";
+          closeBtn.className = "btn btn-mint";
+        }
+      }
       document.getElementById("modal-explain").classList.remove("hidden");
     }
 
     function closeBigExplain() {
-      SoundEngine.jump();
       document.getElementById("modal-explain").classList.add("hidden");
+
+      // 若有待結算分數，等詳解視窗收起後再播放音效、跳動總分與放彩帶！
+      if (state.pendingSettle) {
+        const p = state.pendingSettle;
+        state.pendingSettle = null;
+        setTimeout(() => {
+          (p.doubleUsedIds || []).forEach(id => {
+            const t = state.teams.find(x => x.id === id);
+            if (t) t.doubleNext = false;
+          });
+          if (p.winners > 0) SoundEngine.coin();
+          else SoundEngine.pipeFail();
+          applyDeltas(p.deltas, true);
+          if (p.mode === "r1") renderR1Stage();
+          if (p.mode === "r2") renderR2Stage();
+        }, 160);
+      } else {
+        SoundEngine.jump();
+      }
     }
 
     /* =========================================================================
@@ -2892,7 +2956,7 @@
         row.className = `team-ans-row ${rowClass}`;
         row.innerHTML = `
           <div style="display:flex; flex-direction:column; gap:1px; min-width:86px;">
-            <span style="font-size:20px; font-weight:900;">${t.avatar} ${t.name}</span>
+            <span style="font-size:23px; font-weight:900; -webkit-text-stroke:0.4px currentColor;">${t.avatar} ${t.name}</span>
             ${statusHtml}
           </div>
           <div class="ans-btns">
@@ -2930,6 +2994,7 @@
       state.r1.lastGains = {};
 
       const deltas = {};
+      const doubleUsedIds = [];
       let winners = 0;
       state.teams.forEach(t => {
         const ok = state.r1.choices[t.id] === q.answer;
@@ -2937,14 +3002,17 @@
         const gain = ok ? q.reward * mult : 0;
         deltas[t.id] = gain;
         state.r1.lastGains[t.id] = gain;
-        if (ok) { winners++; t.doubleNext = false; }
+        if (ok) {
+          winners++;
+          if (t.doubleNext) doubleUsedIds.push(t.id);
+        }
       });
 
-      if (winners > 0) SoundEngine.coin();
-      else SoundEngine.pipeFail();
-
-      applyDeltas(deltas, true);
+      // 先存成待結算，等縮小／關閉詳解視窗後再讓全班看到分數跳動！
+      state.pendingSettle = { mode: "r1", deltas, winners, doubleUsedIds };
+      SoundEngine.powerUp();
       renderR1Stage();
+      saveState();
       openBigExplain("r1", true);
     }
 
@@ -3136,7 +3204,7 @@
           row.className = `team-ans-row ${rowClass}`;
           row.innerHTML = `
             <div style="display:flex; flex-direction:column; gap:1px; min-width:96px;">
-              <span style="font-size:19px; font-weight:900;">${t.avatar} ${t.name}</span>
+              <span style="font-size:22px; font-weight:900; -webkit-text-stroke:0.4px currentColor;">${t.avatar} ${t.name}</span>
               ${statusHtml}
             </div>
             <div class="ans-btns">
@@ -3193,6 +3261,7 @@
       state.r2.lastDeltas = {};
 
       const deltas = {};
+      const doubleUsedIds = [];
       let winners = 0;
       state.teams.forEach(t => {
         const bet = state.r2.bets[t.id] || 0;
@@ -3201,14 +3270,17 @@
         const d = ok ? (q.hiddenReward + bet) * mult : -bet;
         deltas[t.id] = d;
         state.r2.lastDeltas[t.id] = d;
-        if (ok) { winners++; t.doubleNext = false; }
+        if (ok) {
+          winners++;
+          if (t.doubleNext) doubleUsedIds.push(t.id);
+        }
       });
 
-      if (winners > 0) SoundEngine.coin();
-      else SoundEngine.pipeFail();
-
-      applyDeltas(deltas, true);
+      // 先存成待結算，等縮小／關閉詳解視窗後再讓全班看到分數跳動！
+      state.pendingSettle = { mode: "r2", deltas, winners, doubleUsedIds };
+      SoundEngine.powerUp();
       renderR2Stage();
+      saveState();
       openBigExplain("r2", true);
     }
 
@@ -3274,7 +3346,7 @@
         const t = state.teams.find(x => x.id === tid);
         const curr = idx === state.cf.turn;
         const done = idx < state.cf.turn;
-        return `<div style="padding:6px 14px; border-radius:12px; font-size:19px; font-weight:900; border:2px solid ${
+        return `<div style="padding:8px 18px; border-radius:14px; font-size:26px; font-weight:900; border:3px solid ${
           curr ? '#DB2777' : done ? '#6EE7B7' : '#CBD5E1'
         }; background:${
           curr ? '#EC4899' : done ? '#ECFDF5' : '#F8FAFC'
@@ -3317,20 +3389,58 @@
         state.teams.filter(o => o.id !== t.id).forEach(o => {
           const b = document.createElement("button");
           b.className = "btn btn-purple";
-          b.style.cssText = "padding:12px 22px; font-size:21px;";
+          b.style.cssText = "padding:14px 24px; font-size:28px;";
           b.textContent = `🎯 扣 ${o.avatar} ${o.name} -$200`;
           b.onclick = () => {
             SoundEngine.pipeFail();
-            cfFinishTurn({ [o.id]: -200 }, `🎯 ${t.name} 指定 ${o.name} 扣除 $200！`);
+            cfFinishTurn({ [o.id]: -200 }, `🎯 ${t.name} 丟出紅龜殼，${o.name} 扣除 $200！`);
           };
           act.appendChild(b);
         });
+      } else if (card.id === "c14") {
+        state.teams.filter(o => o.id !== t.id).forEach(o => {
+          const b = document.createElement("button");
+          b.className = "btn btn-mint";
+          b.style.cssText = "padding:14px 24px; font-size:28px;";
+          b.textContent = `💌 與 ${o.avatar} ${o.name} 各得 +$250`;
+          b.onclick = () => {
+            SoundEngine.powerUp();
+            cfFinishTurn({ [t.id]: 250, [o.id]: 250 }, `💌 ${t.name} 與 ${o.name} 溫馨結盟，各獲得 +$250！`);
+          };
+          act.appendChild(b);
+        });
+      } else if (card.id === "f12") {
+        state.teams.filter(o => o.id !== t.id).forEach(o => {
+          const b = document.createElement("button");
+          b.className = "btn btn-pink";
+          b.style.cssText = "padding:14px 22px; font-size:26px;";
+          b.textContent = `🔄 與 ${o.avatar} ${o.name} 交換 ($${o.money.toLocaleString()})`;
+          b.onclick = () => {
+            const diff = o.money - t.money;
+            SoundEngine.powerUp();
+            cfFinishTurn({ [t.id]: diff, [o.id]: -diff }, `🔄 大逆轉！${t.name} 與 ${o.name} 交換全部資金！`);
+          };
+          act.appendChild(b);
+        });
+        const keepBtn = document.createElement("button");
+        keepBtn.className = "btn btn-soft";
+        keepBtn.style.cssText = "padding:14px 22px; font-size:26px;";
+        keepBtn.textContent = "🙅 不交換（改領 +$100）";
+        keepBtn.onclick = () => {
+          SoundEngine.coin();
+          cfFinishTurn({ [t.id]: 100 }, `🪙 ${t.name} 放棄交換，穩穩領取 +$100！`);
+        };
+        act.appendChild(keepBtn);
       } else if (card.id === "f9") {
-        act.innerHTML = `<button id="cf-coin-btn" onclick="cfCoinFlip(${t.id})" class="btn btn-sun" style="padding:14px 36px; font-size:25px;">🪙 按下擲出道德運氣金幣！</button>`;
+        act.innerHTML = `<button id="cf-coin-btn" onclick="cfCoinFlip(${t.id})" class="btn btn-sun" style="padding:16px 40px; font-size:32px;">🪙 按下擲出道德運氣金幣！</button>`;
+      } else if (card.id === "c13") {
+        act.innerHTML = `<button id="cf-slot-btn" onclick="cfLuckySlot(${t.id})" class="btn btn-sun" style="padding:16px 40px; font-size:32px;">🎰 按下啟動幸運拉霸機！</button>`;
+      } else if (card.id === "f15") {
+        act.innerHTML = `<button id="cf-wheel-btn" onclick="cfFateWheel(${t.id})" class="btn btn-purple" style="padding:16px 40px; font-size:32px;">🎡 按下轉動命運大輪盤！</button>`;
       } else {
         const b = document.createElement("button");
         b.className = "btn btn-mint";
-        b.style.cssText = "padding:14px 36px; font-size:25px;";
+        b.style.cssText = "padding:16px 42px; font-size:32px;";
         b.textContent = "✨ 立即套用卡片效果！";
         b.onclick = () => cfApplyCard(card.id, t);
         act.appendChild(b);
@@ -3347,6 +3457,49 @@
         if (heads) { SoundEngine.powerUp(); cfFinishTurn({ [tid]: 400 }, "🪙 擲出正面！獲得 +$400！"); }
         else       { SoundEngine.pipeFail(); cfFinishTurn({ [tid]: -200 }, "🪙 擲出反面！扣除 -$200！"); }
       }, 600);
+    }
+
+    function cfLuckySlot(tid) {
+      const btn = document.getElementById("cf-slot-btn");
+      btn.disabled = true;
+      SoundEngine.coin();
+      const prizes = [200, 350, 500, 600];
+      let ticks = 0;
+      const timer = setInterval(() => {
+        ticks++;
+        const preview = prizes[ticks % prizes.length];
+        document.getElementById("cf-res-title").textContent = `🎰 獎金跳動中... +$${preview}`;
+        if (ticks >= 8) {
+          clearInterval(timer);
+          const win = prizes[Math.floor(Math.random() * prizes.length)];
+          document.getElementById("cf-res-emoji").textContent = win >= 500 ? "🎉" : "🪙";
+          document.getElementById("cf-res-title").textContent = `恭喜抽中 +$${win}！`;
+          SoundEngine.powerUp();
+          cfFinishTurn({ [tid]: win }, `🎰 幸運拉霸開獎！直接獲得 +$${win}！`);
+        }
+      }, 90);
+    }
+
+    function cfFateWheel(tid) {
+      const btn = document.getElementById("cf-wheel-btn");
+      btn.disabled = true;
+      SoundEngine.jump();
+      const outcomes = [600, 200, -200, -300];
+      let ticks = 0;
+      const timer = setInterval(() => {
+        ticks++;
+        const preview = outcomes[ticks % outcomes.length];
+        document.getElementById("cf-res-title").textContent = `🎡 輪盤旋轉中... ${preview > 0 ? '+' : '-'}$${Math.abs(preview)}`;
+        if (ticks >= 9) {
+          clearInterval(timer);
+          const res = outcomes[Math.floor(Math.random() * outcomes.length)];
+          document.getElementById("cf-res-emoji").textContent = res > 0 ? "🌟" : "💥";
+          document.getElementById("cf-res-title").textContent = res > 0 ? `大吉！獲得 +$${res}` : `慘遭重擊！扣除 -$${Math.abs(res)}`;
+          if (res > 0) SoundEngine.powerUp();
+          else SoundEngine.pipeFail();
+          cfFinishTurn({ [tid]: res }, `🎡 命運輪盤結果：${res > 0 ? '+' : '-'}$${Math.abs(res)}！`);
+        }
+      }, 95);
     }
 
     function cfApplyCard(cid, t) {
@@ -3368,6 +3521,16 @@
       else if (cid === "c8") { t.doubleNext = true; SoundEngine.powerUp(); cfFinishTurn({ [t.id]: 250 }, `🤝 ${t.name} +$250 且下題雙倍 ⭐！`); }
       else if (cid === "c9") { SoundEngine.coin(); cfFinishTurn({ [t.id]: 300 }, `🎓 ${t.name} 獲得 +$300！`); }
       else if (cid === "c10"){ SoundEngine.powerUp(); cfFinishTurn({ [t.id]: 350 }, `✨ ${t.name} 獲得 +$350！`); }
+      else if (cid === "c11"){ SoundEngine.fanfare(); cfFinishTurn({ [t.id]: 500 }, `💎 連擊大獎！${t.name} 獲得 +$500！`); }
+      else if (cid === "c12"){
+        if (first.id === t.id) {
+          SoundEngine.powerUp(); cfFinishTurn({ [t.id]: 350 }, `🛡️ ${t.name} 已是第一名，直接獲得 +$350！`);
+        } else {
+          const take = Math.min(150, first.money);
+          SoundEngine.powerUp(); cfFinishTurn({ [first.id]: -take, [t.id]: take + 200 }, `🛡️ 補償紅利！${t.name} 獲得 +$${take + 200}（含 ${first.name} 轉移 $${take}）！`);
+        }
+      }
+      else if (cid === "c15"){ t.doubleNext = true; SoundEngine.powerUp(); cfFinishTurn({ [t.id]: 300 }, `🚀 ${t.name} 跳級加速 +$300，外加下題雙倍 ⭐！`); }
       else if (cid === "f1") {
         if (first.id === t.id) {
           SoundEngine.coin(); cfFinishTurn({ [t.id]: 250 }, `🎭 ${t.name} 已是第一名，直接獲得 +$250！`);
@@ -3410,6 +3573,26 @@
       else if (cid === "f10") {
         const d = {}; state.teams.forEach(x => { d[x.id] = x.id === t.id ? -200 : 50; });
         SoundEngine.coin(); cfFinishTurn(d, `🌈 ${t.name} 捐出 $200，其餘各組 +$50！`);
+      }
+      else if (cid === "f11") {
+        if (first.id === t.id) {
+          t.doubleNext = true;
+          SoundEngine.pipeFail(); cfFinishTurn({ [t.id]: -150 }, `🐢 藍龜殼反彈！${t.name} 扣除 -$150，獲得下題雙倍 ⭐！`);
+        } else {
+          SoundEngine.pipeFail(); cfFinishTurn({ [first.id]: -300 }, `🐢 藍龜殼直擊第一名 ${first.name}，扣除 -$300！`);
+        }
+      }
+      else if (cid === "f13") {
+        const total = state.teams.reduce((s, x) => s + x.money, 0);
+        const avg = Math.round(total / state.teams.length / 50) * 50;
+        const d = {};
+        state.teams.forEach(x => { d[x.id] = avg - x.money; });
+        SoundEngine.powerUp(); cfFinishTurn(d, `⚖️ 平等主義均富重分配！全場 5 組資金統一為 $${avg.toLocaleString()}！`);
+      }
+      else if (cid === "f14") {
+        const d = {};
+        state.teams.forEach(x => { if (x.id !== t.id) d[x.id] = -150; });
+        SoundEngine.pipeFail(); cfFinishTurn(d, `⚡ 閃電劈下！除 ${t.name} 外，其餘 4 組皆扣除 -$150！`);
       }
     }
 
