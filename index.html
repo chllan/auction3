@@ -638,10 +638,12 @@
       background: #F8F5FF;
       border: 3px solid #E4D7FE;
       border-radius: 20px;
-      padding: 14px 20px;
-      max-height: 225px;
+      padding: 18px 24px;
+      flex: 1;
+      min-height: 0;
       overflow-y: auto;
-      flex-shrink: 0;
+      display: flex;
+      align-items: center;
     }
 
     .q-text {
@@ -649,6 +651,7 @@
       font-weight: 900;
       color: var(--ink);
       line-height: 1.38;
+      width: 100%;
     }
     .q-text.medium { font-size: 32px; }
     .q-text.long   { font-size: 28px; }
@@ -657,7 +660,7 @@
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 12px;
-      flex: 1;
+      flex: 0 0 50%;
       min-height: 0;
     }
 
@@ -1121,25 +1124,37 @@
 
     #toast-box {
       position: absolute;
-      bottom: 20px;
-      right: 22px;
-      z-index: 110;
+      top: 154px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 115;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      align-items: center;
+      gap: 10px;
       pointer-events: none;
+      width: max-content;
+      max-width: 1180px;
+    }
+
+    @keyframes announcePop {
+      0%   { opacity: 0; transform: translateY(-28px) scale(0.86); }
+      65%  { opacity: 1; transform: translateY(4px) scale(1.03); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
     }
 
     .toast-item {
-      background: rgba(30, 41, 59, 0.96);
-      color: #fff;
-      font-size: 21px;
+      background: linear-gradient(135deg, #1E293B 0%, #312E81 100%);
+      color: #FFFBEB;
+      font-size: 28px;
       font-weight: 900;
-      padding: 12px 22px;
-      border-radius: 16px;
-      border: 3px solid #FBBF24;
-      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.28);
+      padding: 15px 34px;
+      border-radius: 22px;
+      border: 4px solid #FBBF24;
+      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.4), 0 0 0 4px rgba(251, 191, 36, 0.25);
       white-space: nowrap;
+      text-align: center;
+      animation: announcePop 0.34s cubic-bezier(.22,1.25,.5,1) forwards;
     }
   </style>
 </head>
@@ -3424,6 +3439,9 @@
     function showToast(msg) {
       const box = document.getElementById("toast-box");
       if (!box) return;
+      while (box.children.length >= 2) {
+        box.firstElementChild.remove();
+      }
       const el = document.createElement("div");
       el.className = "toast-item";
       el.textContent = msg;
@@ -3431,7 +3449,7 @@
       setTimeout(() => {
         el.style.transition = "opacity 0.3s ease, transform 0.3s ease";
         el.style.opacity = "0";
-        el.style.transform = "translateY(8px)";
+        el.style.transform = "translateY(-22px) scale(0.94)";
         setTimeout(() => el.remove(), 320);
       }, 2800);
     }
