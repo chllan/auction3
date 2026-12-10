@@ -1727,59 +1727,59 @@
       <!-- ==================== 彈窗 A：機會與命運（嚴格 top:132px，上方總分列 100% 清晰！） ==================== -->
       <div id="modal-cf" class="hidden">
         <div class="candy-panel cf-box">
-          <div style="display:flex; align-items:center; justify-content:space-between; flex-shrink:0; gap:12px;">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-shrink:0;">
             <div style="display:flex; align-items:center; gap:12px;">
               <span style="font-size:44px; line-height:1;">🃏</span>
               <div>
-                <h3 id="cf-modal-title" style="font-size:36px; font-weight:900; -webkit-text-stroke:0.55px currentColor; color:var(--ink); line-height:1.1;">機會與命運時刻！</h3>
-                <p id="cf-modal-sub" style="font-size:21px; font-weight:800; color:var(--muted); margin-top:2px;">依目前資金排名「由低至高」輪流抽卡（後段優先逆轉翻盤！）</p>
+                <h3 id="cf-modal-title" style="font-size:38px; font-weight:900; -webkit-text-stroke:0.55px currentColor; color:var(--ink); line-height:1.1;">機會與命運時刻！</h3>
+                <p id="cf-modal-sub" style="font-size:22px; font-weight:800; color:var(--muted); margin-top:2px;">依目前資金排名「由低至高」輪流選擇抽取【⭐ 機會卡】或【🔮 命運卡】</p>
               </div>
             </div>
-            <div style="display:flex; align-items:center; gap:8px;">
-              <button id="cf-mode-r1" onclick="cfSwitchMode('r1')" class="btn btn-sky" style="padding:8px 14px; font-size:20px;">🔨 一賽：純分數</button>
-              <button id="cf-mode-r2" onclick="cfSwitchMode('r2')" class="btn btn-soft" style="padding:8px 14px; font-size:20px;">🎁 二賽：派代表玩遊戲</button>
-              <button onclick="closeChanceFate()" class="btn btn-soft" style="padding:8px 18px; font-size:21px;">✕ 結束</button>
+            <div style="display:flex; align-items:center; gap:8px; flex-shrink:0;">
+              <button id="cf-mode-r1" onclick="cfSwitchMode('r1')" class="btn btn-sky"  style="padding:8px 16px; font-size:21px;">🔨 一賽：純分數</button>
+              <button id="cf-mode-r2" onclick="cfSwitchMode('r2')" class="btn btn-soft" style="padding:8px 16px; font-size:21px;">🎁 二賽：派代表遊戲</button>
+              <button onclick="closeChanceFate()" class="btn btn-soft" style="padding:8px 20px; font-size:22px;">✕ 結束抽卡</button>
             </div>
           </div>
 
-          <div id="cf-queue" style="display:flex; flex-wrap:wrap; gap:10px; background:#fff; padding:8px 14px; border-radius:16px; border:3px solid #EDE9FE; flex-shrink:0;"></div>
+          <div id="cf-queue" style="display:flex; align-items:center; gap:10px; flex-wrap:wrap; padding:8px 14px; border-radius:16px; background:#FFFFFF; border:2px solid #E2E8F0; flex-shrink:0;"></div>
 
-          <div id="cf-turn-bar" style="text-align:center; padding:10px 16px; border-radius:16px; background:linear-gradient(90deg,#FEF3C7,#FCE7F3,#EDE9FE); border:3px solid #F9A8D4; font-size:32px; font-weight:900; -webkit-text-stroke:0.45px currentColor; color:var(--ink); flex-shrink:0;"></div>
+          <div id="cf-turn-bar" style="padding:10px 20px; border-radius:16px; background:linear-gradient(90deg,#FEF3C7,#FCE7F3); border:3px solid #F9A8D4; font-size:32px; font-weight:900; -webkit-text-stroke:0.45px currentColor; text-align:center; flex-shrink:0;"></div>
 
           <div id="cf-decks" class="cf-decks">
             <button onclick="drawCFCard('chance')" class="cf-deck-btn cf-chance">
-              <div style="font-size:96px; line-height:1;">⭐</div>
-              <div style="font-size:56px; font-weight:900; letter-spacing:2px;">抽取機會卡</div>
+              <div style="font-size:102px; line-height:1;">⭐</div>
+              <div style="font-size:62px; font-weight:900; -webkit-text-stroke:0.9px currentColor;">抽取機會卡</div>
             </button>
             <button onclick="drawCFCard('fate')" class="cf-deck-btn cf-fate">
-              <div style="font-size:96px; line-height:1;">🔮</div>
-              <div style="font-size:56px; font-weight:900; letter-spacing:2px;">抽取命運卡</div>
+              <div style="font-size:102px; line-height:1;">🔮</div>
+              <div style="font-size:62px; font-weight:900; -webkit-text-stroke:0.9px currentColor;">抽取命運卡</div>
             </button>
           </div>
 
-          <div id="cf-result" class="hidden flip-in soft-scroll" style="flex:1; min-height:0; overflow-y:auto; border-radius:24px; padding:16px 28px; background:#fff; border:5px solid #FBBF24; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:10px;">
-            <div style="display:flex; align-items:center; justify-content:center; gap:10px; flex-wrap:wrap;">
-              <span id="cf-res-badge" style="padding:4px 18px; border-radius:999px; font-size:23px; font-weight:900;"></span>
-              <span id="cf-res-theory" style="padding:4px 18px; border-radius:999px; background:#FEF3C7; color:#92400E; border:2px solid #F59E0B; font-size:23px; font-weight:900;"></span>
-              <span id="cf-res-rep" class="hidden" style="padding:4px 18px; border-radius:999px; background:#FFE4E6; color:#BE123C; border:2px solid #FB7185; font-size:23px; font-weight:900;"></span>
+          <div id="cf-result" class="hidden flip-in soft-scroll" style="flex:1; min-height:0; overflow-y:auto; background:#FFFFFF; border:5px solid #F59E0B; border-radius:26px; padding:18px 28px; display:flex; flex-direction:column; align-items:center; justify-content:space-evenly; gap:10px; text-align:center;">
+            <div style="display:flex; align-items:center; justify-content:center; gap:12px; flex-wrap:wrap;">
+              <span id="cf-res-badge" style="padding:6px 20px; border-radius:999px; font-size:26px; font-weight:900;">⭐ 機會卡</span>
+              <span id="cf-res-theory" style="padding:6px 20px; border-radius:999px; background:#FEF3C7; color:#92400E; border:2px solid #F59E0B; font-size:24px; font-weight:900;">📚 對應理論</span>
+              <span id="cf-res-rep" class="hidden" style="padding:6px 20px; border-radius:999px; background:#FCE7F3; color:#BE123C; border:2px solid #F43F5E; font-size:24px; font-weight:900;">🏃 派代表挑戰</span>
             </div>
-            <div id="cf-res-emoji" style="font-size:66px; line-height:1;"></div>
-            <h4 id="cf-res-title" style="font-size:44px; font-weight:900; -webkit-text-stroke:0.65px currentColor; color:#000000; line-height:1.15;"></h4>
-            <p id="cf-res-desc" style="font-size:31px; font-weight:900; -webkit-text-stroke:0.4px currentColor; color:#1E293B; max-width:1300px; line-height:1.35;"></p>
-            <div id="cf-res-actions" style="margin-top:6px; display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:12px;"></div>
+            <div id="cf-res-emoji" style="font-size:74px; line-height:1;"></div>
+            <div id="cf-res-title" style="font-size:48px; font-weight:900; -webkit-text-stroke:0.7px currentColor; color:#000000; line-height:1.15;"></div>
+            <div id="cf-res-desc" style="font-size:32px; font-weight:900; color:#1E293B; max-width:1280px; line-height:1.38;"></div>
+            <div id="cf-res-actions" style="display:flex; align-items:center; justify-content:center; gap:12px; flex-wrap:wrap; width:100%; margin-top:4px;"></div>
           </div>
         </div>
       </div>
 
-      <!-- ==================== 彈窗 A2：倫理學中央銀行（借款挑戰賽，打贏第3組才能借！） ==================== -->
+      <!-- ==================== 彈窗 A2：倫理學中央銀行（15秒快問快答挑戰，打贏第3組才能借！） ==================== -->
       <div id="modal-bank" class="hidden">
         <div class="candy-panel bank-box">
           <div style="display:flex; align-items:center; justify-content:space-between; flex-shrink:0;">
             <div style="display:flex; align-items:center; gap:12px;">
               <span style="font-size:44px; line-height:1;">🏦</span>
               <div>
-                <h3 style="font-size:38px; font-weight:900; -webkit-text-stroke:0.55px currentColor; color:#78350F; line-height:1.1;">倫理學中央銀行・借款挑戰賽</h3>
-                <p style="font-size:22px; font-weight:800; color:#92400E; margin-top:2px;">資金不夠嗎？選擇指定小遊戲，打贏「🎤 第3組主持群」就能成功借款翻身！</p>
+                <h3 style="font-size:38px; font-weight:900; -webkit-text-stroke:0.55px currentColor; color:#78350F; line-height:1.1;">倫理學中央銀行・15 秒快問快答借款挑戰</h3>
+                <p style="font-size:22px; font-weight:800; color:#92400E; margin-top:2px;">資金不夠嗎？全組接受 15 秒考古題快問快答，挑戰成功就能向銀行借款翻身！</p>
               </div>
             </div>
             <button onclick="closeBank()" class="btn btn-soft" style="padding:9px 22px; font-size:23px;">✕ 關閉銀行</button>
@@ -1801,13 +1801,9 @@
                 </div>
               </div>
 
-              <div>
-                <div style="font-size:24px; font-weight:900; color:#78350F; margin-bottom:8px;">3️⃣ 指定挑戰遊戲（贏第3組才借！）</div>
-                <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:8px;">
-                  <button onclick="bankSelectGame('dice')" data-game="dice" class="bank-game-btn bank-choice-btn active">🎲 骰子PK</button>
-                  <button onclick="bankSelectGame('rps')"  data-game="rps"  class="bank-game-btn bank-choice-btn">✌️ 現場猜拳</button>
-                  <button onclick="bankSelectGame('qa')"   data-game="qa"   class="bank-game-btn bank-choice-btn">⚡ 快問快答</button>
-                </div>
+              <div style="padding:14px 16px; border-radius:16px; background:#FFFBEB; border:3px dashed #F59E0B; display:flex; flex-direction:column; gap:4px;">
+                <div style="font-size:23px; font-weight:900; color:#92400E;">⚡ 借款挑戰規則</div>
+                <div style="font-size:20px; font-weight:800; color:#78350F; line-height:1.4;">全組限時 15 秒回答本次複習考古題！主持群可隨時換題或展開詳解核對，答對立刻撥款。</div>
               </div>
 
               <div id="bank-repay-bar" class="hidden" style="display:flex; align-items:center; justify-content:space-between; padding:10px 14px; border-radius:14px; background:#FFF1F2; border:2px solid #FDA4AF;">
@@ -1816,7 +1812,7 @@
               </div>
             </div>
 
-            <div id="bank-arena" class="bank-arena"></div>
+            <div id="bank-arena" class="bank-arena soft-scroll" style="overflow-y:auto;"></div>
           </div>
         </div>
       </div>
@@ -1903,105 +1899,156 @@
     });
 
     /* =========================================================================
-       2. 機會卡與命運卡（分第一賽制純分數平衡版 / 第二賽制含派代表大對決高波動版）
+       1. 第一賽制題庫（12 題：★ 簡單 4 題 $200 / ★★ 中等 4 題 $400 / ★★★ 困難 4 題 $600）
        ========================================================================= */
-    // 第一賽制・機會卡（12張：8張穩健加分與結盟 ＋ 4張道德考驗小陷阱）
-    const CHANCE_CARDS_R1 = [
-      { id: "c1_1",  theory: "諾丁斯・關懷倫理學（肯定）", emoji: "💗", title: "溫暖關懷與相互肯定", desc: "看見對方背後最好的動機並給予真誠肯定！直接獲得關懷金幣 +$300！" },
-      { id: "c1_2",  theory: "康德・義務論（主內派）", emoji: "⭐", title: "善的意志無敵加持", desc: "出於純正義務心而非自利而行善！本組「下一題答對」獎金直接雙倍（2×）！" },
-      { id: "c1_3",  theory: "皮亞傑・道德認知發展論", emoji: "🍄", title: "邁向自律道德期", desc: "能從行為動機獨立判斷是非！直接獲得獎金 +$400！" },
-      { id: "c1_4",  theory: "亞里斯多德・德行倫理學", emoji: "⚖️", title: "實踐中庸之道", desc: "在過與不及之間取得最合宜的平衡！穩穩入帳金幣 +$250！" },
-      { id: "c1_5",  theory: "邊沁・效益論（主外派）", emoji: "🪙", title: "最大多數人的最大幸福", desc: "行為結果增進全體快樂總量！本組 +$200，全場其他 4 組同享 +$100！" },
-      { id: "c1_6",  theory: "康德・目的王國", emoji: "🏛️", title: "把人當作目的看待", desc: "尊重每位學生的主體價值，絕不工具化他人！獲得榮譽金幣 +$350！" },
-      { id: "c1_7",  theory: "奧姆森・超義務道德", emoji: "✨", title: "共榮道德的楷模行動", desc: "展現超越義務要求的利他與奉獻精神！獲得典範楷模大獎 +$350！" },
-      { id: "c1_8",  theory: "姬莉根・關懷倫理第三階段", emoji: "💌", title: "均等與不傷害的關懷", desc: "兼顧自己與他人的需求！選擇場上任一組結盟，本組與對方「各獲得 +$250」！" },
-      { id: "c1_9",  theory: "亞里斯多德・過度與不及", emoji: "⚠️", title: "失衡的中庸（小陷阱）", desc: "寬容過頭變成縱容、失去界線！本組接受品德修正，扣除 -$150！" },
-      { id: "c1_10", theory: "康德・假言命令考驗", emoji: "📜", title: "動機夾雜私心（小陷阱）", desc: "被發現行善是為了討好老師而非出於義務心！扣除 -$200！" },
-      { id: "c1_11", theory: "姬莉根・自我犧牲階段", emoji: "🤲", title: "過度自我犧牲（小陷阱）", desc: "為了和諧委屈自己！將 $150 讓給最後一名（若本組即最後一名，改得 +$150）！" },
-      { id: "c1_12", theory: "柯爾柏格・道德認知衝突", emoji: "🎓", title: "思辨陣痛與躍升", desc: "陷入認知失衡先扣 -$100，但成功突破至高一階，獲得「下一題雙倍 ⭐」！" }
-    ];
-
-    // 第一賽制・命運卡（12張：純分數高波動大洗牌，後段翻盤利器）
-    const FATE_CARDS_R1 = [
-      { id: "f1_1",  theory: "羅爾斯・正義論（原初立場）", emoji: "🎭", title: "無知之幕的公平檢視", desc: "忘掉身分地位！若非第一名，與目前第一名平分雙方差額（若本組已是第一名，直接 +$250）！" },
-      { id: "f1_2",  theory: "羅爾斯・正義論（差異原則）", emoji: "🐎", title: "差異原則・優先照顧弱勢", desc: "資源應優先改善最不利者處境！若目前排名為最後兩名直接 +$500，否則 +$100！" },
-      { id: "f1_3",  theory: "羅爾斯・原初立場角色互換", emoji: "🔄", title: "換位思考・資金大交換", desc: "站在他人立場體驗處境！指定任一組「直接交換全部資金」（或放棄交換改領 +$100）！" },
-      { id: "f1_4",  theory: "教育正義・平等主義模式", emoji: "⚖️", title: "平等主義・均富重分配", desc: "不論能力強弱皆享平等分配！全場 5 組資金集中後「平均分配」，瞬間重回起跑線！" },
-      { id: "f1_5",  theory: "柏拉圖・亦善亦惡說（節制）", emoji: "🛡️", title: "理性駕馭慾望・制衡獨大", desc: "防止慾望過度膨脹！直擊目前第一名扣除 -$300（若本組即第一名，改扣 -$150 並獲下題雙倍 ⭐）！" },
-      { id: "f1_6",  theory: "霍布斯・性惡論（外力制約）", emoji: "🎯", title: "外在權威制裁挑戰", desc: "運用外在約束力制衡對手！指定場上任一其他組別扣除 -$250！" },
-      { id: "f1_7",  theory: "主外派・獎懲與服從", emoji: "⚡", title: "外在懲罰威嚇效應", desc: "透過外在懲罰建立秩序！除本組通過檢核毫髮無傷外，其餘 4 組全部扣除 -$150！" },
-      { id: "f1_8",  theory: "教育正義・補償性正義", emoji: "🛡️", title: "補償性正義資源挹注", desc: "對弱勢給予額外補償！從第一名轉移 $200 給本組並加碼 +$150（若本組即第一名直接 +$300）！" },
-      { id: "f1_9",  theory: "洛克／告子・白板說", emoji: "🌪️", title: "環境交互影響大流動", desc: "趨善或趨惡視環境而定！隨機與場上另一組發生 $250 的資金流動！" },
-      { id: "f1_10", theory: "荀子・性惡論（化性起偽）", emoji: "⚖️", title: "化性起偽・禮法約束", desc: "先經嚴格規範約束扣除 -$150，但成功轉化向善，獲得「下一題雙倍 ⭐」！" },
-      { id: "f1_11", theory: "麥金泰・社群主義", emoji: "🌈", title: "社群共善大團結", desc: "社群共同價值大於個人私利！本組捐出 $200 共享，其餘 4 組各得 +$50！" },
-      { id: "f1_12", theory: "亞里斯多德・幸福論", emoji: "💎", title: "實踐德行達至最高善", desc: "命運眷顧品德楷模！直接抱走超級幸福大獎 +$500！" }
-    ];
-
-    // 第二賽制・機會卡（10張：含 5 張派代表小遊戲 ＋ 2 張大獎/拉霸 ＋ 3 張小陷阱，分數變動更大！）
-    const CHANCE_CARDS_R2 = [
-      { id: "c2_g1", rep: "⚔️ 派 1 人代表 1v1", theory: "社會契約論・公平競技", emoji: "✌️", title: "理性契約・猜拳奪分戰", desc: "本組派 1 人點名任一組代表上台「猜拳三戰兩勝」！贏家直接搶走輸家 $400！" },
-      { id: "c2_g2", rep: "🎤 派 1 人代表挑戰", theory: "柯爾柏格・加一原則", emoji: "⚡", title: "10 秒倫理學快問快答", desc: "本組派 1 人接受第3組主持群 10 秒快問快答！答對狂賺 +$600，答錯扣除 -$200！" },
-      { id: "c2_g3", rep: "🏃 五組各派 1 人上台", theory: "邊沁・最大多數幸福", emoji: "👑", title: "五組代表・猜拳大亂鬥", desc: "5 組各派 1 人上台大亂鬥（黑白猜／猜拳淘汰賽），最後存活的冠軍組獨得 +$700！" },
-      { id: "c2_g4", rep: "🎲 派 1 人代表擲骰", theory: "彌爾・快樂計算機", emoji: "🎲", title: "快樂骰子・點數大對決", desc: "本組派 1 人指定一組對手比螢幕骰子！點數高者直接 +$500，輸家扣 -$200！" },
-      { id: "c2_g5", rep: "💗 派 1 人代表互動", theory: "諾丁斯・相互肯定", emoji: "🗣️", title: "15 秒真誠讚美大挑戰", desc: "本組派 1 人對指定一組大聲說出 3 個優點！全場認證過關雙方「各得 +$400」，失敗本組 -$150！" },
-      { id: "c2_1",  theory: "康德・義務論（無上命令）", emoji: "⭐", title: "善的意志・超級無敵星", desc: "出於純正義務心行善！本組立刻 +$200，外加「下一題答對獎金雙倍（2×）」！" },
-      { id: "c2_2",  theory: "彌爾・功利主義（質與量）", emoji: "🎰", title: "彌爾豪華快樂拉霸機", desc: "啟動高階快樂計算機！隨機抽出 +$300、+$500、+$700 或超級大獎 +$900！" },
-      { id: "c2_3",  theory: "亞里斯多德・過度與不及", emoji: "⚠️", title: "中庸失衡・流於形式（小陷阱）", desc: "品德流於表面口號！本組扣除 -$250！" },
-      { id: "c2_4",  theory: "康德・嚴格主義考驗", emoji: "📜", title: "假言命令・功利算計（小陷阱）", desc: "動機不夠純粹被扣分！本組扣除 -$300！" },
-      { id: "c2_5",  theory: "當代倫理學・道德運氣", emoji: "🪙", title: "高壓道德運氣硬幣", desc: "外在運氣左右結果！擲出金幣：正面狂賺 +$600，反面慘扣 -$300！" }
-    ];
-
-    // 第二賽制・命運卡（10張：含 5 張全場／1v1 派代表高賭注遊戲 ＋ 5 張劇烈大洗牌！）
-    const FATE_CARDS_R2 = [
-      { id: "f2_g1", rep: "🏃 五組各派 1 人上台", theory: "亞里斯多德・德行實踐", emoji: "🏆", title: "五組代表・終極魔王對決", desc: "5 組各派 1 人上台玩指定小遊戲（比手畫腳／終極密碼／誰是臥底），冠軍獨得 +$800 大獎！" },
-      { id: "f2_g2", rep: "⚔️ 派 1 人代表 1v1", theory: "霍布斯・自然狀態競爭", emoji: "⚔️", title: "宿命 1v1・$500 奪分決鬥", desc: "本組派 1 人點名任一組代表現場 PK（猜拳／瞪眼／反應力），贏家直接搶走輸家 $500！" },
-      { id: "f2_g3", rep: "🎤 派 1 人上台辯論", theory: "柯爾柏格・漢斯偷藥兩難", emoji: "🎭", title: "15 秒道德兩難即興辯論", desc: "本組派 1 人上台，15 秒內為「漢斯該不該偷藥」提出一個有力理由！通過 +$600，失敗 -$300！" },
-      { id: "f2_g4", rep: "💣 五組各派 1 人上台", theory: "主外派・外在懲罰制裁", emoji: "💣", title: "五組代表・命運炸彈淘汰", desc: "5 組各派 1 人玩一輪「節奏／猜拳抓最後一名」！最先輸掉那組扣 -$400，其餘 4 組各得 +$150！" },
-      { id: "f2_g5", rep: "🎯 派 1 人狙擊榜首", theory: "柏拉圖・節制之德制衡", emoji: "🎯", title: "狙擊第一名・代表生死戰", desc: "本組派 1 人與目前第一名代表「猜拳一把定生死」！贏了搶走第一名 $500，輸了反送對方 $250！" },
-      { id: "f2_1",  theory: "羅爾斯・原初立場角色互換", emoji: "🔄", title: "換位思考・資金大交換", desc: "瞬間翻轉命運！指定場上任一組「直接交換全部資金」（或放棄交換改領 +$200）！" },
-      { id: "f2_2",  theory: "教育正義・平等主義模式", emoji: "⚖️", title: "平等主義・全場均富重分配", desc: "全場大洗牌！5 組資金全部集中後「平均分配」，勝負瞬間歸零重來！" },
-      { id: "f2_3",  theory: "結果論・高風險後果評估", emoji: "🎡", title: "超級後果主義風險輪盤", desc: "超高賭注輪盤！可能狂賺 +$900／+$400，也可能慘遭重擊 -$300／-$500！" },
-      { id: "f2_4",  theory: "羅爾斯・差異原則大翻盤", emoji: "🐎", title: "差異原則・弱勢超級大補血", desc: "全力拉抬後段班！若目前排名為最後兩名直接暴賺 +$700，否則獲得 +$200！" },
-      { id: "f2_5",  theory: "主外派・全場威嚇效應", emoji: "⚡", title: "全場閃電大風暴", desc: "除了本組通過檢核毫髮無傷外，其餘 4 組全部遭受閃電重擊，各扣 -$250！" }
+    const ROUND1_QUESTIONS = [
+      {
+        id: 1, diff: 1, diffLabel: "★ 簡單", reward: 200, keyword: "諾丁斯四大方法",
+        question: "諾丁斯 (N. Noddings) 在關懷倫理學中，提出哪四種主要的道德教育方法？",
+        options: ["身教、對話、實踐、肯定", "講述、背誦、測驗、懲罰", "價值澄清、角色扮演、討論、反思", "獎勵、懲罰、模仿、制約"],
+        answer: "A",
+        explanation: "Noddings 關懷倫理學的四大道德教育方法為：身教（楷模）、對話、實踐、肯定，強調在真實的師生互動中培養關懷能力。"
+      },
+      {
+        id: 2, diff: 1, diffLabel: "★ 簡單", reward: 200, keyword: "康德義務論動機",
+        question: "康德 (I. Kant) 的義務論在判斷一個行為是否具有道德價值時，最重視下列哪一項？",
+        options: ["行為帶來的快樂總量", "行為背後的動機與善的意志", "行為是否獲得社會讚美", "行為是否符合個人利益"],
+        answer: "B",
+        explanation: "康德屬於「主內派」義務論，認為道德價值存於內在動機，唯有出於「善的意志」與履行義務的行為才具真正道德價值。"
+      },
+      {
+        id: 3, diff: 1, diffLabel: "★ 簡單", reward: 200, keyword: "邊沁效益論",
+        question: "效益論（功利主義）學者邊沁 (J. Bentham) 主張判斷行為善惡的最高標準為何？",
+        options: ["是否符合無上命令", "是否達成最大多數人的最大幸福", "是否符合自然律", "是否展現個人德行"],
+        answer: "B",
+        explanation: "邊沁的效益論屬於結果論（主外派），主張行為的對錯取決於結果是否能帶來「最大多數人的最大幸福」。"
+      },
+      {
+        id: 4, diff: 1, diffLabel: "★ 簡單", reward: 200, keyword: "亞里斯多德中庸",
+        question: "亞里斯多德 (Aristotle) 提出「中庸之道」，認為德行是介於「過度」與「不及」之間的合宜狀態。下列何者最符合其說法？",
+        options: ["勇敢介於懦弱與魯莽之間", "節制就是完全禁止任何慾望", "慷慨就是把全部財產送人", "公平就是所有人都拿完全一樣的份量"],
+        answer: "A",
+        explanation: "亞里斯多德主張中庸並非機械的一半，而是合宜的平衡點，例如「勇敢」正是介於不及（懦弱）與過度（魯莽）之間的美德。"
+      },
+      {
+        id: 5, diff: 2, diffLabel: "★★ 中等", reward: 400, keyword: "皮亞傑他律道德",
+        question: "小明認為：「不小心打破十個杯子，比故意打破一個杯子更壞。」依皮亞傑 (J. Piaget) 的道德認知發展論，小明處於哪一階段？",
+        options: ["無律期", "他律道德期", "自律道德期", "後習俗道德期"],
+        answer: "B",
+        explanation: "皮亞傑「他律道德期」（約5～8歲）的兒童判斷是非時，只看行為的外在「後果大小」（打破十個比一個多），尚未考量背後的動機與意圖。"
+      },
+      {
+        id: 6, diff: 2, diffLabel: "★★ 中等", reward: 400, keyword: "柯爾柏格三期六段",
+        question: "小華為了獲得老師稱讚與同學喜愛，因此總是遵守班規、當大家眼中的乖孩子。這符合柯爾柏格 (L. Kohlberg) 哪一階段？",
+        options: ["避罰服從取向", "相對功利取向", "尋求認可（好孩子）取向", "普遍倫理原則取向"],
+        answer: "C",
+        explanation: "柯爾柏格「習俗道德期」第三階段為「尋求認可取向（好孩子取向）」，行為動機是為了符合他人期待、獲得讚許與維持良好人際關係。"
+      },
+      {
+        id: 7, diff: 2, diffLabel: "★★ 中等", reward: 400, keyword: "補償性正義",
+        question: "政府推動偏鄉與弱勢學生學習扶助計畫，投入比一般學校更多的經費與師資，以縮短教育落差。這最符合哪一種教育正義？",
+        options: ["補償性正義", "報酬的正義", "嚴格平等主義", "市場競爭正義"],
+        answer: "A",
+        explanation: "「補償性正義」強調對處於弱勢或不利處境的學習者給予額外的資源挹注與補償，以促進實質的教育機會均等。"
+      },
+      {
+        id: 8, diff: 2, diffLabel: "★★ 中等", reward: 400, keyword: "關懷倫理的肯定",
+        question: "學生為了幫同學慶生而偷偷在走廊吃蛋糕被抓到，老師說：「我知道你是出於體貼同學的心意，但我們可以選在午休教室裡慶祝。」這展現諾丁斯哪一種方法？",
+        options: ["身教", "肯定", "實踐", "懲戒"],
+        answer: "B",
+        explanation: "Noddings 所謂的「肯定（Confirmation）」，是指教師看見並點出學生行為背後「最好的可能動機」，藉此鼓勵學生朝更理想的自我邁進。"
+      },
+      {
+        id: 9, diff: 3, diffLabel: "★★★ 困難", reward: 600, keyword: "柯爾柏格加一原則",
+        question: "教師運用柯爾柏格的道德兩難故事進行班級討論時，應提供何種層次的道德推理最能有效促進學生道德認知成長？",
+        options: ["與學生目前完全相同的階段", "比學生目前高一階段的推理", "一律直接講授最高第六階段", "比學生目前低一階段的推理"],
+        answer: "B",
+        explanation: "柯爾柏格道德討論法強調「加一原則（+1 convention）」，提供比學生現有水準「高一階段」的推理，能引發適度認知衝突並促進發展。"
+      },
+      {
+        id: 10, diff: 3, diffLabel: "★★★ 困難", reward: 600, keyword: "無上命令vs假言命令",
+        question: "「如果你不想被記過，就不要考試作弊」與「無論如何都不應該作弊」，依康德義務論分別屬於何種命令？",
+        options: ["前者無上命令、後者假言命令", "前者假言命令、後者無上命令", "兩者皆為無上命令", "兩者皆為假言命令"],
+        answer: "B",
+        explanation: "康德區分「假言命令（帶有條件與功利目的：如果…就…）」與「無上命令（無條件、普遍必然應遵守的道德律）」。"
+      },
+      {
+        id: 11, diff: 3, diffLabel: "★★★ 困難", reward: 600, keyword: "關懷倫理專注特性",
+        question: "諾丁斯 (Noddings) 指出，真正的關懷關係中，關懷者必須暫時放下自己的成見、全心傾聽並感受被關懷者的需求，此稱為何種特性？",
+        options: ["專注與動機替代", "理性計算與效益極大化", "無知之幕與程序正義", "外在獎懲與服從自制"],
+        answer: "A",
+        explanation: "Noddings 強調關懷者具備「專注（Engrossment，全神貫注傾聽）」與「動機替代／轉移（Motivational Displacement，感同身受投入協助）」兩大特性。"
+      },
+      {
+        id: 12, diff: 3, diffLabel: "★★★ 困難", reward: 600, keyword: "品德教育與德行論",
+        question: "當代品德教育運動強調培養學生的核心品德、重視典範學習與校園潛在文化，其最主要的倫理學理論源頭為何？",
+        options: ["康德義務論", "邊沁效益論", "亞里斯多德德行倫理學", "皮亞傑認知發展論"],
+        answer: "C",
+        explanation: "當代品德教育運動的理論根基源自亞里斯多德「德行倫理學」，強調透過典範楷模、實踐與日常習慣養成良好品德。"
+      }
     ];
 
     /* =========================================================================
-       2. 機會卡（15張）與命運卡（15張）— 100% 結合教育倫理學理論
+       2. 機會卡與命運卡（100% 緊扣本次複習考古題理論！分第一賽制純分數 / 第二賽制派代表遊戲）
        ========================================================================= */
-    const CHANCE_CARDS = [
-      { id: "c1",  theory: "諾丁斯・關懷倫理學（肯定）", emoji: "💗", title: "溫暖關懷與相互肯定", desc: "看見對方背後最好的動機並給予真誠肯定！直接獲得關懷金幣 +$300！" },
-      { id: "c2",  theory: "康德・義務論（主內派）", emoji: "⭐", title: "善的意志無敵加持", desc: "出於純正義務心而非自利而行善！本組「下一題答對」獲得獎金直接雙倍（2×）！" },
-      { id: "c3",  theory: "皮亞傑・道德認知發展論", emoji: "🍄", title: "邁向自律道德期", desc: "不再盲從權威，能從行為動機獨立判斷是非！直接獲得獎金 +$400！" },
-      { id: "c4",  theory: "亞里斯多德・德行倫理學", emoji: "⚖️", title: "實踐中庸之道", desc: "在過與不及之間取得最合宜的平衡！穩穩入帳金幣 +$250！" },
-      { id: "c5",  theory: "邊沁・效益論（主外派）", emoji: "🪙", title: "最大多數人的最大幸福", desc: "行為結果增進全體快樂總量！本組 +$200，全場其他 4 組同享 +$100！" },
-      { id: "c6",  theory: "孟子・性善論（四端說）", emoji: "🌱", title: "擴充惻隱之心", desc: "仁義禮智非由外鑠，推己及人關懷同儕！獲得品德獎學金 +$300！" },
-      { id: "c7",  theory: "康德・目的王國", emoji: "🏛️", title: "把人當作目的看待", desc: "尊重每位學生的主體價值，絕不工具化他人！獲得榮譽金幣 +$350！" },
-      { id: "c8",  theory: "社會契約論", emoji: "🤝", title: "理性互利契約", desc: "在彼此共同遵守規範的前提下共創雙贏！本組 +$250，且下一題答對雙倍 ⭐！" },
-      { id: "c9",  theory: "柯爾柏格・道德討論法", emoji: "🎓", title: "「加一原則」認知躍升", desc: "透過兩難思辨提升至更高一階道德判斷！立刻獲得智慧金幣 +$300！" },
-      { id: "c10", theory: "奧姆森・超義務道德", emoji: "✨", title: "共榮道德的楷模行動", desc: "展現超越義務要求的利他與奉獻精神！獲得典範楷模大獎 +$350！" },
-      { id: "c11", theory: "亞里斯多德・幸福論", emoji: "💎", title: "實踐德行達至最高善", desc: "在日常生活中持續養成良好習慣，邁向幸福人生！獲得 +$500 超級大獎！" },
-      { id: "c12", theory: "教育正義・補償性正義（仁慈模式）", emoji: "🛡️", title: "補償性正義資源挹注", desc: "對弱勢給予額外補償！從第一名獲得 $150 並由系統加碼 +$200（若本組即第一名直接 +$350）！" },
-      { id: "c13", theory: "彌爾・功利主義（質與量）", emoji: "🎰", title: "彌爾的快樂計算機", desc: "計算行為帶來的高層次快樂效益！按下計算，隨機抽出 +$200、+$350、+$500 或 +$600！" },
-      { id: "c14", theory: "姬莉根・女性關懷倫理第三階段", emoji: "💌", title: "均等與不傷害的關懷", desc: "兼顧自己與他人的需求！選擇場上任一組結盟，本組與對方「各獲得 +$250」！" },
-      { id: "c15", theory: "杜威・道德發展說（自律期）", emoji: "🚀", title: "良心層次與經驗改造", desc: "兼顧動機良善與結果圓滿！立刻獲得 +$300，外加「下一題雙倍 ⭐」！" }
+    // 第一賽制・機會卡（12張：8張穩健加分與結盟 ＋ 4張道德考驗扣分，標題不寫小陷阱）
+    const CHANCE_CARDS_R1 = [
+      { id: "c1_1",  theory: "諾丁斯・關懷倫理學（肯定）", emoji: "💗", title: "溫暖關懷與相互肯定", desc: "看見對方背後最好的動機並給予真誠肯定！直接獲得關懷金幣 +$300！" },
+      { id: "c1_2",  theory: "康德・義務論（善的意志）", emoji: "⭐", title: "善的意志無敵加持", desc: "如欣梅爾般不求回報、出於純正義務心行善！本組「下一題答對」獎金直接雙倍（2×）！" },
+      { id: "c1_3",  theory: "皮亞傑・自律道德期", emoji: "🍄", title: "邁向自律道德期", desc: "能從行為背後的動機與意圖獨立判斷是非！直接獲得獎金 +$400！" },
+      { id: "c1_4",  theory: "亞里斯多德・德行論（中庸）", emoji: "⚖️", title: "實踐中庸與習慣養成", desc: "透過日常實踐養成行德，在過度與不及間取得平衡！穩穩入帳金幣 +$250！" },
+      { id: "c1_5",  theory: "邊沁・效益論（主外派）", emoji: "🪙", title: "最大多數人的最大幸福", desc: "行為結果增進大眾整體福祉！本組 +$200，全場其他 4 組同享 +$100！" },
+      { id: "c1_6",  theory: "康德・把人當作目的看待", emoji: "🏛️", title: "尊重學生主體價值", desc: "鼓勵學生自我探索成為理性自律的人，絕不工具化他人！獲得榮譽金幣 +$350！" },
+      { id: "c1_7",  theory: "諾丁斯・專注與動機替代", emoji: "✨", title: "學校似家・全心關懷", desc: "展現全神貫注傾聽與動機轉移，營造溫暖信任的班級！獲得典範大獎 +$350！" },
+      { id: "c1_8",  theory: "姬莉根・不傷害與均等道德", emoji: "💌", title: "均等與不傷害的關懷", desc: "兼顧自己與他人的需求！選擇場上任一組結盟，本組與對方「各獲得 +$250」！" },
+      { id: "c1_9",  theory: "亞里斯多德・過度與不及", emoji: "⚠️", title: "失衡的中庸", desc: "寬容過頭變成縱容、失去品德界線！本組接受品德修正，扣除 -$150！" },
+      { id: "c1_10", theory: "康德・假言命令考驗", emoji: "📜", title: "動機夾雜私心", desc: "被發現行善只是為了討好老師而非出於善的意志！扣除 -$200！" },
+      { id: "c1_11", theory: "姬莉根・自我犧牲階段", emoji: "🤲", title: "過度自我犧牲", desc: "為了求社會一致而委屈自己！將 $150 讓給最後一名（若本組即最後一名，改得 +$150）！" },
+      { id: "c1_12", theory: "柯爾柏格・加一原則衝突", emoji: "🎓", title: "思辨陣痛與認知躍升", desc: "陷入兩難認知失衡先扣 -$100，但成功突破至高一階段，獲得「下一題雙倍 ⭐」！" }
     ];
 
-    const FATE_CARDS = [
-      { id: "f1",  theory: "羅爾斯・正義論（原初立場）", emoji: "🎭", title: "無知之幕的公平檢視", desc: "忘掉身分地位！若非第一名，與目前第一名平分雙方差額（若本組已是第一名，直接 +$250）！" },
-      { id: "f2",  theory: "康德・嚴格主義（無上命令）", emoji: "📜", title: "義務論的嚴格考驗", desc: "絲毫不能夾雜功利與投機動機！本組接受道德律檢視，扣除 -$200！" },
-      { id: "f3",  theory: "姬莉根・女性關懷倫理第二階段", emoji: "🤲", title: "自我犧牲的道德", desc: "為維持和諧而犧牲自己！將 $200 讓給最後一名（若本組即最後一名，改由第一名給本組 $200）！" },
-      { id: "f4",  theory: "柯爾柏格・道德兩難情境", emoji: "🌀", title: "漢斯偷藥兩難困境", desc: "陷入法規秩序與生命價值的激烈拉扯！思考超時，本組扣除 -$150！" },
-      { id: "f5",  theory: "羅爾斯・正義論（差異原則）", emoji: "🐎", title: "差異原則・優先照顧弱勢", desc: "資源分配應優先改善最不利者處境！若目前排名為最後兩名直接 +$500，否則小獎 +$100！" },
-      { id: "f6",  theory: "洛克／告子・性非善非惡說", emoji: "🌪️", title: "環境交互影響（白板說）", desc: "趨善或趨惡視環境交接而定！隨機與場上另一組產生 $200 的資金流動！" },
-      { id: "f7",  theory: "荀子・性惡論（化性起偽）", emoji: "⚖️", title: "化性起偽・禮法約束", desc: "先經嚴格規範約束扣除 -$150，但成功轉化向善，獲得「下一題雙倍 ⭐」補償！" },
-      { id: "f8",  theory: "霍布斯・性惡論（外力制約）", emoji: "🎯", title: "外在權威制裁挑戰", desc: "運用外在約束力制衡對手！指定場上任一其他組別扣除 -$200！" },
-      { id: "f9",  theory: "當代倫理學・道德運氣", emoji: "🪙", title: "道德運氣的考驗", desc: "行為評價受不可控外在因素影響！擲出命運金幣：正面獲得 +$400，反面扣除 -$200！" },
-      { id: "f10", theory: "麥金泰・社群主義", emoji: "🌈", title: "社群共善大團結", desc: "社群共同價值大於個人私利！本組捐出 $200 共享給社群，其餘 4 組各得 +$50！" },
-      { id: "f11", theory: "柏拉圖・亦善亦惡說（節制之德）", emoji: "🛡️", title: "理性駕馭慾望・制衡獨大", desc: "防止慾望過度膨脹！直擊目前第一名扣除 -$300（若本組即第一名，改扣 -$150 並獲下題雙倍 ⭐）！" },
-      { id: "f12", theory: "羅爾斯・原初立場角色互換", emoji: "🔄", title: "換位思考・資金大交換", desc: "站在他人立場體驗處境！指定任一組「直接交換全部資金」（或放棄交換改領 +$100）！" },
-      { id: "f13", theory: "教育正義・平等主義模式", emoji: "⚖️", title: "平等主義・均富重分配", desc: "不論能力強弱皆享平等分配！全場 5 組資金集中後「平均分配」，瞬間重回起跑線！" },
-      { id: "f14", theory: "主外派・獎懲與服從", emoji: "⚡", title: "外在懲罰威嚇效應", desc: "透過外在懲罰建立秩序！除了本組通過檢核毫髮無傷外，其餘 4 組全部扣除 -$150！" },
-      { id: "f15", theory: "結果論・行為後果評估", emoji: "🎡", title: "後果主義風險輪盤", desc: "善惡取決於難以預料的最終結果！轉動輪盤：可能大賺 +$600／+$200，也可能慘扣 -$200／-$300！" }
+    // 第一賽制・命運卡（12張：純分數高波動大洗牌，緊扣考古題理論）
+    const FATE_CARDS_R1 = [
+      { id: "f1_1",  theory: "羅爾斯・無知之幕", emoji: "🎭", title: "無知之幕的公平檢視", desc: "忘掉身分地位與偏好！若非第一名，與目前第一名平分雙方差額（若本組已是第一名，直接 +$250）！" },
+      { id: "f1_2",  theory: "羅爾斯・差異原則", emoji: "🐎", title: "差異原則・優先照顧弱勢", desc: "如《飢餓遊戲》應優先改善最貧困區處境！若目前排名為最後兩名直接 +$500，否則 +$100！" },
+      { id: "f1_3",  theory: "羅爾斯・原初立場", emoji: "🔄", title: "換位思考・資金大交換", desc: "站在原初立場體驗他人處境！指定任一組「直接交換全部資金」（或放棄交換改領 +$100）！" },
+      { id: "f1_4",  theory: "教育正義・需求與均富", emoji: "⚖️", title: "分蛋糕均富重分配", desc: "讓每個人獲得相同滿足！全場 5 組資金集中後「平均分配」，瞬間重回起跑線！" },
+      { id: "f1_5",  theory: "康德・嚴格主義考驗", emoji: "🛡️", title: "無上命令・制衡獨大", desc: "檢驗榜首是否夾雜投機心態！直擊目前第一名扣除 -$300（若本組即第一名，改扣 -$150 並獲下題雙倍 ⭐）！" },
+      { id: "f1_6",  theory: "主外派・外在獎懲規範", emoji: "🎯", title: "外在權威制裁挑戰", desc: "主外派主張透過嚴格規範與懲罰建立秩序！指定場上任一其他組別扣除 -$250！" },
+      { id: "f1_7",  theory: "柯爾柏格・避罰服從取向", emoji: "⚡", title: "外在懲罰威嚇效應", desc: "前習俗第一階段以逃避懲罰為先！除本組通過檢核毫髮無傷外，其餘 4 組全部扣除 -$150！" },
+      { id: "f1_8",  theory: "教育正義・補償性正義", emoji: "🛡️", title: "補償性正義資源挹注", desc: "對弱勢給予額外補償！從第一名轉移 $200 給本組並加碼 +$150（若本組即第一名直接 +$300）！" },
+      { id: "f1_9",  theory: "皮亞傑・他律道德後果論", emoji: "🌪️", title: "他律期後果大流動", desc: "依外在結果大小判定得失！隨機與場上另一組發生 $250 的資金流動！" },
+      { id: "f1_10", theory: "諾丁斯・關懷實踐反思", emoji: "⚖️", title: "實踐反思・先苦後甘", desc: "投入服務實踐先付出 -$150，但深度反思成長，獲得「下一題雙倍 ⭐」！" },
+      { id: "f1_11", theory: "效益論・損害與共享福祉", emoji: "🌈", title: "社群互信共善大團結", desc: "為增進全體大眾福祉！本組捐出 $200 共享，其餘 4 組各得 +$50！" },
+      { id: "f1_12", theory: "亞里斯多德・最高善即幸福", emoji: "💎", title: "實踐德行達至最高善", desc: "命運眷顧品德楷模，達成最高善「幸福」！直接抱走超級大獎 +$500！" }
+    ];
+
+    // 第二賽制・機會卡（10張：含互動挑戰 ＋ 大獎/拉霸 ＋ 道德考驗，緊扣考古題理論）
+    const CHANCE_CARDS_R2 = [
+      { id: "c2_g1", rep: "⚔️ 派 1 人代表 1v1", theory: "皮亞傑・自律期公平契約", emoji: "✌️", title: "自律契約・猜拳奪分戰", desc: "本組派 1 人點名任一組代表上台「猜拳三戰兩勝」！贏家直接搶走輸家 $400！" },
+      { id: "c2_g2", rep: "🎤 全組一起挑戰", theory: "柯爾柏格・加一原則", emoji: "⚡", title: "15 秒考古題快問快答", desc: "全組一起接受第3組主持群 15 秒考古題快問快答！答對狂賺 +$600，答錯扣除 -$200！" },
+      { id: "c2_g3", rep: "🏃 五組各派 1 人上台", theory: "邊沁・最大多數幸福", emoji: "👑", title: "五組代表・猜拳大亂鬥", desc: "5 組各派 1 人上台猜拳淘汰賽，最後存活的冠軍組獨得 +$700！" },
+      { id: "c2_g4", rep: "🎲 派 1 人代表擲骰", theory: "效益論・結果計算對決", emoji: "🎲", title: "快樂骰子・點數大對決", desc: "本組派 1 人指定一組對手比螢幕大骰子！點數高者直接 +$500，輸家扣 -$200！" },
+      { id: "c2_g5", rep: "💗 全組一起挑戰", theory: "諾丁斯・關懷肯定", emoji: "🗣️", title: "15 秒真誠讚美大挑戰", desc: "全組一起對指定一組大聲說出 3 個優點！全場認證過關雙方「各得 +$400」，失敗本組 -$150！" },
+      { id: "c2_1",  theory: "康德・義務論（無上命令）", emoji: "⭐", title: "善的意志・超級無敵星", desc: "出於純正義務心行善！本組立刻 +$200，外加「下一題答對獎金雙倍（2×）」！" },
+      { id: "c2_2",  theory: "效益論・幸福總量計算機", emoji: "🎰", title: "效益論豪華快樂拉霸機", desc: "啟動幸福總量計算機！隨機抽出 +$300、+$500、+$700 或超級大獎 +$900！" },
+      { id: "c2_3",  theory: "亞里斯多德・過度與不及", emoji: "⚠️", title: "中庸失衡・流於形式", desc: "品德教育流於表面口號、缺乏習慣養成！本組扣除 -$250！" },
+      { id: "c2_4",  theory: "康德・假言命令考驗", emoji: "📜", title: "假言命令・功利算計", desc: "把人當作工具利用而非目的！本組扣除 -$300！" },
+      { id: "c2_5",  theory: "當代倫理學・道德運氣", emoji: "🪙", title: "高壓道德運氣硬幣", desc: "行為評價受不可控外在運氣左右！擲出金幣：正面狂賺 +$600，反面慘扣 -$300！" }
+    ];
+
+    // 第二賽制・命運卡（10張：含派代表高賭注遊戲 ＋ 劇烈大洗牌，緊扣考古題理論）
+    const FATE_CARDS_R2 = [
+      { id: "f2_g1", rep: "🏃 五組各派 1 人上台", theory: "亞里斯多德・德行實踐", emoji: "🏆", title: "五組代表・終極魔王對決", desc: "5 組各派 1 人上台玩指定小遊戲（比手畫腳／終極密碼／猜拳），冠軍獨得 +$800 大獎！" },
+      { id: "f2_g2", rep: "⚔️ 派 1 人代表 1v1", theory: "主外派・外在競爭考驗", emoji: "⚔️", title: "宿命 1v1・$500 奪分決鬥", desc: "本組派 1 人點名任一組代表現場 PK（猜拳／瞪眼／反應力），贏家直接搶走輸家 $500！" },
+      { id: "f2_g3", rep: "🎤 派 1 人上台辯論", theory: "柯爾柏格・道德兩難情境", emoji: "🎭", title: "15 秒道德兩難即興辯論", desc: "本組派 1 人上台，15 秒內為「漢斯該不該偷藥」提出一個有力理由！通過 +$600，失敗 -$300！" },
+      { id: "f2_g4", rep: "💣 五組各派 1 人上台", theory: "主外派・外在懲罰制裁", emoji: "💣", title: "五組代表・命運炸彈淘汰", desc: "5 組各派 1 人比一輪猜拳抓最後一名！最先輸掉那組扣 -$400，其餘 4 組各得 +$150！" },
+      { id: "f2_g5", rep: "🎯 派 1 人狙擊榜首", theory: "教育正義・補償性制衡", emoji: "🎯", title: "狙擊第一名・代表生死戰", desc: "本組派 1 人與目前第一名代表「猜拳一把定生死」！贏了搶走第一名 $500，輸了反送對方 $250！" },
+      { id: "f2_1",  theory: "羅爾斯・原初立場角色互換", emoji: "🔄", title: "換位思考・資金大交換", desc: "站在無知之幕下互換立場！指定場上任一組「直接交換全部資金」（或放棄交換改領 +$200）！" },
+      { id: "f2_2",  theory: "教育正義・平等主義模式", emoji: "⚖️", title: "平等主義・全場均富重分配", desc: "全場大洗牌！5 組資金全部集中後「平均分配」，勝負瞬間歸零重來！" },
+      { id: "f2_3",  theory: "效益論・結果論風險評估", emoji: "🎡", title: "超級結果論風險輪盤", desc: "超高賭注結果輪盤！可能狂賺 +$900／+$400，也可能慘遭重擊 -$300／-$500！" },
+      { id: "f2_4",  theory: "羅爾斯・差異原則大翻盤", emoji: "🐎", title: "差異原則・弱勢超級大補血", desc: "優先改善最不利者處境！若目前排名為最後兩名直接暴賺 +$700，否則獲得 +$200！" },
+      { id: "f2_5",  theory: "主外派・獎懲威嚇效應", emoji: "⚡", title: "全場閃電大風暴", desc: "除了本組通過檢核毫髮無傷外，其餘 4 組全部遭受閃電重擊，各扣 -$250！" }
     ];
 
     const ROUND2_QUESTIONS = [
@@ -2400,8 +2447,8 @@
       r1: { activeQ: null, revealed: false, settled: false, done: new Set(), choices: {}, lastGains: {}, cp6: false },
       r2: { activeIdx: null, picker: 0, locked: false, settled: false, done: new Set(), bets: {}, choices: {}, lastDeltas: {}, cp6: false },
       bonus: { idx: 0, ansRevealed: false, debugRevealed: new Set() },
-      cf: { queue: [], turn: 0, onDone: null, mode: "r1", miniTimer: null, miniSec: 10 },
-      bank: { teamId: 1, amount: 500, game: "dice", qaIdx: 0, qaSec: 10, qaTimer: null, rolling: false },
+      cf: { queue: [], turn: 0, onDone: null, mode: "r1", miniTimer: null, miniSec: 15, qaIdx: 0, qaShowExp: false },
+      bank: { teamId: 1, amount: 500, qaIdx: 0, qaSec: 15, qaTimer: null, qaShowExp: false },
       pendingSettle: null,
       timers: {
         r1:    { sec: 45, dur: 45, run: false, id: null, color: "#2EA3F2" },
@@ -3507,7 +3554,7 @@
       // 依目前資金排名「由低至高」排序，讓資金較低的組別優先選擇、有機會逆轉翻盤！
       const rankedLowToHigh = [...state.teams].sort((a, b) => a.money - b.money || a.id - b.id);
       cfStopMiniTimer();
-      state.cf = { queue: rankedLowToHigh.map(t => t.id), turn: 0, onDone, mode, miniTimer: null, miniSec: 10 };
+      state.cf = { queue: rankedLowToHigh.map(t => t.id), turn: 0, onDone, mode, miniTimer: null, miniSec: 15, qaIdx: Math.floor(Math.random() * BANK_QA_PROMPTS.length), qaShowExp: false };
       document.getElementById("modal-cf").classList.remove("hidden");
       updateCFModeUI();
       renderCFTurn();
@@ -3745,21 +3792,18 @@
           act.appendChild(b);
         });
       }
-      // --- 第二賽制：10秒快問快答 / 15秒漢斯偷藥即興辯論 ---
-      else if (card.id === "c2_g2" || card.id === "f2_g3") {
-        const isQA = card.id === "c2_g2";
-        const sec = isQA ? 10 : 15;
-        const winAmt = 600;
-        const loseAmt = isQA ? -200 : -300;
-        const qaTip = isQA ? BANK_QA_PROMPTS[Math.floor(Math.random() * BANK_QA_PROMPTS.length)] : "";
-        if (isQA) {
-          document.getElementById("cf-res-desc").textContent = `本組派 1 人上台！參考考題：${qaTip}（答對 +$${winAmt}，失敗 $${loseAmt}）`;
-        }
+      // --- 第二賽制：全組 15 秒快問快答（可換題、可看詳解！） ---
+      else if (card.id === "c2_g2") {
+        state.cf.qaShowExp = false;
+        cfRenderQACard(t);
+      }
+      // --- 第二賽制：15 秒漢斯偷藥即興辯論 ---
+      else if (card.id === "f2_g3") {
         act.innerHTML = `
-          <span id="cf-mini-timer-display" class="font-num" style="font-size:40px; font-weight:900; color:#DC2626; min-width:110px;">⏳ ${sec}s</span>
-          <button onclick="cfStartMiniTimer(${sec})" class="btn btn-sun" style="padding:10px 22px; font-size:24px;">▶ 開始 ${sec} 秒倒數</button>
-          <button onclick="SoundEngine.fanfare(); cfFinishTurn({[${t.id}]:${winAmt}}, '🏆 挑戰大成功！${t.name} 狂賺 +$${winAmt}！')" class="btn btn-mint" style="padding:10px 24px; font-size:25px;">🏆 代表過關 (+$${winAmt})</button>
-          <button onclick="SoundEngine.pipeFail(); cfFinishTurn({[${t.id}]:${loseAmt}}, '💥 挑戰失敗！${t.name} 扣除 $${loseAmt}！')" class="btn btn-soft" style="padding:10px 20px; font-size:23px; color:#BE123C;">💥 失敗 ($${loseAmt})</button>
+          <span id="cf-mini-timer-display" class="font-num" style="font-size:40px; font-weight:900; color:#DC2626; min-width:110px;">⏳ 15s</span>
+          <button onclick="cfStartMiniTimer(15)" class="btn btn-sun" style="padding:10px 22px; font-size:24px;">▶ 開始 15 秒倒數</button>
+          <button onclick="SoundEngine.fanfare(); cfFinishTurn({[${t.id}]:600}, '🏆 辯論過關！${t.name} 狂賺 +$600！')" class="btn btn-mint" style="padding:10px 24px; font-size:25px;">🏆 代表過關 (+$600)</button>
+          <button onclick="SoundEngine.pipeFail(); cfFinishTurn({[${t.id}]:-300}, '💥 挑戰失敗！${t.name} 扣除 -$300！')" class="btn btn-soft" style="padding:10px 20px; font-size:23px; color:#BE123C;">💥 失敗 (-$300)</button>
         `;
       }
       // --- 第二賽制：五組各派 1 人大亂鬥（點擊勝出冠軍組） ---
@@ -3843,10 +3887,67 @@
       cfFinishTurn({ [winnerId]: maxAmt, [loserId]: -actual }, msg);
     }
 
+    function cfRenderQACard(t) {
+      cfStopMiniTimer();
+      const item = BANK_QA_PROMPTS[state.cf.qaIdx % BANK_QA_PROMPTS.length];
+      document.getElementById("cf-res-desc").innerHTML = `
+        <div style="background:#FFFBEB; border:3px solid #FBBF24; border-radius:18px; padding:12px 20px; color:#000000; font-size:31px; line-height:1.35;">
+          📌 ${item.q}
+        </div>
+        ${state.cf.qaShowExp ? `<div style="margin-top:8px; background:#ECFDF5; border:3px solid #34D399; border-radius:16px; padding:10px 18px; color:#065F46; font-size:26px; line-height:1.35;">📖 【參考詳解】${item.a}</div>` : ''}
+      `;
+      const act = document.getElementById("cf-res-actions");
+      act.innerHTML = `
+        <span id="cf-mini-timer-display" class="font-num" style="font-size:40px; font-weight:900; color:#DC2626; min-width:110px;">⏳ 15s</span>
+        <button onclick="cfStartMiniTimer(15)" class="btn btn-sun" style="padding:10px 18px; font-size:23px;">▶ 開始 15 秒</button>
+        <button onclick="cfNextQACard(${t.id})" class="btn btn-sky" style="padding:10px 18px; font-size:23px;">🔄 換一題</button>
+        <button onclick="cfToggleQAExp(${t.id})" class="btn btn-purple" style="padding:10px 18px; font-size:23px;">${state.cf.qaShowExp ? '🙈 隱藏詳解' : '👀 查看詳解'}</button>
+        <button onclick="SoundEngine.fanfare(); cfFinishTurn({[${t.id}]:600}, '🏆 全組快問快答大成功！${t.name} 狂賺 +$600！')" class="btn btn-mint" style="padding:10px 22px; font-size:24px;">🏆 全組答對 (+$600)</button>
+        <button onclick="SoundEngine.pipeFail(); cfFinishTurn({[${t.id}]:-200}, '💥 快問快答失敗！${t.name} 扣除 -$200！')" class="btn btn-soft" style="padding:10px 18px; font-size:22px; color:#BE123C;">💥 答錯 (-$200)</button>
+      `;
+    }
+
+    function cfNextQACard(tid) {
+      SoundEngine.jump();
+      state.cf.qaIdx = (state.cf.qaIdx + 1) % BANK_QA_PROMPTS.length;
+      state.cf.qaShowExp = false;
+      const t = state.teams.find(x => x.id === tid);
+      if (t) cfRenderQACard(t);
+    }
+
+    function cfToggleQAExp(tid) {
+      SoundEngine.jump();
+      state.cf.qaShowExp = !state.cf.qaShowExp;
+      const t = state.teams.find(x => x.id === tid);
+      if (t) cfRenderQACard(t);
+    }
+
     function cfRunDiceDuel(t, o) {
       SoundEngine.coin();
+      document.getElementById("cf-res-emoji").textContent = "";
+      document.getElementById("cf-res-title").textContent = "🎲 快樂骰子・超大點數對決！";
+      document.getElementById("cf-res-desc").textContent = "";
       const act = document.getElementById("cf-res-actions");
-      act.innerHTML = `<div style="font-size:34px; font-weight:900; color:#0369A1;">🎲 雙方代表擲骰子中...</div>`;
+      act.innerHTML = `
+        <div style="width:100%; display:flex; flex-direction:column; align-items:center; gap:14px;">
+          <div style="display:flex; align-items:center; justify-content:center; gap:44px; width:100%;">
+            <div id="cf-dice-card-1" style="width:320px; padding:16px 20px; border-radius:26px; background:${t.bg}; border:5px solid ${t.border}; display:flex; flex-direction:column; align-items:center; gap:4px;">
+              <div style="font-size:34px; font-weight:900;">${t.avatar} ${t.name}</div>
+              <div id="cf-dice-face-1" style="font-size:132px; line-height:1;">🎲</div>
+              <div id="cf-dice-num-1" class="font-num" style="font-size:36px; font-weight:900; color:#0369A1;">擲骰中...</div>
+            </div>
+            <div style="font-size:64px; font-weight:900; color:#E11D48;">VS</div>
+            <div id="cf-dice-card-2" style="width:320px; padding:16px 20px; border-radius:26px; background:${o.bg}; border:5px solid ${o.border}; display:flex; flex-direction:column; align-items:center; gap:4px;">
+              <div style="font-size:34px; font-weight:900;">${o.avatar} ${o.name}</div>
+              <div id="cf-dice-face-2" style="font-size:132px; line-height:1;">🎲</div>
+              <div id="cf-dice-num-2" class="font-num" style="font-size:36px; font-weight:900; color:#0369A1;">擲骰中...</div>
+            </div>
+          </div>
+          <div id="cf-dice-banner" style="font-size:34px; font-weight:900; color:#78350F; min-height:46px;">🎲 骰子滾動中，準備揭曉勝負...</div>
+          <div id="cf-dice-confirm" style="display:flex; gap:14px;"></div>
+        </div>
+      `;
+
       const faces = ["⚀", "⚁", "⚂", "⚃", "⚄", "⚅"];
       let ticks = 0;
       const timer = setInterval(() => {
@@ -3854,19 +3955,49 @@
         SoundEngine.jump();
         const r1 = Math.floor(Math.random() * 6);
         const r2 = Math.floor(Math.random() * 6);
-        document.getElementById("cf-res-title").textContent = `${t.avatar} ${faces[r1]}  VS  ${faces[r2]} ${o.avatar}`;
-        if (ticks >= 9) {
+        const f1 = document.getElementById("cf-dice-face-1");
+        const f2 = document.getElementById("cf-dice-face-2");
+        if (f1) f1.textContent = faces[r1];
+        if (f2) f2.textContent = faces[r2];
+        if (ticks >= 10) {
           clearInterval(timer);
           let v1 = Math.floor(Math.random() * 6) + 1;
           let v2 = Math.floor(Math.random() * 6) + 1;
-          if (v1 === v2) v1 = v1 < 6 ? v1 + 1 : 5; // 避免平手卡住
-          document.getElementById("cf-res-title").textContent = `${t.avatar} ${faces[v1 - 1]} (${v1}點)  VS  ${faces[v2 - 1]} (${v2}點) ${o.avatar}`;
+          if (v1 === v2) v1 = v1 < 6 ? v1 + 1 : 5;
+          if (f1) f1.textContent = faces[v1 - 1];
+          if (f2) f2.textContent = faces[v2 - 1];
+          const n1 = document.getElementById("cf-dice-num-1");
+          const n2 = document.getElementById("cf-dice-num-2");
+          if (n1) n1.textContent = `${v1} 點`;
+          if (n2) n2.textContent = `${v2} 點`;
+
+          const c1 = document.getElementById("cf-dice-card-1");
+          const c2 = document.getElementById("cf-dice-card-2");
+          const banner = document.getElementById("cf-dice-banner");
+          const confirmBox = document.getElementById("cf-dice-confirm");
+
           if (v1 > v2) {
             SoundEngine.fanfare();
-            cfFinishTurn({ [t.id]: 500, [o.id]: -200 }, `🎲 骰子大對決！${t.name}（${v1}點）勝過 ${o.name}（${v2}點），+$500 / -$200！`);
+            if (c1) c1.style.boxShadow = "0 0 0 6px #10B981, 0 12px 28px rgba(16,185,129,0.4)";
+            if (c2) c2.style.opacity = "0.55";
+            if (banner) {
+              banner.style.color = "#059669";
+              banner.textContent = `🏆 ${t.avatar} ${t.name}（${v1}點）獲勝 +$500！${o.avatar} ${o.name}（${v2}點）-$200！`;
+            }
+            if (confirmBox) {
+              confirmBox.innerHTML = `<button onclick="cfFinishTurn({[${t.id}]:500,[${o.id}]:-200}, '🎲 骰子大對決！${t.name}（${v1}點）勝過 ${o.name}（${v2}點），+$500 / -$200！')" class="btn btn-mint" style="padding:12px 36px; font-size:28px;">✅ 確認結果並結算分數</button>`;
+            }
           } else {
             SoundEngine.pipeFail();
-            cfFinishTurn({ [o.id]: 500, [t.id]: -200 }, `🎲 骰子大對決！${o.name}（${v2}點）勝過 ${t.name}（${v1}點），+$500 / -$200！`);
+            if (c2) c2.style.boxShadow = "0 0 0 6px #10B981, 0 12px 28px rgba(16,185,129,0.4)";
+            if (c1) c1.style.opacity = "0.55";
+            if (banner) {
+              banner.style.color = "#E11D48";
+              banner.textContent = `🏆 ${o.avatar} ${o.name}（${v2}點）獲勝 +$500！${t.avatar} ${t.name}（${v1}點）-$200！`;
+            }
+            if (confirmBox) {
+              confirmBox.innerHTML = `<button onclick="cfFinishTurn({[${o.id}]:500,[${t.id}]:-200}, '🎲 骰子大對決！${o.name}（${v2}點）勝過 ${t.name}（${v1}點），+$500 / -$200！')" class="btn btn-pink" style="padding:12px 36px; font-size:28px;">✅ 確認結果並結算分數</button>`;
+            }
           }
         }
       }, 95);
@@ -4047,19 +4178,21 @@
     }
 
     /* =========================================================================
-       13.5 倫理學中央銀行（借款挑戰賽：打贏第3組主持群才能借錢！）
+       13.5 倫理學中央銀行（15 秒考古題快問快答借款挑戰・附完整詳解與換題！）
        ========================================================================= */
     const BANK_QA_PROMPTS = [
-      "10 秒內說出：諾丁斯（Noddings）關懷倫理學的四大道德教育方法！",
-      "10 秒內說出：姬莉根（Gilligan）女性道德發展的三個階段！",
-      "10 秒內說出：皮亞傑（Piaget）兒童道德發展的三個階段！",
-      "10 秒內說出：康德（Kant）三大批判著作中的其中兩本！",
-      "10 秒內說出：孟子「四端之心」的名稱（任說出三種即可過關）！",
-      "10 秒內說出：「主內派」與「主外派」的代表哲學家各一位！",
-      "10 秒內說出：羅爾斯《正義論》中最核心的兩個原則（或名詞）！",
-      "10 秒內說出：亞里斯多德德行論中「知德」與「行德」的養成差異！",
-      "10 秒內說出：柯爾柏格（Kohlberg）道德發展的三個時期名稱！",
-      "10 秒內說出：教育正義中的「分配性正義、補償性正義、需求正義」其中兩種差異！"
+      { q: "15 秒內說出：諾丁斯（Noddings）關懷倫理學的「四大道德教育方法」？", a: "身教（楷模）、對話、實踐、肯定（注意：不是價值澄清法！）。" },
+      { q: "15 秒內說出：姬莉根（Gilligan）女性道德發展「三階段」的正確順序？", a: "①個體生存（只顧自己）→ ②自我犧牲（為他人犧牲自己）→ ③不傷害／均等的道德（兼顧自己與他人）。" },
+      { q: "15 秒內說出：亞里斯多德將美德分「知德」與「行德」，其中「行德」主要透過什麼養成？", a: "透過日常生活中的不斷實踐與「習慣養成」（知德則是可教之德）。" },
+      { q: "15 秒內舉出一個符合康德「把學生當作目的看待、不當工具」的教師作為？", a: "鼓勵學生自我探索成為理性自律的人（而非把學生當作爭光、職場或同儕榜樣的工具）。" },
+      { q: "15 秒內說明：羅爾斯《正義論》中的「無知之幕」與「差異原則」各是什麼？", a: "無知之幕＝立約前忘掉自身身分與偏好；差異原則＝優先改善處於最不利地位者（如《飢餓遊戲》最貧困區）的處境。" },
+      { q: "15 秒內回答：分蛋糕給十歲哥哥和兩歲妹妹「讓兩人都吃得一樣飽就是公平」，屬於哪一種正義？", a: "「需求的正義」：依每個人的實際需求分配，讓不同個體的需求獲得相同的滿足。" },
+      { q: "15 秒內說明：皮亞傑「他律道德期」與「自律道德期」判斷是非的最大差異？", a: "他律期看外在規則與後果大小；自律期能從行為背後的「動機與意圖」（例如載人掛急診闖紅燈）來判斷是非。" },
+      { q: "15 秒內說明：道德哲學「主內派」與「主外派」的差異，並各舉一個代表學派？", a: "主內派重視內在動機與理性自律（如康德義務論）；主外派重視行為結果與外在獎懲（如邊沁／彌爾效益論）。" },
+      { q: "15 秒內回答：柯爾柏格（Kohlberg）道德發展論有「幾期幾階段」？第一階段服從規範的原因為何？", a: "三期六階段（前習俗、習俗、後習俗各兩階段）；第一階段服從主要是為了「逃避懲罰」。" },
+      { q: "15 秒內回答：我國品德教育理論源頭為何？《葬送的芙莉蓮》欣梅爾「幫助他人本身，而非被感謝」反映何種倫理觀？", a: "品德教育理論源自亞里斯多德「德行倫理學」；欣梅爾台詞反映康德義務論的「善的意志」。" },
+      { q: "15 秒內回答：諾丁斯關懷倫理學中，關懷者需具備哪兩大特性？又認同誰的「學校似家」理念？", a: "兩大特性為「專注（全神貫注）」與「動機替代（動機轉移）」；認同蒙特梭利的「學校似家」理念。" },
+      { q: "15 秒內回答：亞里斯多德《尼各馬科倫理學》主張所有行為的最終目的「最高善」是什麼？", a: "「幸福（Eudaimonia）」，因此亞里斯多德德行倫理學又稱為「幸福論」。" }
     ];
 
     function openBank(preselectTeamId = null) {
@@ -4068,11 +4201,11 @@
       if (preselectTeamId) {
         state.bank.teamId = preselectTeamId;
       } else {
-        // 預設選目前資金最低的組別
         const lowest = [...state.teams].sort((a, b) => a.money - b.money || a.id - b.id)[0];
         if (lowest) state.bank.teamId = lowest.id;
       }
-      state.bank.rolling = false;
+      state.bank.qaSec = 15;
+      state.bank.qaShowExp = false;
       bankStopQATimer();
       document.getElementById("modal-bank").classList.remove("hidden");
       renderBank();
@@ -4102,14 +4235,6 @@
       renderBank();
     }
 
-    function bankSelectGame(g) {
-      SoundEngine.jump();
-      state.bank.game = g;
-      bankStopQATimer();
-      state.bank.qaSec = 10;
-      renderBank();
-    }
-
     function renderBank() {
       renderScoreboard();
       const t = state.teams.find(x => x.id === state.bank.teamId) || state.teams[0];
@@ -4124,9 +4249,6 @@
       document.querySelectorAll(".bank-amt-btn").forEach(b => {
         b.classList.toggle("active", parseInt(b.dataset.amt) === state.bank.amount);
       });
-      document.querySelectorAll(".bank-game-btn").forEach(b => {
-        b.classList.toggle("active", b.dataset.game === state.bank.game);
-      });
 
       const repayBar = document.getElementById("bank-repay-bar");
       if (t.debt > 0) {
@@ -4136,115 +4258,47 @@
         repayBar.classList.add("hidden");
       }
 
+      const item = BANK_QA_PROMPTS[state.bank.qaIdx % BANK_QA_PROMPTS.length];
       const arena = document.getElementById("bank-arena");
-      if (state.bank.game === "dice") {
-        arena.innerHTML = `
-          <div>
-            <div style="font-size:36px; font-weight:900; -webkit-text-stroke:0.5px currentColor; color:#78350F;">🎲 骰子比大小對決！</div>
-            <div style="font-size:24px; font-weight:800; color:var(--muted); margin-top:4px;">點數大於「🎤 第3組主持群」即可借得 <span class="font-num" style="color:#059669;">$${state.bank.amount}</span>（平手重擲）</div>
+      arena.innerHTML = `
+        <div style="width:100%; display:flex; align-items:center; justify-content:space-between; gap:10px;">
+          <span style="font-size:32px; font-weight:900; color:#78350F;">⚡ 15 秒考古題快問快答（全組作答）</span>
+          <div style="display:flex; gap:8px;">
+            <button onclick="bankToggleExp()" class="btn btn-purple" style="padding:8px 16px; font-size:21px;">${state.bank.qaShowExp ? '🙈 隱藏詳解' : '👀 查看詳解'}</button>
+            <button onclick="bankNextQA()" class="btn btn-sky" style="padding:8px 16px; font-size:21px;">🔄 換一題考題</button>
           </div>
-          <div class="dice-stage">
-            <div class="dice-card" style="background:${t.bg}; border-color:${t.border};">
-              <div style="font-size:28px; font-weight:900;">${t.avatar} ${t.name}</div>
-              <div id="bank-dice-p" style="font-size:96px; line-height:1;">🎲</div>
-              <div id="bank-dice-p-num" class="font-num" style="font-size:30px; font-weight:900; color:#0369A1;">等待擲骰</div>
-            </div>
-            <div style="font-size:52px; font-weight:900; color:#E11D48;">VS</div>
-            <div class="dice-card" style="background:#F1F5F9; border-color:#94A3B8;">
-              <div style="font-size:28px; font-weight:900;">🎤 第3組主持群</div>
-              <div id="bank-dice-h" style="font-size:96px; line-height:1;">🎲</div>
-              <div id="bank-dice-h-num" class="font-num" style="font-size:30px; font-weight:900; color:#475569;">等待擲骰</div>
-            </div>
+        </div>
+        <div style="width:100%; padding:18px 24px; border-radius:22px; background:#FFFBEB; border:4px solid #FBBF24; font-size:33px; font-weight:900; -webkit-text-stroke:0.5px currentColor; color:#000000; line-height:1.38;">
+          ${item.q}
+        </div>
+        ${state.bank.qaShowExp ? `
+          <div style="width:100%; padding:14px 20px; border-radius:18px; background:#ECFDF5; border:4px solid #34D399; font-size:27px; font-weight:900; color:#065F46; line-height:1.4; text-align:left;">
+            📖 【參考詳解】${item.a}
           </div>
-          <div id="bank-dice-res" style="font-size:30px; font-weight:900; color:#78350F; min-height:42px;">準備好就按下擲骰子！</div>
-          <button id="bank-dice-btn" onclick="bankRollDice()" class="btn btn-pink" style="padding:14px 42px; font-size:30px;">🎲 雙方擲骰子決勝負！</button>
-        `;
-      } else if (state.bank.game === "rps") {
-        arena.innerHTML = `
-          <div>
-            <div style="font-size:38px; font-weight:900; -webkit-text-stroke:0.5px currentColor; color:#78350F;">✌️ 現場猜拳・三戰兩勝！</div>
-            <div style="font-size:25px; font-weight:800; color:var(--muted); margin-top:4px;">請派代表上台與「🎤 第3組主持群」現場猜拳 PK！</div>
-          </div>
-          <div style="font-size:108px; line-height:1;">✊ ✋ ✌️</div>
-          <div style="padding:16px 28px; border-radius:20px; background:#FFFBEB; border:3px dashed #F59E0B; font-size:28px; font-weight:900; color:#92400E;">
-            挑戰組：${t.avatar} ${t.name}　｜　申請借款：<span class="font-num" style="color:#059669;">$${state.bank.amount}</span>
-          </div>
-          <div style="display:flex; gap:18px; width:100%; justify-content:center;">
-            <button onclick="bankGrantLoan()" class="btn btn-mint" style="padding:16px 30px; font-size:28px;">🏆 ${t.name} 獲勝！撥款 $${state.bank.amount}</button>
-            <button onclick="bankFailLoan()"  class="btn btn-soft" style="padding:16px 26px; font-size:26px; color:#BE123C; border-color:#FDA4AF; background:#FFF1F2;">😈 第3組守擂成功</button>
-          </div>
-        `;
-      } else {
-        const prompt = BANK_QA_PROMPTS[state.bank.qaIdx % BANK_QA_PROMPTS.length];
-        arena.innerHTML = `
-          <div style="width:100%; display:flex; align-items:center; justify-content:space-between;">
-            <span style="font-size:32px; font-weight:900; color:#78350F;">⚡ 10 秒倫理學快問快答</span>
-            <button onclick="bankNextQA()" class="btn btn-sky" style="padding:8px 18px; font-size:22px;">🔄 換一題考題</button>
-          </div>
-          <div style="width:100%; padding:22px 26px; border-radius:22px; background:#FFFBEB; border:4px solid #FBBF24; font-size:34px; font-weight:900; -webkit-text-stroke:0.5px currentColor; color:#000000; line-height:1.38;">
-            ${prompt}
-          </div>
-          <div style="display:flex; align-items:center; gap:20px;">
-            <span id="bank-qa-timer" class="font-num" style="font-size:56px; font-weight:900; color:#DC2626; min-width:110px;">⏳ ${state.bank.qaSec}s</span>
-            <button onclick="bankStartQATimer()" class="btn btn-sun" style="padding:12px 26px; font-size:26px;">▶ 開始 10 秒倒數</button>
-          </div>
-          <div style="display:flex; gap:18px; width:100%; justify-content:center;">
-            <button onclick="bankGrantLoan()" class="btn btn-mint" style="padding:14px 28px; font-size:27px;">🏆 答對過關！撥款 $${state.bank.amount}</button>
-            <button onclick="bankFailLoan()"  class="btn btn-soft" style="padding:14px 24px; font-size:25px; color:#BE123C; border-color:#FDA4AF; background:#FFF1F2;">😈 挑戰失敗</button>
-          </div>
-        `;
-      }
-    }
-
-    function bankRollDice() {
-      if (state.bank.rolling) return;
-      state.bank.rolling = true;
-      const btn = document.getElementById("bank-dice-btn");
-      if (btn) btn.disabled = true;
-      const faces = ["⚀", "⚁", "⚂", "⚃", "⚄", "⚅"];
-      let ticks = 0;
-      const timer = setInterval(() => {
-        ticks++;
-        SoundEngine.jump();
-        const rp = Math.floor(Math.random() * 6);
-        const rh = Math.floor(Math.random() * 6);
-        const dp = document.getElementById("bank-dice-p");
-        const dh = document.getElementById("bank-dice-h");
-        if (dp) dp.textContent = faces[rp];
-        if (dh) dh.textContent = faces[rh];
-        if (ticks >= 10) {
-          clearInterval(timer);
-          state.bank.rolling = false;
-          if (btn) btn.disabled = false;
-          const pVal = Math.floor(Math.random() * 6) + 1;
-          const hVal = Math.floor(Math.random() * 6) + 1;
-          if (dp) dp.textContent = faces[pVal - 1];
-          if (dh) dh.textContent = faces[hVal - 1];
-          document.getElementById("bank-dice-p-num").textContent = `${pVal} 點`;
-          document.getElementById("bank-dice-h-num").textContent = `${hVal} 點`;
-          const resEl = document.getElementById("bank-dice-res");
-          if (pVal > hVal) {
-            resEl.style.color = "#059669";
-            resEl.textContent = `🎉 恭喜打贏第3組！銀行立刻撥款 +$${state.bank.amount}！`;
-            bankGrantLoan();
-          } else if (pVal < hVal) {
-            resEl.style.color = "#DC2626";
-            resEl.textContent = `😈 第3組守擂成功！借款失敗！`;
-            bankFailLoan();
-          } else {
-            SoundEngine.coin();
-            resEl.style.color = "#D97706";
-            resEl.textContent = `🤝 平手（${pVal} vs ${hVal}）！請再擲一次決勝負！`;
-          }
-        }
-      }, 95);
+        ` : ''}
+        <div style="display:flex; align-items:center; gap:20px;">
+          <span id="bank-qa-timer" class="font-num" style="font-size:56px; font-weight:900; color:#DC2626; min-width:120px;">⏳ ${state.bank.qaSec}s</span>
+          <button onclick="bankStartQATimer()" class="btn btn-sun" style="padding:12px 26px; font-size:26px;">▶ 開始 15 秒倒數</button>
+        </div>
+        <div style="display:flex; gap:18px; width:100%; justify-content:center;">
+          <button onclick="bankGrantLoan()" class="btn btn-mint" style="padding:14px 28px; font-size:27px;">🏆 全組答對！撥款 $${state.bank.amount}</button>
+          <button onclick="bankFailLoan()"  class="btn btn-soft" style="padding:14px 24px; font-size:25px; color:#BE123C; border-color:#FDA4AF; background:#FFF1F2;">😈 挑戰失敗</button>
+        </div>
+      `;
     }
 
     function bankNextQA() {
       SoundEngine.jump();
       bankStopQATimer();
       state.bank.qaIdx = (state.bank.qaIdx + 1) % BANK_QA_PROMPTS.length;
-      state.bank.qaSec = 10;
+      state.bank.qaSec = 15;
+      state.bank.qaShowExp = false;
+      renderBank();
+    }
+
+    function bankToggleExp() {
+      SoundEngine.jump();
+      state.bank.qaShowExp = !state.bank.qaShowExp;
       renderBank();
     }
 
@@ -4257,10 +4311,10 @@
 
     function bankStartQATimer() {
       bankStopQATimer();
-      state.bank.qaSec = 10;
+      state.bank.qaSec = 15;
       SoundEngine.hurryUp();
       const el = document.getElementById("bank-qa-timer");
-      if (el) el.textContent = `⏳ 10s`;
+      if (el) el.textContent = `⏳ 15s`;
       state.bank.qaTimer = setInterval(() => {
         state.bank.qaSec--;
         const tEl = document.getElementById("bank-qa-timer");
@@ -4270,7 +4324,7 @@
           SoundEngine.timeup();
         } else {
           if (tEl) tEl.textContent = `⏳ ${state.bank.qaSec}s`;
-          SoundEngine.tick(true, state.bank.qaSec);
+          SoundEngine.tick(state.bank.qaSec <= 10, state.bank.qaSec);
         }
       }, 1000);
     }
@@ -4282,7 +4336,7 @@
       t.debt = (t.debt || 0) + state.bank.amount;
       SoundEngine.fanfare();
       applyDeltas({ [t.id]: state.bank.amount }, true);
-      showToast(`🏦 借款成功！${t.avatar} ${t.name} 打贏第3組，入帳 +$${state.bank.amount}！`);
+      showToast(`🏦 借款成功！${t.avatar} ${t.name} 通過快問快答，入帳 +$${state.bank.amount}！`);
       renderBank();
     }
 
@@ -4290,7 +4344,7 @@
       bankStopQATimer();
       const t = state.teams.find(x => x.id === state.bank.teamId);
       SoundEngine.pipeFail();
-      showToast(`😈 第3組守擂成功！${t ? t.name : ''} 本次借款挑戰失敗！`);
+      showToast(`😈 挑戰失敗！${t ? t.name : ''} 本次無法向銀行借款！`);
     }
 
     function bankRepayDebt() {
