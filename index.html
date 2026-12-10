@@ -360,6 +360,16 @@
       font-weight: 900;
     }
 
+    .debt-pill {
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: #FEF3C7;
+      color: #B45309;
+      border: 1px solid #F59E0B;
+      font-size: 12px;
+      font-weight: 900;
+    }
+
     .team-money {
       font-size: 40px;
       font-weight: 900;
@@ -1060,6 +1070,114 @@
     .cf-fate   { background: linear-gradient(135deg, #8B5CF6, #EC4899); }
 
     /* =========================================================================
+       11.5 銀行借款挑戰覆蓋層（同樣從 top: 132px 開始，上方總分列 100% 清晰！）
+       ========================================================================= */
+    #modal-bank {
+      position: absolute;
+      top: 132px;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 52;
+      background: rgba(15, 23, 42, 0.58);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 22px;
+    }
+
+    .bank-box {
+      width: 100%;
+      max-width: 1510px;
+      height: 100%;
+      max-height: 744px;
+      padding: 14px 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      overflow: hidden;
+      background: linear-gradient(145deg, #FFFFFF, #FFFBEB 55%, #FEF3C7 100%);
+      border-color: #F59E0B;
+    }
+
+    .bank-grid {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 42% 1fr;
+      gap: 18px;
+    }
+
+    .bank-left {
+      background: rgba(255, 255, 255, 0.92);
+      border: 3px solid #FDE68A;
+      border-radius: 22px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .bank-arena {
+      background: #FFFFFF;
+      border: 4px solid #F59E0B;
+      border-radius: 24px;
+      padding: 20px 26px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+      gap: 12px;
+    }
+
+    .bank-team-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .bank-choice-btn {
+      padding: 8px 6px;
+      border-radius: 14px;
+      border: 3px solid #CBD5E1;
+      background: #F8FAFC;
+      font-family: var(--font-main);
+      font-size: 21px;
+      font-weight: 900;
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .bank-choice-btn.active {
+      background: linear-gradient(135deg, #FEF08A, #FBBF24);
+      border-color: #D97706;
+      color: #451A03;
+      box-shadow: 0 4px 0 #B45309;
+    }
+
+    .dice-stage {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 36px;
+      width: 100%;
+    }
+
+    .dice-card {
+      width: 240px;
+      padding: 18px 14px;
+      border-radius: 24px;
+      border: 4px solid #CBD5E1;
+      background: #F8FAFC;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* =========================================================================
        12. 超大字公告彈窗系統（「⏰ 時間到！」、「🔍 放大詳解公告」、「檢查點」）
        ========================================================================= */
     .full-modal {
@@ -1175,6 +1293,7 @@
         </nav>
 
         <div class="nav-right">
+          <button onclick="openBank()" class="btn btn-sun nav-btn">🏦 銀行</button>
           <button onclick="openChanceFate(null)" class="btn btn-mint nav-btn">🃏 機會命運</button>
           <div class="audio-pill">
             <button id="btn-bgm" onclick="toggleBGM()" class="icon-btn" title="瑪利歐背景音樂開關">🎵</button>
@@ -1248,7 +1367,7 @@
                 <div class="rule-card" style="background:#F5F3FF; border-color:#C4B5FD;">
                   <div style="font-size:38px;">🃏</div>
                   <div style="font-size:26px; font-weight:900; -webkit-text-stroke:0.45px currentColor; color:#4C1D95;">每 3 題機會與命運</div>
-                  <div style="font-size:21px; font-weight:900; color:#6D28D9; margin-top:4px; line-height:1.35;">高分至低分依序抽卡<br/>結尾還有除錯搶答賽</div>
+                  <div style="font-size:21px; font-weight:900; color:#6D28D9; margin-top:4px; line-height:1.35;">低分至高分依序抽卡<br/>結尾還有除錯搶答賽</div>
                 </div>
               </div>
 
@@ -1608,15 +1727,19 @@
       <!-- ==================== 彈窗 A：機會與命運（嚴格 top:132px，上方總分列 100% 清晰！） ==================== -->
       <div id="modal-cf" class="hidden">
         <div class="candy-panel cf-box">
-          <div style="display:flex; align-items:center; justify-content:space-between; flex-shrink:0;">
+          <div style="display:flex; align-items:center; justify-content:space-between; flex-shrink:0; gap:12px;">
             <div style="display:flex; align-items:center; gap:12px;">
               <span style="font-size:44px; line-height:1;">🃏</span>
               <div>
-                <h3 style="font-size:38px; font-weight:900; -webkit-text-stroke:0.55px currentColor; color:var(--ink); line-height:1.1;">機會與命運時刻！</h3>
-                <p style="font-size:23px; font-weight:800; color:var(--muted); margin-top:2px;">依目前資金排名「由高至低」輪流選擇抽取【⭐ 機會卡】或【🔮 命運卡】</p>
+                <h3 id="cf-modal-title" style="font-size:36px; font-weight:900; -webkit-text-stroke:0.55px currentColor; color:var(--ink); line-height:1.1;">機會與命運時刻！</h3>
+                <p id="cf-modal-sub" style="font-size:21px; font-weight:800; color:var(--muted); margin-top:2px;">依目前資金排名「由低至高」輪流抽卡（後段優先逆轉翻盤！）</p>
               </div>
             </div>
-            <button onclick="closeChanceFate()" class="btn btn-soft" style="padding:9px 22px; font-size:23px;">✕ 結束抽卡</button>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <button id="cf-mode-r1" onclick="cfSwitchMode('r1')" class="btn btn-sky" style="padding:8px 14px; font-size:20px;">🔨 一賽：純分數</button>
+              <button id="cf-mode-r2" onclick="cfSwitchMode('r2')" class="btn btn-soft" style="padding:8px 14px; font-size:20px;">🎁 二賽：派代表玩遊戲</button>
+              <button onclick="closeChanceFate()" class="btn btn-soft" style="padding:8px 18px; font-size:21px;">✕ 結束</button>
+            </div>
           </div>
 
           <div id="cf-queue" style="display:flex; flex-wrap:wrap; gap:10px; background:#fff; padding:8px 14px; border-radius:16px; border:3px solid #EDE9FE; flex-shrink:0;"></div>
@@ -1635,14 +1758,65 @@
           </div>
 
           <div id="cf-result" class="hidden flip-in soft-scroll" style="flex:1; min-height:0; overflow-y:auto; border-radius:24px; padding:16px 28px; background:#fff; border:5px solid #FBBF24; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:10px;">
-            <div style="display:flex; align-items:center; justify-content:center; gap:12px; flex-wrap:wrap;">
-              <span id="cf-res-badge" style="padding:4px 20px; border-radius:999px; font-size:24px; font-weight:900;"></span>
-              <span id="cf-res-theory" style="padding:4px 20px; border-radius:999px; background:#FEF3C7; color:#92400E; border:2px solid #F59E0B; font-size:24px; font-weight:900;"></span>
+            <div style="display:flex; align-items:center; justify-content:center; gap:10px; flex-wrap:wrap;">
+              <span id="cf-res-badge" style="padding:4px 18px; border-radius:999px; font-size:23px; font-weight:900;"></span>
+              <span id="cf-res-theory" style="padding:4px 18px; border-radius:999px; background:#FEF3C7; color:#92400E; border:2px solid #F59E0B; font-size:23px; font-weight:900;"></span>
+              <span id="cf-res-rep" class="hidden" style="padding:4px 18px; border-radius:999px; background:#FFE4E6; color:#BE123C; border:2px solid #FB7185; font-size:23px; font-weight:900;"></span>
             </div>
-            <div id="cf-res-emoji" style="font-size:70px; line-height:1;"></div>
-            <h4 id="cf-res-title" style="font-size:46px; font-weight:900; -webkit-text-stroke:0.65px currentColor; color:#000000; line-height:1.15;"></h4>
-            <p id="cf-res-desc" style="font-size:33px; font-weight:900; -webkit-text-stroke:0.4px currentColor; color:#1E293B; max-width:1280px; line-height:1.35;"></p>
-            <div id="cf-res-actions" style="margin-top:6px; display:flex; flex-wrap:wrap; justify-content:center; gap:12px;"></div>
+            <div id="cf-res-emoji" style="font-size:66px; line-height:1;"></div>
+            <h4 id="cf-res-title" style="font-size:44px; font-weight:900; -webkit-text-stroke:0.65px currentColor; color:#000000; line-height:1.15;"></h4>
+            <p id="cf-res-desc" style="font-size:31px; font-weight:900; -webkit-text-stroke:0.4px currentColor; color:#1E293B; max-width:1300px; line-height:1.35;"></p>
+            <div id="cf-res-actions" style="margin-top:6px; display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:12px;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== 彈窗 A2：倫理學中央銀行（借款挑戰賽，打贏第3組才能借！） ==================== -->
+      <div id="modal-bank" class="hidden">
+        <div class="candy-panel bank-box">
+          <div style="display:flex; align-items:center; justify-content:space-between; flex-shrink:0;">
+            <div style="display:flex; align-items:center; gap:12px;">
+              <span style="font-size:44px; line-height:1;">🏦</span>
+              <div>
+                <h3 style="font-size:38px; font-weight:900; -webkit-text-stroke:0.55px currentColor; color:#78350F; line-height:1.1;">倫理學中央銀行・借款挑戰賽</h3>
+                <p style="font-size:22px; font-weight:800; color:#92400E; margin-top:2px;">資金不夠嗎？選擇指定小遊戲，打贏「🎤 第3組主持群」就能成功借款翻身！</p>
+              </div>
+            </div>
+            <button onclick="closeBank()" class="btn btn-soft" style="padding:9px 22px; font-size:23px;">✕ 關閉銀行</button>
+          </div>
+
+          <div class="bank-grid">
+            <div class="bank-left">
+              <div>
+                <div style="font-size:24px; font-weight:900; color:#78350F; margin-bottom:8px;">1️⃣ 選擇借款組別</div>
+                <div id="bank-team-list" class="bank-team-grid"></div>
+              </div>
+
+              <div>
+                <div style="font-size:24px; font-weight:900; color:#78350F; margin-bottom:8px;">2️⃣ 選擇借款金額</div>
+                <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:10px;">
+                  <button onclick="bankSelectAmount(300)" data-amt="300" class="bank-amt-btn bank-choice-btn font-num">$300</button>
+                  <button onclick="bankSelectAmount(500)" data-amt="500" class="bank-amt-btn bank-choice-btn font-num active">$500</button>
+                  <button onclick="bankSelectAmount(800)" data-amt="800" class="bank-amt-btn bank-choice-btn font-num">$800</button>
+                </div>
+              </div>
+
+              <div>
+                <div style="font-size:24px; font-weight:900; color:#78350F; margin-bottom:8px;">3️⃣ 指定挑戰遊戲（贏第3組才借！）</div>
+                <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:8px;">
+                  <button onclick="bankSelectGame('dice')" data-game="dice" class="bank-game-btn bank-choice-btn active">🎲 骰子PK</button>
+                  <button onclick="bankSelectGame('rps')"  data-game="rps"  class="bank-game-btn bank-choice-btn">✌️ 現場猜拳</button>
+                  <button onclick="bankSelectGame('qa')"   data-game="qa"   class="bank-game-btn bank-choice-btn">⚡ 快問快答</button>
+                </div>
+              </div>
+
+              <div id="bank-repay-bar" class="hidden" style="display:flex; align-items:center; justify-content:space-between; padding:10px 14px; border-radius:14px; background:#FFF1F2; border:2px solid #FDA4AF;">
+                <span id="bank-debt-info" style="font-size:20px; font-weight:900; color:#BE123C;"></span>
+                <button onclick="bankRepayDebt()" class="btn btn-pink" style="padding:6px 14px; font-size:19px;">💸 一鍵還款</button>
+              </div>
+            </div>
+
+            <div id="bank-arena" class="bank-arena"></div>
           </div>
         </div>
       </div>
@@ -1729,98 +1903,66 @@
     });
 
     /* =========================================================================
-       1. 第一賽制題庫（12 題：簡單 4 題 $200 / 中等 4 題 $400 / 困難 4 題 $600）
+       2. 機會卡與命運卡（分第一賽制純分數平衡版 / 第二賽制含派代表大對決高波動版）
        ========================================================================= */
-    const ROUND1_QUESTIONS = [
-      {
-        id: 1, diff: 1, diffLabel: "★ 簡單", reward: 200, keyword: "提倡關懷倫理學",
-        question: "提倡「關懷倫理學」(Ethics of Care) 的代表學者是下列哪一位？",
-        options: ["康德 (Kant)", "斯普朗格 (Spranger)", "諾丁絲 (Noddings)", "布伯 (Buber)"],
-        answer: "C",
-        explanation: "諾丁絲（Nel Noddings）是關懷倫理學的重要代表學者，主張道德教育的價值在於建立真誠的「關懷關係」，並提出身教楷模、對話、實踐、肯定四大方法。"
-      },
-      {
-        id: 2, diff: 1, diffLabel: "★ 簡單", reward: 200, keyword: "康德倫理觀",
-        question: "下列何者為康德 (I. Kant) 的倫理觀？",
-        options: ["義務論", "效益論", "契約論", "正義論"],
-        answer: "A",
-        explanation: "康德是「義務論（嚴格主義／主內派）」的代表人物，主張道德判斷以行為背後的「動機與善的意志」為唯一標準，出於純正義務心而行善才具道德價值。"
-      },
-      {
-        id: 3, diff: 1, diffLabel: "★ 簡單", reward: 200, keyword: "諾丁斯道德教育要素",
-        question: "廖老師經常對學生說：「我知道你很努力要完成這份作業...」，類似的作法屬於 Nel Noddings 關懷倫理學中的哪一個道德教育要素？",
-        options: ["對話", "肯定", "楷模", "實踐"],
-        answer: "B",
-        explanation: "Noddings 的四大關懷德育要素為：身教楷模、對話、實踐、肯定。廖老師看見並肯定學生背後努力的良好動機，正是「肯定（相互肯定）」的體現。"
-      },
-      {
-        id: 4, diff: 1, diffLabel: "★ 簡單", reward: 200, keyword: "人性本善代表",
-        question: "下列哪一組中外思想家皆主張「人性本善」？",
-        options: ["孟子與盧梭", "荀子與耶穌", "告子與康德", "揚雄與亞里斯多德"],
-        answer: "A",
-        explanation: "孟子主張人皆有仁義禮智四端之心，盧梭主張人生而自由善良，皆屬「性善說」。荀子屬「性惡說」、告子與康德屬「非善非惡說」、揚雄與亞里斯多德屬「亦善亦惡說」。"
-      },
-      {
-        id: 5, diff: 2, diffLabel: "★★ 中等", reward: 400, keyword: "彌爾道德判斷對象",
-        question: "效益論者彌爾 (J. S. Mill) 主張行為之善惡，視其傾向於產生快樂或痛苦之程度為衡，因而他倡議的道德判斷對象為何？",
-        options: ["行為動機", "行為結果", "行為者本身品格", "動機與結果銜接"],
-        answer: "B",
-        explanation: "彌爾屬於「主外派／效益論（結果論）」，判斷行為善惡的標準在於「行為結果」是否增進最大多數人的最大幸福，而非行為動機（康德）或品格（亞里斯多德）。"
-      },
-      {
-        id: 6, diff: 2, diffLabel: "★★ 中等", reward: 400, keyword: "康德道德著作",
-        question: "下列康德 (I. Kant) 的哪一本著作專注於探討道德問題，而成為倫理學的名著？",
-        options: ["純粹理性批判", "實踐理性批判", "判斷力批判", "溝通行動理論"],
-        answer: "B",
-        explanation: "康德三大批判中：《純粹理性批判》探討知識（真）、《實踐理性批判》專注探討道德與義務律（善）、《判斷力批判》探討美學與審美（美）。"
-      },
-      {
-        id: 7, diff: 2, diffLabel: "★★ 中等", reward: 400, keyword: "中庸之道與德行",
-        question: "有位教育哲學家主張德行的最高原則是「中庸」，例如適度的勇氣是勇敢，不足是怯懦、過度是魯莽。這位哲學家是？",
-        options: ["伏爾泰", "洛克", "蘇格拉底", "亞里斯多德"],
-        answer: "D",
-        explanation: "亞里斯多德（Aristotle）在德行倫理學中主張「中庸之道」，認為德行是介於「過度」與「不及」之間的合適狀態，須透過日常實踐與習慣養成。"
-      },
-      {
-        id: 8, diff: 2, diffLabel: "★★ 中等", reward: 400, keyword: "孟子四端說",
-        question: "115 教檢新題：小明因緊張表達不佳，同組卻冷眼旁觀；教師引導學生設身處地為他人著想並給予關懷幫助，此契合孟子四端之說中的何者？",
-        options: ["惻隱之心", "羞惡之心", "辭讓之心", "是非之心"],
-        answer: "A",
-        explanation: "孟子四端分別為：惻隱之心（仁，對他人痛苦不幸產生憐憫與關懷）、羞惡之心（義）、辭讓之心（禮）、是非之心（智）。引導學生關懷與幫助他人即「惻隱之心」。"
-      },
-      {
-        id: 9, diff: 3, diffLabel: "★★★ 困難", reward: 600, keyword: "後設倫理學",
-        question: "下列哪一種倫理學分支，目的在於探討道德的性質、道德語言的意義與邏輯關係，以建立倫理學討論的基礎？",
-        options: ["規範倫理學", "後設倫理學", "描述倫理學", "應用倫理學"],
-        answer: "B",
-        explanation: "「後設倫理學」屬於非規範倫理學，專門從語言與邏輯角度分析善惡、道德判斷與道德語句的意義；規範倫理學（德行論、效益論、義務論）則探討行為對錯的原則。"
-      },
-      {
-        id: 10, diff: 3, diffLabel: "★★★ 困難", reward: 600, keyword: "動機論與結果論比較",
-        question: "以下關於墨子、孟子、荀子、康德、彌爾的道德論比較，哪一個選項是正確的？",
-        options: [
-          "孟子和荀子都是動機論者",
-          "彌爾和康德都是動機論者",
-          "墨子和荀子都是結果論者",
-          "孟子和康德都是結果論者"
-        ],
-        answer: "C",
-        explanation: "墨子講究兼愛交利、荀子主張透過後天禮法約束達成向善的結果，兩人皆屬「結果論（主外派）」；孟子（順從四端本心）與康德（善的意志）則屬「動機論（主內派）」。"
-      },
-      {
-        id: 11, diff: 3, diffLabel: "★★★ 困難", reward: 600, keyword: "社會契約論",
-        question: "林老師表述：「道德乃是理性的人為了彼此的利益，在別人同樣也會遵循的前提之下，所採納的一套人我相待的規則。」這最接近哪一種道德理論？",
-        options: ["效益論", "心理利己論", "倫理利己論", "社會契約論"],
-        answer: "D",
-        explanation: "「社會契約論」認為道德是理性個體在互利互惠、共同遵守的前提下所達成的一套社會約定與相處規則。"
-      },
-      {
-        id: 12, diff: 3, diffLabel: "★★★ 困難", reward: 600, keyword: "康德核心概念辨析",
-        question: "下列哪一項「不是」康德 (I. Kant) 倫理學中的核心概念？",
-        options: ["中庸", "義務", "目的王國", "自律 (autonomy)"],
-        answer: "A",
-        explanation: "「中庸」是亞里斯多德德行倫理學（以及儒家）的核心概念；康德義務論的核心概念則包含「義務心」、「目的王國」、「無上命令」與「意志自律」。"
-      }
+    // 第一賽制・機會卡（12張：8張穩健加分與結盟 ＋ 4張道德考驗小陷阱）
+    const CHANCE_CARDS_R1 = [
+      { id: "c1_1",  theory: "諾丁斯・關懷倫理學（肯定）", emoji: "💗", title: "溫暖關懷與相互肯定", desc: "看見對方背後最好的動機並給予真誠肯定！直接獲得關懷金幣 +$300！" },
+      { id: "c1_2",  theory: "康德・義務論（主內派）", emoji: "⭐", title: "善的意志無敵加持", desc: "出於純正義務心而非自利而行善！本組「下一題答對」獎金直接雙倍（2×）！" },
+      { id: "c1_3",  theory: "皮亞傑・道德認知發展論", emoji: "🍄", title: "邁向自律道德期", desc: "能從行為動機獨立判斷是非！直接獲得獎金 +$400！" },
+      { id: "c1_4",  theory: "亞里斯多德・德行倫理學", emoji: "⚖️", title: "實踐中庸之道", desc: "在過與不及之間取得最合宜的平衡！穩穩入帳金幣 +$250！" },
+      { id: "c1_5",  theory: "邊沁・效益論（主外派）", emoji: "🪙", title: "最大多數人的最大幸福", desc: "行為結果增進全體快樂總量！本組 +$200，全場其他 4 組同享 +$100！" },
+      { id: "c1_6",  theory: "康德・目的王國", emoji: "🏛️", title: "把人當作目的看待", desc: "尊重每位學生的主體價值，絕不工具化他人！獲得榮譽金幣 +$350！" },
+      { id: "c1_7",  theory: "奧姆森・超義務道德", emoji: "✨", title: "共榮道德的楷模行動", desc: "展現超越義務要求的利他與奉獻精神！獲得典範楷模大獎 +$350！" },
+      { id: "c1_8",  theory: "姬莉根・關懷倫理第三階段", emoji: "💌", title: "均等與不傷害的關懷", desc: "兼顧自己與他人的需求！選擇場上任一組結盟，本組與對方「各獲得 +$250」！" },
+      { id: "c1_9",  theory: "亞里斯多德・過度與不及", emoji: "⚠️", title: "失衡的中庸（小陷阱）", desc: "寬容過頭變成縱容、失去界線！本組接受品德修正，扣除 -$150！" },
+      { id: "c1_10", theory: "康德・假言命令考驗", emoji: "📜", title: "動機夾雜私心（小陷阱）", desc: "被發現行善是為了討好老師而非出於義務心！扣除 -$200！" },
+      { id: "c1_11", theory: "姬莉根・自我犧牲階段", emoji: "🤲", title: "過度自我犧牲（小陷阱）", desc: "為了和諧委屈自己！將 $150 讓給最後一名（若本組即最後一名，改得 +$150）！" },
+      { id: "c1_12", theory: "柯爾柏格・道德認知衝突", emoji: "🎓", title: "思辨陣痛與躍升", desc: "陷入認知失衡先扣 -$100，但成功突破至高一階，獲得「下一題雙倍 ⭐」！" }
+    ];
+
+    // 第一賽制・命運卡（12張：純分數高波動大洗牌，後段翻盤利器）
+    const FATE_CARDS_R1 = [
+      { id: "f1_1",  theory: "羅爾斯・正義論（原初立場）", emoji: "🎭", title: "無知之幕的公平檢視", desc: "忘掉身分地位！若非第一名，與目前第一名平分雙方差額（若本組已是第一名，直接 +$250）！" },
+      { id: "f1_2",  theory: "羅爾斯・正義論（差異原則）", emoji: "🐎", title: "差異原則・優先照顧弱勢", desc: "資源應優先改善最不利者處境！若目前排名為最後兩名直接 +$500，否則 +$100！" },
+      { id: "f1_3",  theory: "羅爾斯・原初立場角色互換", emoji: "🔄", title: "換位思考・資金大交換", desc: "站在他人立場體驗處境！指定任一組「直接交換全部資金」（或放棄交換改領 +$100）！" },
+      { id: "f1_4",  theory: "教育正義・平等主義模式", emoji: "⚖️", title: "平等主義・均富重分配", desc: "不論能力強弱皆享平等分配！全場 5 組資金集中後「平均分配」，瞬間重回起跑線！" },
+      { id: "f1_5",  theory: "柏拉圖・亦善亦惡說（節制）", emoji: "🛡️", title: "理性駕馭慾望・制衡獨大", desc: "防止慾望過度膨脹！直擊目前第一名扣除 -$300（若本組即第一名，改扣 -$150 並獲下題雙倍 ⭐）！" },
+      { id: "f1_6",  theory: "霍布斯・性惡論（外力制約）", emoji: "🎯", title: "外在權威制裁挑戰", desc: "運用外在約束力制衡對手！指定場上任一其他組別扣除 -$250！" },
+      { id: "f1_7",  theory: "主外派・獎懲與服從", emoji: "⚡", title: "外在懲罰威嚇效應", desc: "透過外在懲罰建立秩序！除本組通過檢核毫髮無傷外，其餘 4 組全部扣除 -$150！" },
+      { id: "f1_8",  theory: "教育正義・補償性正義", emoji: "🛡️", title: "補償性正義資源挹注", desc: "對弱勢給予額外補償！從第一名轉移 $200 給本組並加碼 +$150（若本組即第一名直接 +$300）！" },
+      { id: "f1_9",  theory: "洛克／告子・白板說", emoji: "🌪️", title: "環境交互影響大流動", desc: "趨善或趨惡視環境而定！隨機與場上另一組發生 $250 的資金流動！" },
+      { id: "f1_10", theory: "荀子・性惡論（化性起偽）", emoji: "⚖️", title: "化性起偽・禮法約束", desc: "先經嚴格規範約束扣除 -$150，但成功轉化向善，獲得「下一題雙倍 ⭐」！" },
+      { id: "f1_11", theory: "麥金泰・社群主義", emoji: "🌈", title: "社群共善大團結", desc: "社群共同價值大於個人私利！本組捐出 $200 共享，其餘 4 組各得 +$50！" },
+      { id: "f1_12", theory: "亞里斯多德・幸福論", emoji: "💎", title: "實踐德行達至最高善", desc: "命運眷顧品德楷模！直接抱走超級幸福大獎 +$500！" }
+    ];
+
+    // 第二賽制・機會卡（10張：含 5 張派代表小遊戲 ＋ 2 張大獎/拉霸 ＋ 3 張小陷阱，分數變動更大！）
+    const CHANCE_CARDS_R2 = [
+      { id: "c2_g1", rep: "⚔️ 派 1 人代表 1v1", theory: "社會契約論・公平競技", emoji: "✌️", title: "理性契約・猜拳奪分戰", desc: "本組派 1 人點名任一組代表上台「猜拳三戰兩勝」！贏家直接搶走輸家 $400！" },
+      { id: "c2_g2", rep: "🎤 派 1 人代表挑戰", theory: "柯爾柏格・加一原則", emoji: "⚡", title: "10 秒倫理學快問快答", desc: "本組派 1 人接受第3組主持群 10 秒快問快答！答對狂賺 +$600，答錯扣除 -$200！" },
+      { id: "c2_g3", rep: "🏃 五組各派 1 人上台", theory: "邊沁・最大多數幸福", emoji: "👑", title: "五組代表・猜拳大亂鬥", desc: "5 組各派 1 人上台大亂鬥（黑白猜／猜拳淘汰賽），最後存活的冠軍組獨得 +$700！" },
+      { id: "c2_g4", rep: "🎲 派 1 人代表擲骰", theory: "彌爾・快樂計算機", emoji: "🎲", title: "快樂骰子・點數大對決", desc: "本組派 1 人指定一組對手比螢幕骰子！點數高者直接 +$500，輸家扣 -$200！" },
+      { id: "c2_g5", rep: "💗 派 1 人代表互動", theory: "諾丁斯・相互肯定", emoji: "🗣️", title: "15 秒真誠讚美大挑戰", desc: "本組派 1 人對指定一組大聲說出 3 個優點！全場認證過關雙方「各得 +$400」，失敗本組 -$150！" },
+      { id: "c2_1",  theory: "康德・義務論（無上命令）", emoji: "⭐", title: "善的意志・超級無敵星", desc: "出於純正義務心行善！本組立刻 +$200，外加「下一題答對獎金雙倍（2×）」！" },
+      { id: "c2_2",  theory: "彌爾・功利主義（質與量）", emoji: "🎰", title: "彌爾豪華快樂拉霸機", desc: "啟動高階快樂計算機！隨機抽出 +$300、+$500、+$700 或超級大獎 +$900！" },
+      { id: "c2_3",  theory: "亞里斯多德・過度與不及", emoji: "⚠️", title: "中庸失衡・流於形式（小陷阱）", desc: "品德流於表面口號！本組扣除 -$250！" },
+      { id: "c2_4",  theory: "康德・嚴格主義考驗", emoji: "📜", title: "假言命令・功利算計（小陷阱）", desc: "動機不夠純粹被扣分！本組扣除 -$300！" },
+      { id: "c2_5",  theory: "當代倫理學・道德運氣", emoji: "🪙", title: "高壓道德運氣硬幣", desc: "外在運氣左右結果！擲出金幣：正面狂賺 +$600，反面慘扣 -$300！" }
+    ];
+
+    // 第二賽制・命運卡（10張：含 5 張全場／1v1 派代表高賭注遊戲 ＋ 5 張劇烈大洗牌！）
+    const FATE_CARDS_R2 = [
+      { id: "f2_g1", rep: "🏃 五組各派 1 人上台", theory: "亞里斯多德・德行實踐", emoji: "🏆", title: "五組代表・終極魔王對決", desc: "5 組各派 1 人上台玩指定小遊戲（比手畫腳／終極密碼／誰是臥底），冠軍獨得 +$800 大獎！" },
+      { id: "f2_g2", rep: "⚔️ 派 1 人代表 1v1", theory: "霍布斯・自然狀態競爭", emoji: "⚔️", title: "宿命 1v1・$500 奪分決鬥", desc: "本組派 1 人點名任一組代表現場 PK（猜拳／瞪眼／反應力），贏家直接搶走輸家 $500！" },
+      { id: "f2_g3", rep: "🎤 派 1 人上台辯論", theory: "柯爾柏格・漢斯偷藥兩難", emoji: "🎭", title: "15 秒道德兩難即興辯論", desc: "本組派 1 人上台，15 秒內為「漢斯該不該偷藥」提出一個有力理由！通過 +$600，失敗 -$300！" },
+      { id: "f2_g4", rep: "💣 五組各派 1 人上台", theory: "主外派・外在懲罰制裁", emoji: "💣", title: "五組代表・命運炸彈淘汰", desc: "5 組各派 1 人玩一輪「節奏／猜拳抓最後一名」！最先輸掉那組扣 -$400，其餘 4 組各得 +$150！" },
+      { id: "f2_g5", rep: "🎯 派 1 人狙擊榜首", theory: "柏拉圖・節制之德制衡", emoji: "🎯", title: "狙擊第一名・代表生死戰", desc: "本組派 1 人與目前第一名代表「猜拳一把定生死」！贏了搶走第一名 $500，輸了反送對方 $250！" },
+      { id: "f2_1",  theory: "羅爾斯・原初立場角色互換", emoji: "🔄", title: "換位思考・資金大交換", desc: "瞬間翻轉命運！指定場上任一組「直接交換全部資金」（或放棄交換改領 +$200）！" },
+      { id: "f2_2",  theory: "教育正義・平等主義模式", emoji: "⚖️", title: "平等主義・全場均富重分配", desc: "全場大洗牌！5 組資金全部集中後「平均分配」，勝負瞬間歸零重來！" },
+      { id: "f2_3",  theory: "結果論・高風險後果評估", emoji: "🎡", title: "超級後果主義風險輪盤", desc: "超高賭注輪盤！可能狂賺 +$900／+$400，也可能慘遭重擊 -$300／-$500！" },
+      { id: "f2_4",  theory: "羅爾斯・差異原則大翻盤", emoji: "🐎", title: "差異原則・弱勢超級大補血", desc: "全力拉抬後段班！若目前排名為最後兩名直接暴賺 +$700，否則獲得 +$200！" },
+      { id: "f2_5",  theory: "主外派・全場威嚇效應", emoji: "⚡", title: "全場閃電大風暴", desc: "除了本組通過檢核毫髮無傷外，其餘 4 組全部遭受閃電重擊，各扣 -$250！" }
     ];
 
     /* =========================================================================
@@ -2258,7 +2400,8 @@
       r1: { activeQ: null, revealed: false, settled: false, done: new Set(), choices: {}, lastGains: {}, cp6: false },
       r2: { activeIdx: null, picker: 0, locked: false, settled: false, done: new Set(), bets: {}, choices: {}, lastDeltas: {}, cp6: false },
       bonus: { idx: 0, ansRevealed: false, debugRevealed: new Set() },
-      cf: { queue: [], turn: 0, onDone: null },
+      cf: { queue: [], turn: 0, onDone: null, mode: "r1", miniTimer: null, miniSec: 10 },
+      bank: { teamId: 1, amount: 500, game: "dice", qaIdx: 0, qaSec: 10, qaTimer: null, rolling: false },
       pendingSettle: null,
       timers: {
         r1:    { sec: 45, dur: 45, run: false, id: null, color: "#2EA3F2" },
@@ -2280,7 +2423,7 @@
           hasActiveGame: state.hasActiveGame,
           startMoney: state.startMoney,
           defaultTimer: state.defaultTimer,
-          teams: state.teams.map(t => ({ id: t.id, money: t.money, doubleNext: !!t.doubleNext })),
+          teams: state.teams.map(t => ({ id: t.id, money: t.money, doubleNext: !!t.doubleNext, debt: t.debt || 0 })),
           r1: {
             activeQId: state.r1.activeQ ? state.r1.activeQ.id : null,
             revealed: state.r1.revealed,
@@ -2330,7 +2473,7 @@
         state.teams = FIXED_TEAMS.map(ft => {
           const savedT = d.teams.find(x => x.id === ft.id);
           const m = savedT ? savedT.money : state.startMoney;
-          return { ...ft, money: m, displayMoney: m, doubleNext: !!(savedT && savedT.doubleNext) };
+          return { ...ft, money: m, displayMoney: m, doubleNext: !!(savedT && savedT.doubleNext), debt: (savedT && savedT.debt) || 0 };
         });
 
         // 若上次剛好在詳解視窗尚未結算時重整，直接補套用分數避免遺失
@@ -2426,7 +2569,8 @@
         ...t,
         money: money,
         displayMoney: money,
-        doubleNext: false
+        doubleNext: false,
+        debt: 0
       }));
     }
 
@@ -2589,13 +2733,17 @@
       const cfModal = document.getElementById("modal-cf");
       const cfOpen = cfModal && !cfModal.classList.contains("hidden");
       const cfActiveId = cfOpen && state.cf.turn < state.cf.queue.length ? state.cf.queue[state.cf.turn] : null;
+      const bankModal = document.getElementById("modal-bank");
+      const bankOpen = bankModal && !bankModal.classList.contains("hidden");
+      const focusId = cfActiveId !== null ? cfActiveId : (bankOpen ? state.bank.teamId : null);
+      const focusTag = cfActiveId !== null ? "抽卡中" : (bankOpen ? "借款挑戰" : "");
       row.innerHTML = "";
 
       state.teams.forEach(t => {
         const rank = getRank(t.id);
         const isFirst = rank === 1 && maxM > 0;
-        const isCfActive = cfActiveId !== null && t.id === cfActiveId;
-        const isCfDimmed = cfActiveId !== null && t.id !== cfActiveId;
+        const isCfActive = focusId !== null && t.id === focusId;
+        const isCfDimmed = focusId !== null && t.id !== focusId;
         const medal = rank === 1 ? "🥇 1st" : rank === 2 ? "🥈 2nd" : rank === 3 ? "🥉 3rd" : `${rank}th`;
         const delta = deltas[t.id];
         const floatHtml = delta
@@ -2614,8 +2762,9 @@
               <div class="team-name-line">
                 <span class="team-label">${t.name}</span>
                 <span class="rank-pill r${rank <= 3 ? rank : 4}">${medal}</span>
-                ${isCfActive ? '<span class="cf-now-pill">抽卡中</span>' : ''}
+                ${isCfActive ? `<span class="cf-now-pill">${focusTag}</span>` : ''}
                 ${t.doubleNext ? '<span class="buff-pill">⭐ 2×</span>' : ''}
+                ${t.debt > 0 ? `<span class="debt-pill">🏦 借$${t.debt}</span>` : ''}
               </div>
               <div id="score-num-${t.id}" class="team-money font-num ${t.money === 0 ? 'zero' : ''}">
                 $${t.displayMoney.toLocaleString()}
@@ -3198,7 +3347,10 @@
               <span style="font-size:18px; font-weight:900;">${t.avatar} ${t.name}</span>
               <span class="font-num" style="font-size:18px; font-weight:900; color:#B45309;">下注 $${bet}</span>
             </div>
-            ${t.money <= 0 ? `<div style="font-size:14px; font-weight:900; color:#0369A1; background:#E0F2FE; padding:4px 6px; border-radius:8px; text-align:center;">💡 $0 免費挑戰隱藏獎金！</div>` : `
+            ${t.money <= 0 ? `<div style="display:flex; align-items:center; justify-content:space-between; gap:6px; font-size:14px; font-weight:900; color:#0369A1; background:#E0F2FE; padding:4px 8px; border-radius:8px;">
+              <span>💡 $0 免費答題</span>
+              <button onclick="openBank(${t.id})" class="btn btn-sun" style="padding:3px 9px; font-size:14px; border-radius:8px;">🏦 借錢挑戰</button>
+            </div>` : `
               <div class="bet-btns">
                 <button onclick="r2SetBet(${t.id},100)" class="bet-chip">100</button>
                 <button onclick="r2SetBet(${t.id},200)" class="bet-chip">200</button>
@@ -3345,20 +3497,72 @@
     }
 
     /* =========================================================================
-       13. 機會與命運（嚴格位於 top: 148px 下方，上方 5 組比分 100% 清晰！）
+       13. 機會與命運（由低至高抽卡！第一賽制純分數平衡版 / 第二賽制含派代表遊戲大波動版）
        ========================================================================= */
-    function openChanceFate(onDone) {
+    function openChanceFate(onDone, forceMode = null) {
       SoundEngine.powerUp();
       document.getElementById("scoreboard-bar").classList.remove("hidden");
 
-      const ranked = getRankedTeams();
-      state.cf = { queue: ranked.map(t => t.id), turn: 0, onDone };
+      const mode = forceMode || (state.view === "round2" ? "r2" : "r1");
+      // 依目前資金排名「由低至高」排序，讓資金較低的組別優先選擇、有機會逆轉翻盤！
+      const rankedLowToHigh = [...state.teams].sort((a, b) => a.money - b.money || a.id - b.id);
+      cfStopMiniTimer();
+      state.cf = { queue: rankedLowToHigh.map(t => t.id), turn: 0, onDone, mode, miniTimer: null, miniSec: 10 };
       document.getElementById("modal-cf").classList.remove("hidden");
+      updateCFModeUI();
       renderCFTurn();
+    }
+
+    function cfSwitchMode(mode) {
+      SoundEngine.jump();
+      cfStopMiniTimer();
+      state.cf.mode = mode;
+      updateCFModeUI();
+      renderCFTurn();
+    }
+
+    function updateCFModeUI() {
+      const isR2 = state.cf.mode === "r2";
+      document.getElementById("cf-mode-r1").className = `btn ${!isR2 ? "btn-sky" : "btn-soft"}`;
+      document.getElementById("cf-mode-r2").className = `btn ${isR2 ? "btn-pink" : "btn-soft"}`;
+      document.getElementById("cf-modal-title").textContent = isR2
+        ? "機會與命運時刻！（第二賽制・派代表對決大翻盤）"
+        : "機會與命運時刻！（第一賽制・純分數平衡版）";
+      document.getElementById("cf-modal-sub").textContent = isR2
+        ? "由低至高抽卡！包含「每組派 1 人上台對決」的高波動互動遊戲，隨時翻盤！"
+        : "由低至高抽卡！純分數加減與結盟翻轉，機會穩中帶小雷、命運大洗牌！";
+    }
+
+    function cfStopMiniTimer() {
+      if (state.cf && state.cf.miniTimer) {
+        clearInterval(state.cf.miniTimer);
+        state.cf.miniTimer = null;
+      }
+    }
+
+    function cfStartMiniTimer(sec) {
+      cfStopMiniTimer();
+      state.cf.miniSec = sec;
+      SoundEngine.hurryUp();
+      const el = document.getElementById("cf-mini-timer-display");
+      if (el) el.textContent = `⏳ ${sec}s`;
+      state.cf.miniTimer = setInterval(() => {
+        state.cf.miniSec--;
+        const tEl = document.getElementById("cf-mini-timer-display");
+        if (state.cf.miniSec <= 0) {
+          cfStopMiniTimer();
+          if (tEl) tEl.textContent = "⏰ 時間到！";
+          SoundEngine.timeup();
+        } else {
+          if (tEl) tEl.textContent = `⏳ ${state.cf.miniSec}s`;
+          SoundEngine.tick(true, state.cf.miniSec);
+        }
+      }, 1000);
     }
 
     function closeChanceFate() {
       SoundEngine.jump();
+      cfStopMiniTimer();
       document.getElementById("modal-cf").classList.add("hidden");
       if (state.view === "home") {
         document.getElementById("scoreboard-bar").classList.add("hidden");
@@ -3371,6 +3575,7 @@
     }
 
     function renderCFTurn() {
+      cfStopMiniTimer();
       renderScoreboard();
       document.getElementById("cf-queue").innerHTML = state.cf.queue.map((tid, idx) => {
         const t = state.teams.find(x => x.id === tid);
@@ -3389,7 +3594,7 @@
 
       const t = state.teams.find(x => x.id === state.cf.queue[state.cf.turn]);
       document.getElementById("cf-turn-bar").innerHTML =
-        `👑 順位第 ${state.cf.turn + 1} 名：<span style="color:#DB2777;">${t.avatar} ${t.name}</span>（目前 $${t.money.toLocaleString()}）請抽卡！`;
+        `🚀 逆轉抽卡順位第 ${state.cf.turn + 1} 位（由低至高）：<span style="color:#DB2777;">${t.avatar} ${t.name}</span>（目前 $${t.money.toLocaleString()}）請抽卡！`;
 
       document.getElementById("cf-decks").classList.remove("hidden");
       document.getElementById("cf-result").classList.add("hidden");
@@ -3397,7 +3602,11 @@
 
     function drawCFCard(type) {
       SoundEngine.jump();
-      const pool = type === "chance" ? CHANCE_CARDS : FATE_CARDS;
+      cfStopMiniTimer();
+      const isR2 = state.cf.mode === "r2";
+      const pool = isR2
+        ? (type === "chance" ? CHANCE_CARDS_R2 : FATE_CARDS_R2)
+        : (type === "chance" ? CHANCE_CARDS_R1 : FATE_CARDS_R1);
       const card = pool[Math.floor(Math.random() * pool.length)];
       const t = state.teams.find(x => x.id === state.cf.queue[state.cf.turn]);
 
@@ -3409,6 +3618,15 @@
       badge.style.color = type === "chance" ? "#065F46" : "#5B21B6";
       badge.textContent = type === "chance" ? "⭐ 機會卡" : "🔮 命運卡";
       document.getElementById("cf-res-theory").textContent = `📚 ${card.theory}`;
+
+      const repEl = document.getElementById("cf-res-rep");
+      if (card.rep) {
+        repEl.textContent = card.rep;
+        repEl.classList.remove("hidden");
+      } else {
+        repEl.classList.add("hidden");
+      }
+
       document.getElementById("cf-res-emoji").textContent = card.emoji;
       document.getElementById("cf-res-title").textContent = card.title;
       document.getElementById("cf-res-desc").textContent = card.desc;
@@ -3416,19 +3634,8 @@
       const act = document.getElementById("cf-res-actions");
       act.innerHTML = "";
 
-      if (card.id === "f8") {
-        state.teams.filter(o => o.id !== t.id).forEach(o => {
-          const b = document.createElement("button");
-          b.className = "btn btn-purple";
-          b.style.cssText = "padding:10px 20px; font-size:24px;";
-          b.textContent = `🎯 制裁 ${o.avatar} ${o.name} -$200`;
-          b.onclick = () => {
-            SoundEngine.pipeFail();
-            cfFinishTurn({ [o.id]: -200 }, `🎯 霍布斯外力制約！${t.name} 指定 ${o.name} 扣除 -$200！`);
-          };
-          act.appendChild(b);
-        });
-      } else if (card.id === "c14") {
+      // --- 結盟 / 制裁 / 換資金（第一＆第二賽制共用互動） ---
+      if (card.id === "c1_8") {
         state.teams.filter(o => o.id !== t.id).forEach(o => {
           const b = document.createElement("button");
           b.className = "btn btn-mint";
@@ -3440,7 +3647,20 @@
           };
           act.appendChild(b);
         });
-      } else if (card.id === "f12") {
+      } else if (card.id === "f1_6") {
+        state.teams.filter(o => o.id !== t.id).forEach(o => {
+          const b = document.createElement("button");
+          b.className = "btn btn-purple";
+          b.style.cssText = "padding:10px 20px; font-size:24px;";
+          b.textContent = `🎯 制裁 ${o.avatar} ${o.name} -$250`;
+          b.onclick = () => {
+            SoundEngine.pipeFail();
+            cfFinishTurn({ [o.id]: -250 }, `🎯 霍布斯外力制約！${t.name} 指定 ${o.name} 扣除 -$250！`);
+          };
+          act.appendChild(b);
+        });
+      } else if (card.id === "f1_3" || card.id === "f2_1") {
+        const keepBonus = card.id === "f2_1" ? 200 : 100;
         state.teams.filter(o => o.id !== t.id).forEach(o => {
           const b = document.createElement("button");
           b.className = "btn btn-pink";
@@ -3456,19 +3676,147 @@
         const keepBtn = document.createElement("button");
         keepBtn.className = "btn btn-soft";
         keepBtn.style.cssText = "padding:10px 18px; font-size:22px;";
-        keepBtn.textContent = "🙅 不交換（改領 +$100）";
+        keepBtn.textContent = `🙅 不交換（改領 +$${keepBonus}）`;
         keepBtn.onclick = () => {
           SoundEngine.coin();
-          cfFinishTurn({ [t.id]: 100 }, `🪙 ${t.name} 維持原狀，穩穩領取 +$100！`);
+          cfFinishTurn({ [t.id]: keepBonus }, `🪙 ${t.name} 維持原狀，領取 +$${keepBonus}！`);
         };
         act.appendChild(keepBtn);
-      } else if (card.id === "f9") {
-        act.innerHTML = `<button id="cf-coin-btn" onclick="cfCoinFlip(${t.id})" class="btn btn-sun" style="padding:13px 34px; font-size:28px;">🪙 按下擲出道德運氣金幣！</button>`;
-      } else if (card.id === "c13") {
-        act.innerHTML = `<button id="cf-slot-btn" onclick="cfLuckySlot(${t.id})" class="btn btn-sun" style="padding:13px 34px; font-size:28px;">🎰 啟動彌爾快樂計算機！</button>`;
-      } else if (card.id === "f15") {
-        act.innerHTML = `<button id="cf-wheel-btn" onclick="cfFateWheel(${t.id})" class="btn btn-purple" style="padding:13px 34px; font-size:28px;">🎡 轉動後果主義風險輪盤！</button>`;
-      } else {
+      }
+      // --- 第二賽制：互動機率（拉霸、硬幣、輪盤） ---
+      else if (card.id === "c2_2") {
+        act.innerHTML = `<button id="cf-slot-btn" onclick="cfLuckySlot(${t.id})" class="btn btn-sun" style="padding:13px 34px; font-size:28px;">🎰 啟動彌爾豪華快樂計算機！</button>`;
+      } else if (card.id === "c2_5") {
+        act.innerHTML = `<button id="cf-coin-btn" onclick="cfCoinFlip(${t.id})" class="btn btn-sun" style="padding:13px 34px; font-size:28px;">🪙 擲出高壓道德運氣金幣！</button>`;
+      } else if (card.id === "f2_3") {
+        act.innerHTML = `<button id="cf-wheel-btn" onclick="cfFateWheel(${t.id})" class="btn btn-purple" style="padding:13px 34px; font-size:28px;">🎡 轉動超級後果主義風險輪盤！</button>`;
+      }
+      // --- 第二賽制：派 1 人代表 1v1 奪分戰（選對手 → 決戰） ---
+      else if (card.id === "c2_g1" || card.id === "f2_g2") {
+        const stake = card.id === "f2_g2" ? 500 : 400;
+        const prompt = document.createElement("div");
+        prompt.style.cssText = "width:100%; font-size:24px; font-weight:900; color:#BE123C;";
+        prompt.textContent = `👇 先點選要挑戰哪一組代表（搶走對方 $${stake}）：`;
+        act.appendChild(prompt);
+        state.teams.filter(o => o.id !== t.id).forEach(o => {
+          const b = document.createElement("button");
+          b.className = "btn btn-pink";
+          b.style.cssText = "padding:10px 20px; font-size:24px;";
+          b.textContent = `⚔️ 挑戰 ${o.avatar} ${o.name}`;
+          b.onclick = () => cfShowDuelOutcome(t, o, stake, card.title);
+          act.appendChild(b);
+        });
+      }
+      // --- 第二賽制：派 1 人代表螢幕骰子對決 ---
+      else if (card.id === "c2_g4") {
+        const prompt = document.createElement("div");
+        prompt.style.cssText = "width:100%; font-size:24px; font-weight:900; color:#0369A1;";
+        prompt.textContent = "👇 先選擇一位對手比骰子（贏家 +$500，輸家 -$200）：";
+        act.appendChild(prompt);
+        state.teams.filter(o => o.id !== t.id).forEach(o => {
+          const b = document.createElement("button");
+          b.className = "btn btn-sky";
+          b.style.cssText = "padding:10px 20px; font-size:24px;";
+          b.textContent = `🎲 與 ${o.avatar} ${o.name} 比骰子`;
+          b.onclick = () => cfRunDiceDuel(t, o);
+          act.appendChild(b);
+        });
+      }
+      // --- 第二賽制：15 秒讚美大挑戰（選一組讚美） ---
+      else if (card.id === "c2_g5") {
+        const prompt = document.createElement("div");
+        prompt.style.cssText = "width:100%; font-size:24px; font-weight:900; color:#047857;";
+        prompt.textContent = "👇 先選擇要真心讚美哪一組（過關雙方各 +$400）：";
+        act.appendChild(prompt);
+        state.teams.filter(o => o.id !== t.id).forEach(o => {
+          const b = document.createElement("button");
+          b.className = "btn btn-mint";
+          b.style.cssText = "padding:10px 20px; font-size:24px;";
+          b.textContent = `💗 讚美 ${o.avatar} ${o.name}`;
+          b.onclick = () => {
+            SoundEngine.jump();
+            act.innerHTML = `
+              <span id="cf-mini-timer-display" class="font-num" style="font-size:40px; font-weight:900; color:#DC2626; min-width:110px;">⏳ 15s</span>
+              <button onclick="cfStartMiniTimer(15)" class="btn btn-sun" style="padding:10px 20px; font-size:24px;">▶ 開始 15 秒計時</button>
+              <button onclick="SoundEngine.fanfare(); cfFinishTurn({[${t.id}]:400,[${o.id}]:400}, '💗 讚美過關！${t.name} 與 ${o.name} 各獲得 +$400！')" class="btn btn-mint" style="padding:10px 22px; font-size:24px;">🏆 讚美成功（雙方各 +$400）</button>
+              <button onclick="SoundEngine.pipeFail(); cfFinishTurn({[${t.id}]:-150}, '😅 害羞超時！${t.name} 扣除 -$150！')" class="btn btn-soft" style="padding:10px 18px; font-size:22px; color:#BE123C;">😅 失敗 (-$150)</button>
+            `;
+          };
+          act.appendChild(b);
+        });
+      }
+      // --- 第二賽制：10秒快問快答 / 15秒漢斯偷藥即興辯論 ---
+      else if (card.id === "c2_g2" || card.id === "f2_g3") {
+        const isQA = card.id === "c2_g2";
+        const sec = isQA ? 10 : 15;
+        const winAmt = 600;
+        const loseAmt = isQA ? -200 : -300;
+        const qaTip = isQA ? BANK_QA_PROMPTS[Math.floor(Math.random() * BANK_QA_PROMPTS.length)] : "";
+        if (isQA) {
+          document.getElementById("cf-res-desc").textContent = `本組派 1 人上台！參考考題：${qaTip}（答對 +$${winAmt}，失敗 $${loseAmt}）`;
+        }
+        act.innerHTML = `
+          <span id="cf-mini-timer-display" class="font-num" style="font-size:40px; font-weight:900; color:#DC2626; min-width:110px;">⏳ ${sec}s</span>
+          <button onclick="cfStartMiniTimer(${sec})" class="btn btn-sun" style="padding:10px 22px; font-size:24px;">▶ 開始 ${sec} 秒倒數</button>
+          <button onclick="SoundEngine.fanfare(); cfFinishTurn({[${t.id}]:${winAmt}}, '🏆 挑戰大成功！${t.name} 狂賺 +$${winAmt}！')" class="btn btn-mint" style="padding:10px 24px; font-size:25px;">🏆 代表過關 (+$${winAmt})</button>
+          <button onclick="SoundEngine.pipeFail(); cfFinishTurn({[${t.id}]:${loseAmt}}, '💥 挑戰失敗！${t.name} 扣除 $${loseAmt}！')" class="btn btn-soft" style="padding:10px 20px; font-size:23px; color:#BE123C;">💥 失敗 ($${loseAmt})</button>
+        `;
+      }
+      // --- 第二賽制：五組各派 1 人大亂鬥（點擊勝出冠軍組） ---
+      else if (card.id === "c2_g3" || card.id === "f2_g1") {
+        const prize = card.id === "f2_g1" ? 800 : 700;
+        const prompt = document.createElement("div");
+        prompt.style.cssText = "width:100%; font-size:24px; font-weight:900; color:#047857;";
+        prompt.textContent = `🏆 5 組各派 1 人上台分出勝負後，點擊最終冠軍組（獨得 +$${prize}）：`;
+        act.appendChild(prompt);
+        state.teams.forEach(o => {
+          const b = document.createElement("button");
+          b.className = "btn btn-sun";
+          b.style.cssText = "padding:10px 18px; font-size:23px;";
+          b.textContent = `👑 ${o.avatar} ${o.name} 奪冠 +$${prize}`;
+          b.onclick = () => {
+            SoundEngine.fanfare();
+            cfFinishTurn({ [o.id]: prize }, `👑 五組代表大對決！${o.avatar} ${o.name} 勝出獨得 +$${prize}！`);
+          };
+          act.appendChild(b);
+        });
+      }
+      // --- 第二賽制：五組各派 1 人命運炸彈（點擊最先出局組） ---
+      else if (card.id === "f2_g4") {
+        const prompt = document.createElement("div");
+        prompt.style.cssText = "width:100%; font-size:24px; font-weight:900; color:#BE123C;";
+        prompt.textContent = "💣 5 組各派 1 人比完後，點擊「最先出局」的那一組（扣 -$400，其餘 4 組各 +$150）：";
+        act.appendChild(prompt);
+        state.teams.forEach(o => {
+          const b = document.createElement("button");
+          b.className = "btn btn-pink";
+          b.style.cssText = "padding:10px 18px; font-size:23px;";
+          b.textContent = `💥 ${o.avatar} ${o.name} 出局`;
+          b.onclick = () => {
+            const d = {};
+            state.teams.forEach(x => { d[x.id] = x.id === o.id ? -400 : 150; });
+            SoundEngine.pipeFail();
+            cfFinishTurn(d, `💣 命運炸彈引爆！${o.name} 扣 -$400，其餘 4 組各得 +$150！`);
+          };
+          act.appendChild(b);
+        });
+      }
+      // --- 第二賽制：狙擊第一名代表生死戰 ---
+      else if (card.id === "f2_g5") {
+        const ranked = getRankedTeams();
+        const first = ranked[0];
+        if (first.id === t.id) {
+          act.innerHTML = `<button onclick="SoundEngine.powerUp(); cfFinishTurn({[${t.id}]:350}, '👑 ${t.name} 本身就是第一名，免戰直接獲得 +$350！')" class="btn btn-sun" style="padding:13px 34px; font-size:26px;">👑 本組即第一名！直接領 +$350</button>`;
+        } else {
+          act.innerHTML = `
+            <div style="width:100%; font-size:25px; font-weight:900; color:#BE123C;">⚔️ ${t.avatar} ${t.name} 代表　VS　🥇 ${first.avatar} ${first.name} 代表（猜拳一把定生死！）</div>
+            <button onclick="cfResolveSteal(${t.id}, ${first.id}, 500, '🎯 狙擊成功！${t.name} 搶走第一名 ${first.name} $500！')" class="btn btn-mint" style="padding:12px 26px; font-size:25px;">🏆 ${t.name} 贏（搶走 $500）</button>
+            <button onclick="cfResolveSteal(${first.id}, ${t.id}, 250, '🛡️ 第一名守擂成功！${first.name} 反賺 ${t.name} $250！')" class="btn btn-pink" style="padding:12px 26px; font-size:25px;">🥇 ${first.name} 贏（反拿 $250）</button>
+          `;
+        }
+      }
+      // --- 一般純分數卡片 ---
+      else {
         const b = document.createElement("button");
         b.className = "btn btn-mint";
         b.style.cssText = "padding:13px 36px; font-size:28px;";
@@ -3478,6 +3826,52 @@
       }
     }
 
+    function cfShowDuelOutcome(t, o, stake, title) {
+      SoundEngine.jump();
+      const act = document.getElementById("cf-res-actions");
+      act.innerHTML = `
+        <div style="width:100%; font-size:26px; font-weight:900; color:#78350F;">⚔️ ${t.avatar} ${t.name} 代表　VS　${o.avatar} ${o.name} 代表（賭注 $${stake}）</div>
+        <button onclick="cfResolveSteal(${t.id}, ${o.id}, ${stake}, '🏆 ${title}！${t.name} 獲勝搶走 ${o.name} $${stake}！')" class="btn btn-mint" style="padding:12px 28px; font-size:26px;">🏆 ${t.avatar} ${t.name} 代表獲勝！</button>
+        <button onclick="cfResolveSteal(${o.id}, ${t.id}, ${stake}, '🔥 ${title}！${o.name} 反殺搶走 ${t.name} $${stake}！')" class="btn btn-pink" style="padding:12px 28px; font-size:26px;">🏆 ${o.avatar} ${o.name} 代表獲勝！</button>
+      `;
+    }
+
+    function cfResolveSteal(winnerId, loserId, maxAmt, msg) {
+      const loser = state.teams.find(x => x.id === loserId);
+      const actual = Math.min(maxAmt, loser ? loser.money : maxAmt);
+      SoundEngine.fanfare();
+      cfFinishTurn({ [winnerId]: maxAmt, [loserId]: -actual }, msg);
+    }
+
+    function cfRunDiceDuel(t, o) {
+      SoundEngine.coin();
+      const act = document.getElementById("cf-res-actions");
+      act.innerHTML = `<div style="font-size:34px; font-weight:900; color:#0369A1;">🎲 雙方代表擲骰子中...</div>`;
+      const faces = ["⚀", "⚁", "⚂", "⚃", "⚄", "⚅"];
+      let ticks = 0;
+      const timer = setInterval(() => {
+        ticks++;
+        SoundEngine.jump();
+        const r1 = Math.floor(Math.random() * 6);
+        const r2 = Math.floor(Math.random() * 6);
+        document.getElementById("cf-res-title").textContent = `${t.avatar} ${faces[r1]}  VS  ${faces[r2]} ${o.avatar}`;
+        if (ticks >= 9) {
+          clearInterval(timer);
+          let v1 = Math.floor(Math.random() * 6) + 1;
+          let v2 = Math.floor(Math.random() * 6) + 1;
+          if (v1 === v2) v1 = v1 < 6 ? v1 + 1 : 5; // 避免平手卡住
+          document.getElementById("cf-res-title").textContent = `${t.avatar} ${faces[v1 - 1]} (${v1}點)  VS  ${faces[v2 - 1]} (${v2}點) ${o.avatar}`;
+          if (v1 > v2) {
+            SoundEngine.fanfare();
+            cfFinishTurn({ [t.id]: 500, [o.id]: -200 }, `🎲 骰子大對決！${t.name}（${v1}點）勝過 ${o.name}（${v2}點），+$500 / -$200！`);
+          } else {
+            SoundEngine.pipeFail();
+            cfFinishTurn({ [o.id]: 500, [t.id]: -200 }, `🎲 骰子大對決！${o.name}（${v2}點）勝過 ${t.name}（${v1}點），+$500 / -$200！`);
+          }
+        }
+      }, 95);
+    }
+
     function cfCoinFlip(tid) {
       const btn = document.getElementById("cf-coin-btn");
       btn.disabled = true;
@@ -3485,8 +3879,8 @@
       setTimeout(() => {
         const heads = Math.random() < 0.5;
         document.getElementById("cf-res-emoji").textContent = heads ? "☀️" : "🌑";
-        if (heads) { SoundEngine.powerUp(); cfFinishTurn({ [tid]: 400 }, "🪙 擲出正面！獲得 +$400！"); }
-        else       { SoundEngine.pipeFail(); cfFinishTurn({ [tid]: -200 }, "🪙 擲出反面！扣除 -$200！"); }
+        if (heads) { SoundEngine.powerUp(); cfFinishTurn({ [tid]: 600 }, "🪙 擲出正面！狂賺 +$600！"); }
+        else       { SoundEngine.pipeFail(); cfFinishTurn({ [tid]: -300 }, "🪙 擲出反面！扣除 -$300！"); }
       }, 600);
     }
 
@@ -3494,7 +3888,7 @@
       const btn = document.getElementById("cf-slot-btn");
       btn.disabled = true;
       SoundEngine.coin();
-      const prizes = [200, 350, 500, 600];
+      const prizes = [300, 500, 700, 900];
       let ticks = 0;
       const timer = setInterval(() => {
         ticks++;
@@ -3503,10 +3897,10 @@
         if (ticks >= 8) {
           clearInterval(timer);
           const win = prizes[Math.floor(Math.random() * prizes.length)];
-          document.getElementById("cf-res-emoji").textContent = win >= 500 ? "🎉" : "🪙";
+          document.getElementById("cf-res-emoji").textContent = win >= 700 ? "🎉" : "🪙";
           document.getElementById("cf-res-title").textContent = `恭喜抽中 +$${win}！`;
           SoundEngine.powerUp();
-          cfFinishTurn({ [tid]: win }, `🎰 幸運拉霸開獎！直接獲得 +$${win}！`);
+          cfFinishTurn({ [tid]: win }, `🎰 彌爾豪華拉霸開獎！直接獲得 +$${win}！`);
         }
       }, 90);
     }
@@ -3515,7 +3909,7 @@
       const btn = document.getElementById("cf-wheel-btn");
       btn.disabled = true;
       SoundEngine.jump();
-      const outcomes = [600, 200, -200, -300];
+      const outcomes = [900, 400, -300, -500];
       let ticks = 0;
       const timer = setInterval(() => {
         ticks++;
@@ -3528,7 +3922,7 @@
           document.getElementById("cf-res-title").textContent = res > 0 ? `大吉！獲得 +$${res}` : `慘遭重擊！扣除 -$${Math.abs(res)}`;
           if (res > 0) SoundEngine.powerUp();
           else SoundEngine.pipeFail();
-          cfFinishTurn({ [tid]: res }, `🎡 命運輪盤結果：${res > 0 ? '+' : '-'}$${Math.abs(res)}！`);
+          cfFinishTurn({ [tid]: res }, `🎡 超級風險輪盤結果：${res > 0 ? '+' : '-'}$${Math.abs(res)}！`);
         }
       }, 95);
     }
@@ -3539,30 +3933,33 @@
       const last = ranked[ranked.length - 1];
       const rankPos = ranked.findIndex(x => x.id === t.id) + 1;
 
-      if (cid === "c1") { SoundEngine.powerUp(); cfFinishTurn({ [t.id]: 300 }, `💗 ${t.name} 獲得 +$300！`); }
-      else if (cid === "c2") { t.doubleNext = true; SoundEngine.powerUp(); cfFinishTurn({}, `⭐ ${t.name} 獲得「下一題答對雙倍」無敵星星！`); }
-      else if (cid === "c3") { SoundEngine.powerUp(); cfFinishTurn({ [t.id]: 400 }, `🍄 ${t.name} 獲得 +$400！`); }
-      else if (cid === "c4") { SoundEngine.coin(); cfFinishTurn({ [t.id]: 250 }, `⚖️ ${t.name} 獲得 +$250！`); }
-      else if (cid === "c5") {
+      // 第一賽制・機會卡
+      if (cid === "c1_1")      { SoundEngine.powerUp(); cfFinishTurn({ [t.id]: 300 }, `💗 ${t.name} 獲得 +$300！`); }
+      else if (cid === "c1_2") { t.doubleNext = true; SoundEngine.powerUp(); cfFinishTurn({}, `⭐ ${t.name} 獲得「下一題答對雙倍」無敵星星！`); }
+      else if (cid === "c1_3") { SoundEngine.powerUp(); cfFinishTurn({ [t.id]: 400 }, `🍄 ${t.name} 獲得 +$400！`); }
+      else if (cid === "c1_4") { SoundEngine.coin(); cfFinishTurn({ [t.id]: 250 }, `⚖️ ${t.name} 獲得 +$250！`); }
+      else if (cid === "c1_5") {
         const d = {}; state.teams.forEach(x => { d[x.id] = x.id === t.id ? 200 : 100; });
-        SoundEngine.powerUp(); cfFinishTurn(d, `🪙 ${t.name} +$200，其餘各組 +$100！`);
+        SoundEngine.powerUp(); cfFinishTurn(d, `🪙 最大幸福！${t.name} +$200，其餘各組 +$100！`);
       }
-      else if (cid === "c6") { SoundEngine.coin(); cfFinishTurn({ [t.id]: 300 }, `🌱 ${t.name} 獲得 +$300！`); }
-      else if (cid === "c7") { SoundEngine.powerUp(); cfFinishTurn({ [t.id]: 350 }, `🏛️ ${t.name} 獲得 +$350！`); }
-      else if (cid === "c8") { t.doubleNext = true; SoundEngine.powerUp(); cfFinishTurn({ [t.id]: 250 }, `🤝 ${t.name} +$250 且下題雙倍 ⭐！`); }
-      else if (cid === "c9") { SoundEngine.coin(); cfFinishTurn({ [t.id]: 300 }, `🎓 ${t.name} 獲得 +$300！`); }
-      else if (cid === "c10"){ SoundEngine.powerUp(); cfFinishTurn({ [t.id]: 350 }, `✨ 超義務道德楷模！${t.name} 獲得 +$350！`); }
-      else if (cid === "c11"){ SoundEngine.fanfare(); cfFinishTurn({ [t.id]: 500 }, `💎 亞里斯多德最高善！${t.name} 獲得幸福大獎 +$500！`); }
-      else if (cid === "c12"){
-        if (first.id === t.id) {
-          SoundEngine.powerUp(); cfFinishTurn({ [t.id]: 350 }, `🛡️ ${t.name} 已是第一名，直接獲得 +$350！`);
+      else if (cid === "c1_6") { SoundEngine.powerUp(); cfFinishTurn({ [t.id]: 350 }, `🏛️ ${t.name} 獲得 +$350！`); }
+      else if (cid === "c1_7") { SoundEngine.powerUp(); cfFinishTurn({ [t.id]: 350 }, `✨ 超義務道德楷模！${t.name} 獲得 +$350！`); }
+      else if (cid === "c1_9") { SoundEngine.pipeFail(); cfFinishTurn({ [t.id]: -150 }, `⚠️ 失衡的中庸！${t.name} 扣除 -$150！`); }
+      else if (cid === "c1_10"){ SoundEngine.pipeFail(); cfFinishTurn({ [t.id]: -200 }, `📜 假言命令考驗！${t.name} 扣除 -$200！`); }
+      else if (cid === "c1_11"){
+        if (last.id === t.id) {
+          SoundEngine.coin(); cfFinishTurn({ [t.id]: 150 }, `🤲 ${t.name} 已是最後一名，獲得鼓勵 +$150！`);
         } else {
-          const take = Math.min(150, first.money);
-          SoundEngine.powerUp(); cfFinishTurn({ [first.id]: -take, [t.id]: take + 200 }, `🛡️ 補償性正義！${t.name} 獲得 +$${take + 200}（含 ${first.name} 轉移 $${take}）！`);
+          const amt = Math.min(150, t.money);
+          SoundEngine.pipeFail(); cfFinishTurn({ [t.id]: -amt, [last.id]: amt }, `🤲 過度自我犧牲！${t.name} 讓給 ${last.name} $${amt}！`);
         }
       }
-      else if (cid === "c15"){ t.doubleNext = true; SoundEngine.powerUp(); cfFinishTurn({ [t.id]: 300 }, `🚀 杜威自律期！${t.name} 獲得 +$300 與下題雙倍 ⭐！`); }
-      else if (cid === "f1") {
+      else if (cid === "c1_12"){
+        t.doubleNext = true;
+        SoundEngine.coin(); cfFinishTurn({ [t.id]: -100 }, `🎓 思辨躍升！${t.name} -$100，但獲下題雙倍 ⭐！`);
+      }
+      // 第一賽制・命運卡
+      else if (cid === "f1_1") {
         if (first.id === t.id) {
           SoundEngine.coin(); cfFinishTurn({ [t.id]: 250 }, `🎭 ${t.name} 已是第一名，直接獲得 +$250！`);
         } else {
@@ -3571,41 +3968,18 @@
           cfFinishTurn({ [first.id]: -halfDiff, [t.id]: halfDiff }, `🎭 無知之幕！${t.name} 與 ${first.name} 平分差額 $${halfDiff}！`);
         }
       }
-      else if (cid === "f2") { SoundEngine.pipeFail(); cfFinishTurn({ [t.id]: -200 }, `📜 康德嚴格主義考驗！${t.name} 扣除 -$200！`); }
-      else if (cid === "f3") {
-        if (last.id === t.id) {
-          const amt = Math.min(200, first.money);
-          SoundEngine.powerUp(); cfFinishTurn({ [first.id]: -amt, [t.id]: amt }, `🤲 關懷逆轉！${t.name} 從第一名獲得 +$${amt}！`);
-        } else {
-          const amt = Math.min(200, t.money);
-          SoundEngine.pipeFail(); cfFinishTurn({ [t.id]: -amt, [last.id]: amt }, `🤲 自我犧牲階段！${t.name} 讓給 ${last.name} $${amt}！`);
-        }
-      }
-      else if (cid === "f4") { SoundEngine.pipeFail(); cfFinishTurn({ [t.id]: -150 }, `🌀 陷入道德兩難！${t.name} 扣除 -$150！`); }
-      else if (cid === "f5") {
+      else if (cid === "f1_2") {
         const amt = rankPos >= 4 ? 500 : 100;
         SoundEngine.powerUp(); cfFinishTurn({ [t.id]: amt }, `🐎 羅爾斯差異原則！${t.name} 獲得 +$${amt}！`);
       }
-      else if (cid === "f6") {
-        const others = state.teams.filter(x => x.id !== t.id);
-        const target = others[Math.floor(Math.random() * others.length)];
-        if (Math.random() < 0.5) {
-          const amt = Math.min(200, target.money);
-          SoundEngine.coin(); cfFinishTurn({ [target.id]: -amt, [t.id]: amt }, `🌪️ 白板說環境影響！${t.name} 獲得 ${target.name} 的 $${amt}！`);
-        } else {
-          const amt = Math.min(200, t.money);
-          SoundEngine.pipeFail(); cfFinishTurn({ [t.id]: -amt, [target.id]: amt }, `🌪️ 白板說環境影響！${t.name} 轉移 $${amt} 給 ${target.name}！`);
-        }
+      else if (cid === "f1_4" || cid === "f2_2") {
+        const total = state.teams.reduce((s, x) => s + x.money, 0);
+        const avg = Math.round(total / state.teams.length / 50) * 50;
+        const d = {};
+        state.teams.forEach(x => { d[x.id] = avg - x.money; });
+        SoundEngine.powerUp(); cfFinishTurn(d, `⚖️ 平等主義均富重分配！全場 5 組資金統一為 $${avg.toLocaleString()}！`);
       }
-      else if (cid === "f7") {
-        t.doubleNext = true;
-        SoundEngine.coin(); cfFinishTurn({ [t.id]: -150 }, `⚖️ 荀子化性起偽！${t.name} -$150，但獲得下題雙倍 ⭐！`);
-      }
-      else if (cid === "f10") {
-        const d = {}; state.teams.forEach(x => { d[x.id] = x.id === t.id ? -200 : 50; });
-        SoundEngine.coin(); cfFinishTurn(d, `🌈 社群主義共善！${t.name} 捐出 $200，其餘各組 +$50！`);
-      }
-      else if (cid === "f11") {
+      else if (cid === "f1_5") {
         if (first.id === t.id) {
           t.doubleNext = true;
           SoundEngine.pipeFail(); cfFinishTurn({ [t.id]: -150 }, `🛡️ 理性節制！${t.name} 扣除 -$150，獲得下題雙倍 ⭐！`);
@@ -3613,26 +3987,325 @@
           SoundEngine.pipeFail(); cfFinishTurn({ [first.id]: -300 }, `🛡️ 柏拉圖節制之德制衡第一名 ${first.name}，扣除 -$300！`);
         }
       }
-      else if (cid === "f13") {
-        const total = state.teams.reduce((s, x) => s + x.money, 0);
-        const avg = Math.round(total / state.teams.length / 50) * 50;
-        const d = {};
-        state.teams.forEach(x => { d[x.id] = avg - x.money; });
-        SoundEngine.powerUp(); cfFinishTurn(d, `⚖️ 平等主義均富重分配！全場 5 組資金統一為 $${avg.toLocaleString()}！`);
-      }
-      else if (cid === "f14") {
+      else if (cid === "f1_7") {
         const d = {};
         state.teams.forEach(x => { if (x.id !== t.id) d[x.id] = -150; });
         SoundEngine.pipeFail(); cfFinishTurn(d, `⚡ 主外派外在懲罰！除 ${t.name} 外，其餘 4 組皆扣除 -$150！`);
       }
+      else if (cid === "f1_8") {
+        if (first.id === t.id) {
+          SoundEngine.powerUp(); cfFinishTurn({ [t.id]: 300 }, `🛡️ ${t.name} 已是第一名，獲得 +$300！`);
+        } else {
+          const take = Math.min(200, first.money);
+          SoundEngine.powerUp(); cfFinishTurn({ [first.id]: -take, [t.id]: take + 150 }, `🛡️ 補償性正義！${t.name} 獲得 +$${take + 150}（含 ${first.name} 轉移 $${take}）！`);
+        }
+      }
+      else if (cid === "f1_9") {
+        const others = state.teams.filter(x => x.id !== t.id);
+        const target = others[Math.floor(Math.random() * others.length)];
+        if (Math.random() < 0.5) {
+          const amt = Math.min(250, target.money);
+          SoundEngine.coin(); cfFinishTurn({ [target.id]: -amt, [t.id]: amt }, `🌪️ 白板說環境影響！${t.name} 獲得 ${target.name} 的 $${amt}！`);
+        } else {
+          const amt = Math.min(250, t.money);
+          SoundEngine.pipeFail(); cfFinishTurn({ [t.id]: -amt, [target.id]: amt }, `🌪️ 白板說環境影響！${t.name} 轉移 $${amt} 給 ${target.name}！`);
+        }
+      }
+      else if (cid === "f1_10") {
+        t.doubleNext = true;
+        SoundEngine.coin(); cfFinishTurn({ [t.id]: -150 }, `⚖️ 荀子化性起偽！${t.name} -$150，但獲得下題雙倍 ⭐！`);
+      }
+      else if (cid === "f1_11") {
+        const d = {}; state.teams.forEach(x => { d[x.id] = x.id === t.id ? -200 : 50; });
+        SoundEngine.coin(); cfFinishTurn(d, `🌈 社群主義共善！${t.name} 捐出 $200，其餘各組 +$50！`);
+      }
+      else if (cid === "f1_12") {
+        SoundEngine.fanfare(); cfFinishTurn({ [t.id]: 500 }, `💎 亞里斯多德最高善！${t.name} 獲得幸福大獎 +$500！`);
+      }
+      // 第二賽制・非遊戲類大波動卡
+      else if (cid === "c2_1") { t.doubleNext = true; SoundEngine.powerUp(); cfFinishTurn({ [t.id]: 200 }, `⭐ 善的意志！${t.name} +$200 且下題雙倍 ⭐！`); }
+      else if (cid === "c2_3") { SoundEngine.pipeFail(); cfFinishTurn({ [t.id]: -250 }, `⚠️ 中庸失衡！${t.name} 扣除 -$250！`); }
+      else if (cid === "c2_4") { SoundEngine.pipeFail(); cfFinishTurn({ [t.id]: -300 }, `📜 假言命令考驗！${t.name} 扣除 -$300！`); }
+      else if (cid === "f2_4") {
+        const amt = rankPos >= 4 ? 700 : 200;
+        SoundEngine.fanfare(); cfFinishTurn({ [t.id]: amt }, `🐎 差異原則超級大補血！${t.name} 獲得 +$${amt}！`);
+      }
+      else if (cid === "f2_5") {
+        const d = {};
+        state.teams.forEach(x => { if (x.id !== t.id) d[x.id] = -250; });
+        SoundEngine.pipeFail(); cfFinishTurn(d, `⚡ 全場閃電大風暴！除 ${t.name} 外，其餘 4 組各扣 -$250！`);
+      }
     }
 
     function cfFinishTurn(deltas, msg) {
+      cfStopMiniTimer();
       applyDeltas(deltas, true);
       if (msg) showToast(msg);
       state.cf.turn++;
       if (state.cf.turn >= state.cf.queue.length) setTimeout(closeChanceFate, 750);
       else setTimeout(renderCFTurn, 750);
+    }
+
+    /* =========================================================================
+       13.5 倫理學中央銀行（借款挑戰賽：打贏第3組主持群才能借錢！）
+       ========================================================================= */
+    const BANK_QA_PROMPTS = [
+      "10 秒內說出：諾丁斯（Noddings）關懷倫理學的四大道德教育方法！",
+      "10 秒內說出：姬莉根（Gilligan）女性道德發展的三個階段！",
+      "10 秒內說出：皮亞傑（Piaget）兒童道德發展的三個階段！",
+      "10 秒內說出：康德（Kant）三大批判著作中的其中兩本！",
+      "10 秒內說出：孟子「四端之心」的名稱（任說出三種即可過關）！",
+      "10 秒內說出：「主內派」與「主外派」的代表哲學家各一位！",
+      "10 秒內說出：羅爾斯《正義論》中最核心的兩個原則（或名詞）！",
+      "10 秒內說出：亞里斯多德德行論中「知德」與「行德」的養成差異！",
+      "10 秒內說出：柯爾柏格（Kohlberg）道德發展的三個時期名稱！",
+      "10 秒內說出：教育正義中的「分配性正義、補償性正義、需求正義」其中兩種差異！"
+    ];
+
+    function openBank(preselectTeamId = null) {
+      SoundEngine.coin();
+      document.getElementById("scoreboard-bar").classList.remove("hidden");
+      if (preselectTeamId) {
+        state.bank.teamId = preselectTeamId;
+      } else {
+        // 預設選目前資金最低的組別
+        const lowest = [...state.teams].sort((a, b) => a.money - b.money || a.id - b.id)[0];
+        if (lowest) state.bank.teamId = lowest.id;
+      }
+      state.bank.rolling = false;
+      bankStopQATimer();
+      document.getElementById("modal-bank").classList.remove("hidden");
+      renderBank();
+    }
+
+    function closeBank() {
+      SoundEngine.jump();
+      bankStopQATimer();
+      document.getElementById("modal-bank").classList.add("hidden");
+      if (state.view === "home") {
+        document.getElementById("scoreboard-bar").classList.add("hidden");
+      } else {
+        renderScoreboard();
+      }
+    }
+
+    function bankSelectTeam(tid) {
+      SoundEngine.jump();
+      state.bank.teamId = tid;
+      bankStopQATimer();
+      renderBank();
+    }
+
+    function bankSelectAmount(amt) {
+      SoundEngine.coin();
+      state.bank.amount = amt;
+      renderBank();
+    }
+
+    function bankSelectGame(g) {
+      SoundEngine.jump();
+      state.bank.game = g;
+      bankStopQATimer();
+      state.bank.qaSec = 10;
+      renderBank();
+    }
+
+    function renderBank() {
+      renderScoreboard();
+      const t = state.teams.find(x => x.id === state.bank.teamId) || state.teams[0];
+
+      document.getElementById("bank-team-list").innerHTML = state.teams.map(x => `
+        <button onclick="bankSelectTeam(${x.id})" class="bank-choice-btn ${x.id === t.id ? 'active' : ''}" style="display:flex; flex-direction:column; align-items:center; gap:2px;">
+          <span>${x.avatar} ${x.name}</span>
+          <span class="font-num" style="font-size:17px; color:#B45309;">$${x.money.toLocaleString()}</span>
+        </button>
+      `).join("");
+
+      document.querySelectorAll(".bank-amt-btn").forEach(b => {
+        b.classList.toggle("active", parseInt(b.dataset.amt) === state.bank.amount);
+      });
+      document.querySelectorAll(".bank-game-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.game === state.bank.game);
+      });
+
+      const repayBar = document.getElementById("bank-repay-bar");
+      if (t.debt > 0) {
+        repayBar.classList.remove("hidden");
+        document.getElementById("bank-debt-info").textContent = `${t.avatar} ${t.name} 目前累計借款 $${t.debt.toLocaleString()}`;
+      } else {
+        repayBar.classList.add("hidden");
+      }
+
+      const arena = document.getElementById("bank-arena");
+      if (state.bank.game === "dice") {
+        arena.innerHTML = `
+          <div>
+            <div style="font-size:36px; font-weight:900; -webkit-text-stroke:0.5px currentColor; color:#78350F;">🎲 骰子比大小對決！</div>
+            <div style="font-size:24px; font-weight:800; color:var(--muted); margin-top:4px;">點數大於「🎤 第3組主持群」即可借得 <span class="font-num" style="color:#059669;">$${state.bank.amount}</span>（平手重擲）</div>
+          </div>
+          <div class="dice-stage">
+            <div class="dice-card" style="background:${t.bg}; border-color:${t.border};">
+              <div style="font-size:28px; font-weight:900;">${t.avatar} ${t.name}</div>
+              <div id="bank-dice-p" style="font-size:96px; line-height:1;">🎲</div>
+              <div id="bank-dice-p-num" class="font-num" style="font-size:30px; font-weight:900; color:#0369A1;">等待擲骰</div>
+            </div>
+            <div style="font-size:52px; font-weight:900; color:#E11D48;">VS</div>
+            <div class="dice-card" style="background:#F1F5F9; border-color:#94A3B8;">
+              <div style="font-size:28px; font-weight:900;">🎤 第3組主持群</div>
+              <div id="bank-dice-h" style="font-size:96px; line-height:1;">🎲</div>
+              <div id="bank-dice-h-num" class="font-num" style="font-size:30px; font-weight:900; color:#475569;">等待擲骰</div>
+            </div>
+          </div>
+          <div id="bank-dice-res" style="font-size:30px; font-weight:900; color:#78350F; min-height:42px;">準備好就按下擲骰子！</div>
+          <button id="bank-dice-btn" onclick="bankRollDice()" class="btn btn-pink" style="padding:14px 42px; font-size:30px;">🎲 雙方擲骰子決勝負！</button>
+        `;
+      } else if (state.bank.game === "rps") {
+        arena.innerHTML = `
+          <div>
+            <div style="font-size:38px; font-weight:900; -webkit-text-stroke:0.5px currentColor; color:#78350F;">✌️ 現場猜拳・三戰兩勝！</div>
+            <div style="font-size:25px; font-weight:800; color:var(--muted); margin-top:4px;">請派代表上台與「🎤 第3組主持群」現場猜拳 PK！</div>
+          </div>
+          <div style="font-size:108px; line-height:1;">✊ ✋ ✌️</div>
+          <div style="padding:16px 28px; border-radius:20px; background:#FFFBEB; border:3px dashed #F59E0B; font-size:28px; font-weight:900; color:#92400E;">
+            挑戰組：${t.avatar} ${t.name}　｜　申請借款：<span class="font-num" style="color:#059669;">$${state.bank.amount}</span>
+          </div>
+          <div style="display:flex; gap:18px; width:100%; justify-content:center;">
+            <button onclick="bankGrantLoan()" class="btn btn-mint" style="padding:16px 30px; font-size:28px;">🏆 ${t.name} 獲勝！撥款 $${state.bank.amount}</button>
+            <button onclick="bankFailLoan()"  class="btn btn-soft" style="padding:16px 26px; font-size:26px; color:#BE123C; border-color:#FDA4AF; background:#FFF1F2;">😈 第3組守擂成功</button>
+          </div>
+        `;
+      } else {
+        const prompt = BANK_QA_PROMPTS[state.bank.qaIdx % BANK_QA_PROMPTS.length];
+        arena.innerHTML = `
+          <div style="width:100%; display:flex; align-items:center; justify-content:space-between;">
+            <span style="font-size:32px; font-weight:900; color:#78350F;">⚡ 10 秒倫理學快問快答</span>
+            <button onclick="bankNextQA()" class="btn btn-sky" style="padding:8px 18px; font-size:22px;">🔄 換一題考題</button>
+          </div>
+          <div style="width:100%; padding:22px 26px; border-radius:22px; background:#FFFBEB; border:4px solid #FBBF24; font-size:34px; font-weight:900; -webkit-text-stroke:0.5px currentColor; color:#000000; line-height:1.38;">
+            ${prompt}
+          </div>
+          <div style="display:flex; align-items:center; gap:20px;">
+            <span id="bank-qa-timer" class="font-num" style="font-size:56px; font-weight:900; color:#DC2626; min-width:110px;">⏳ ${state.bank.qaSec}s</span>
+            <button onclick="bankStartQATimer()" class="btn btn-sun" style="padding:12px 26px; font-size:26px;">▶ 開始 10 秒倒數</button>
+          </div>
+          <div style="display:flex; gap:18px; width:100%; justify-content:center;">
+            <button onclick="bankGrantLoan()" class="btn btn-mint" style="padding:14px 28px; font-size:27px;">🏆 答對過關！撥款 $${state.bank.amount}</button>
+            <button onclick="bankFailLoan()"  class="btn btn-soft" style="padding:14px 24px; font-size:25px; color:#BE123C; border-color:#FDA4AF; background:#FFF1F2;">😈 挑戰失敗</button>
+          </div>
+        `;
+      }
+    }
+
+    function bankRollDice() {
+      if (state.bank.rolling) return;
+      state.bank.rolling = true;
+      const btn = document.getElementById("bank-dice-btn");
+      if (btn) btn.disabled = true;
+      const faces = ["⚀", "⚁", "⚂", "⚃", "⚄", "⚅"];
+      let ticks = 0;
+      const timer = setInterval(() => {
+        ticks++;
+        SoundEngine.jump();
+        const rp = Math.floor(Math.random() * 6);
+        const rh = Math.floor(Math.random() * 6);
+        const dp = document.getElementById("bank-dice-p");
+        const dh = document.getElementById("bank-dice-h");
+        if (dp) dp.textContent = faces[rp];
+        if (dh) dh.textContent = faces[rh];
+        if (ticks >= 10) {
+          clearInterval(timer);
+          state.bank.rolling = false;
+          if (btn) btn.disabled = false;
+          const pVal = Math.floor(Math.random() * 6) + 1;
+          const hVal = Math.floor(Math.random() * 6) + 1;
+          if (dp) dp.textContent = faces[pVal - 1];
+          if (dh) dh.textContent = faces[hVal - 1];
+          document.getElementById("bank-dice-p-num").textContent = `${pVal} 點`;
+          document.getElementById("bank-dice-h-num").textContent = `${hVal} 點`;
+          const resEl = document.getElementById("bank-dice-res");
+          if (pVal > hVal) {
+            resEl.style.color = "#059669";
+            resEl.textContent = `🎉 恭喜打贏第3組！銀行立刻撥款 +$${state.bank.amount}！`;
+            bankGrantLoan();
+          } else if (pVal < hVal) {
+            resEl.style.color = "#DC2626";
+            resEl.textContent = `😈 第3組守擂成功！借款失敗！`;
+            bankFailLoan();
+          } else {
+            SoundEngine.coin();
+            resEl.style.color = "#D97706";
+            resEl.textContent = `🤝 平手（${pVal} vs ${hVal}）！請再擲一次決勝負！`;
+          }
+        }
+      }, 95);
+    }
+
+    function bankNextQA() {
+      SoundEngine.jump();
+      bankStopQATimer();
+      state.bank.qaIdx = (state.bank.qaIdx + 1) % BANK_QA_PROMPTS.length;
+      state.bank.qaSec = 10;
+      renderBank();
+    }
+
+    function bankStopQATimer() {
+      if (state.bank.qaTimer) {
+        clearInterval(state.bank.qaTimer);
+        state.bank.qaTimer = null;
+      }
+    }
+
+    function bankStartQATimer() {
+      bankStopQATimer();
+      state.bank.qaSec = 10;
+      SoundEngine.hurryUp();
+      const el = document.getElementById("bank-qa-timer");
+      if (el) el.textContent = `⏳ 10s`;
+      state.bank.qaTimer = setInterval(() => {
+        state.bank.qaSec--;
+        const tEl = document.getElementById("bank-qa-timer");
+        if (state.bank.qaSec <= 0) {
+          bankStopQATimer();
+          if (tEl) tEl.textContent = "⏰ 時間到";
+          SoundEngine.timeup();
+        } else {
+          if (tEl) tEl.textContent = `⏳ ${state.bank.qaSec}s`;
+          SoundEngine.tick(true, state.bank.qaSec);
+        }
+      }, 1000);
+    }
+
+    function bankGrantLoan() {
+      bankStopQATimer();
+      const t = state.teams.find(x => x.id === state.bank.teamId);
+      if (!t) return;
+      t.debt = (t.debt || 0) + state.bank.amount;
+      SoundEngine.fanfare();
+      applyDeltas({ [t.id]: state.bank.amount }, true);
+      showToast(`🏦 借款成功！${t.avatar} ${t.name} 打贏第3組，入帳 +$${state.bank.amount}！`);
+      renderBank();
+    }
+
+    function bankFailLoan() {
+      bankStopQATimer();
+      const t = state.teams.find(x => x.id === state.bank.teamId);
+      SoundEngine.pipeFail();
+      showToast(`😈 第3組守擂成功！${t ? t.name : ''} 本次借款挑戰失敗！`);
+    }
+
+    function bankRepayDebt() {
+      const t = state.teams.find(x => x.id === state.bank.teamId);
+      if (!t || !t.debt) return;
+      const pay = Math.min(t.money, t.debt);
+      if (pay <= 0) {
+        showToast("⚠️ 目前資金不足 $0，無法還款！");
+        return;
+      }
+      t.debt -= pay;
+      SoundEngine.coin();
+      applyDeltas({ [t.id]: -pay }, false);
+      showToast(`💸 ${t.avatar} ${t.name} 已償還銀行 $${pay.toLocaleString()}！`);
+      renderBank();
     }
 
     /* =========================================================================
