@@ -7,16 +7,20 @@
   <title>教育倫理學挑戰賽：瑪利歐音效 × 教室超大字投影版</title>
   <style>
     /* =========================================================================
-       1. 全局變數與基礎重設（嚴格鎖死 16:9 零捲動投影舞台・全面標楷體）
+       1. 基礎變數、標楷體設定、16:9 鎖定舞台與共用工具類
        ========================================================================= */
     :root {
-      --font-main: "DFKai-SB", "BiauKai", "Kaiti TC", "STKaiti", "KaiTi", "標楷體", serif;
-      --font-num: "DFKai-SB", "BiauKai", "Kaiti TC", "STKaiti", "KaiTi", "標楷體", serif;
+      --font-main: "DFKai-SB", "BiauKai", "標楷體", "Kaiti TC", "STKaiti", serif;
+      --font-num:  "DFKai-SB", "BiauKai", "標楷體", "Kaiti TC", "STKaiti", serif;
       --ink: #0F172A;
       --muted: #475569;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
     html, body {
       width: 100%;
@@ -24,12 +28,13 @@
       overflow: hidden;
       font-family: var(--font-main);
       color: var(--ink);
-      background: linear-gradient(135deg, #FFE4E6 0%, #FEF3C7 35%, #E0F2FE 70%, #DCFCE7 100%);
-      user-select: none;
+      background: linear-gradient(135deg, #FCE7F3 0%, #FFFBEB 45%, #E0F2FE 100%);
+      -webkit-font-smoothing: antialiased;
     }
 
     #stage-viewport {
-      position: relative;
+      position: fixed;
+      inset: 0;
       width: 100vw;
       height: 100vh;
       overflow: hidden;
@@ -41,19 +46,13 @@
       left: 50%;
       width: 1600px;
       height: 900px;
-      min-width: 1600px;
-      min-height: 900px;
       transform-origin: center center;
-      background:
-        radial-gradient(circle at 12% 18%, rgba(254, 240, 138, 0.45), transparent 36%),
-        radial-gradient(circle at 88% 82%, rgba(186, 230, 253, 0.5), transparent 38%),
-        linear-gradient(160deg, #FFFDF7 0%, #FDF4FF 55%, #F0F9FF 100%);
-      border-radius: 26px;
-      border: 5px solid #FFFFFF;
-      box-shadow: 0 24px 64px rgba(15, 23, 42, 0.22);
       display: flex;
       flex-direction: column;
       overflow: hidden;
+      background: linear-gradient(160deg, #FFFDF7 0%, #FDF2F8 50%, #EFF6FF 100%);
+      border-radius: 22px;
+      box-shadow: 0 24px 80px rgba(15, 23, 42, 0.22);
     }
 
     #confetti-canvas {
@@ -69,74 +68,38 @@
       position: absolute;
       inset: 0;
       pointer-events: none;
-      z-index: 80;
-      box-shadow: inset 0 0 0 0 rgba(239, 68, 68, 0);
-      transition: box-shadow 0.25s ease;
+      z-index: 110;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      box-shadow: inset 0 0 0 12px rgba(239, 68, 68, 0.85), inset 0 0 70px rgba(220, 38, 38, 0.45);
     }
     #urgent-vignette.active {
-      animation: urgentPulse 0.55s ease-in-out infinite alternate;
+      opacity: 1;
+      animation: urgentPulse 0.8s ease-in-out infinite alternate;
     }
     #urgent-vignette.critical {
-      animation: criticalPulse 0.35s ease-in-out infinite alternate;
-    }
-
-    @keyframes urgentPulse {
-      from { box-shadow: inset 0 0 38px 10px rgba(239, 68, 68, 0.35); }
-      to   { box-shadow: inset 0 0 88px 22px rgba(220, 38, 38, 0.65); }
-    }
-
-    @keyframes criticalPulse {
-      from { box-shadow: inset 0 0 58px 16px rgba(220, 38, 38, 0.55); }
-      to   { box-shadow: inset 0 0 120px 34px rgba(185, 28, 28, 0.88); }
-    }
-
-    .mini-timer-alert {
-      background: linear-gradient(135deg, #FEE2E2, #FECACA) !important;
-      border: 4px solid #DC2626 !important;
-      color: #B91C1C !important;
-      border-radius: 16px;
-      padding: 4px 16px;
-      animation: alarmBorder 0.38s ease-in-out infinite alternate;
-    }
-
-    @keyframes alarmBorder {
-      from { border-color: #EF4444; transform: scale(1); }
-      to   { border-color: #F59E0B; transform: scale(1.015); }
-    }
-
-    @keyframes cfSpotlight {
-      from { box-shadow: 0 0 0 4px #EC4899, 0 6px 18px rgba(236, 72, 153, 0.45); }
-      to   { box-shadow: 0 0 0 7px #F43F5E, 0 10px 28px rgba(236, 72, 153, 0.72); }
-    }
-
-    @keyframes flipIn {
-      from { opacity: 0; transform: scale(0.92) translateY(14px); }
-      to   { opacity: 1; transform: scale(1) translateY(0); }
-    }
-    .flip-in { animation: flipIn 0.26s cubic-bezier(.22,1.25,.5,1) forwards; }
-
-    @keyframes floatUp {
-      0%   { opacity: 0; transform: translate(-50%, 6px) scale(0.8); }
-      25%  { opacity: 1; transform: translate(-50%, -14px) scale(1.1); }
-      100% { opacity: 0; transform: translate(-50%, -44px) scale(1); }
+      opacity: 1;
+      box-shadow: inset 0 0 0 18px rgba(220, 38, 38, 0.98), inset 0 0 110px rgba(220, 38, 38, 0.65);
+      animation: urgentPulse 0.35s ease-in-out infinite alternate;
     }
 
     .hidden { display: none !important; }
+    .font-num { font-family: var(--font-num); font-variant-numeric: tabular-nums; }
     .nowrap { white-space: nowrap; }
-    .font-num { font-family: var(--font-num); }
 
     .soft-scroll::-webkit-scrollbar { width: 8px; height: 8px; }
-    .soft-scroll::-webkit-scrollbar-track { background: rgba(148, 163, 184, 0.14); border-radius: 99px; }
-    .soft-scroll::-webkit-scrollbar-thumb { background: rgba(139, 92, 246, 0.38); border-radius: 99px; }
+    .soft-scroll::-webkit-scrollbar-track { background: rgba(226, 232, 240, 0.45); border-radius: 999px; }
+    .soft-scroll::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.7); border-radius: 999px; }
+    .soft-scroll::-webkit-scrollbar-thumb:hover { background: rgba(100, 116, 139, 0.9); }
 
     /* =========================================================================
-       2. 通用糖果卡片與立體按鈕
+       2. 糖果卡片、立體按鈕、特效動畫
        ========================================================================= */
     .candy-panel {
       background: rgba(255, 255, 255, 0.94);
-      border: 3px solid #E9D5FF;
-      border-radius: 24px;
-      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.07);
+      border: 4px solid #E9D5FF;
+      border-radius: 26px;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
     }
 
     .btn {
@@ -144,64 +107,102 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
-      border: none;
+      border: 3px solid transparent;
       border-radius: 16px;
       font-family: var(--font-main);
       font-weight: 900;
       cursor: pointer;
       white-space: nowrap;
-      flex-shrink: 0;
-      transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
+      user-select: none;
+      transition: transform 0.12s ease, filter 0.12s ease, box-shadow 0.12s ease;
     }
-    .btn:hover:not(:disabled) { filter: brightness(1.04); transform: translateY(-2px); }
+    .btn:hover:not(:disabled)  { filter: brightness(1.05); transform: translateY(-2px); }
     .btn:active:not(:disabled) { transform: translateY(2px); }
-    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn:disabled { opacity: 0.48; cursor: not-allowed; }
 
-    .btn-pink   { background: linear-gradient(180deg, #FB7185, #E11D48); color: #fff; box-shadow: 0 4px 0 #9F1239; }
-    .btn-sky    { background: linear-gradient(180deg, #38BDF8, #0284C7); color: #fff; box-shadow: 0 4px 0 #075985; }
-    .btn-purple { background: linear-gradient(180deg, #A78BFA, #7C3AED); color: #fff; box-shadow: 0 4px 0 #5B21B6; }
-    .btn-sun    { background: linear-gradient(180deg, #FDE047, #F59E0B); color: #451A03; box-shadow: 0 4px 0 #B45309; }
-    .btn-mint   { background: linear-gradient(180deg, #34D399, #059669); color: #fff; box-shadow: 0 4px 0 #065F46; }
-    .btn-soft   { background: #FFFFFF; color: #334155; border: 2px solid #CBD5E1; box-shadow: 0 3px 0 #CBD5E1; }
+    .btn-pink   { background: linear-gradient(180deg, #F472B6, #E11D48); color: #fff;    border-color: #BE123C; box-shadow: 0 4px 0 #9F1239; }
+    .btn-sky    { background: linear-gradient(180deg, #38BDF8, #0284C7); color: #fff;    border-color: #0369A1; box-shadow: 0 4px 0 #075985; }
+    .btn-purple { background: linear-gradient(180deg, #A78BFA, #7C3AED); color: #fff;    border-color: #6D28D9; box-shadow: 0 4px 0 #5B21B6; }
+    .btn-sun    { background: linear-gradient(180deg, #FDE047, #F59E0B); color: #451A03; border-color: #D97706; box-shadow: 0 4px 0 #B45309; }
+    .btn-mint   { background: linear-gradient(180deg, #34D399, #059669); color: #fff;    border-color: #047857; box-shadow: 0 4px 0 #065F46; }
+    .btn-soft   { background: #FFFFFF; color: #334155; border-color: #CBD5E1; box-shadow: 0 3px 0 #CBD5E1; }
 
     .opt-correct {
       background: linear-gradient(135deg, #ECFDF5, #A7F3D0) !important;
       border-color: #059669 !important;
-      box-shadow: 0 6px 0 rgba(5, 150, 105, 0.35) !important;
+      box-shadow: 0 6px 0 #047857 !important;
     }
 
     .timer-urgent {
-      background: linear-gradient(135deg, #FFF1F2, #FFE4E6) !important;
       border-color: #EF4444 !important;
+      background: linear-gradient(135deg, #FFF1F2, #FFE4E6) !important;
       animation: alarmBorder 0.45s ease-in-out infinite alternate;
     }
 
+    .mini-timer-alert {
+      color: #DC2626 !important;
+      background: #FEE2E2;
+      padding: 2px 14px;
+      border-radius: 14px;
+      border: 3px solid #EF4444;
+      animation: alarmBorder 0.45s ease-in-out infinite alternate;
+    }
+
+    .flip-in {
+      animation: flipIn 0.3s cubic-bezier(.22,1.25,.5,1) forwards;
+    }
+
+    @keyframes flipIn {
+      0%   { opacity: 0; transform: scale(0.92) translateY(14px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    @keyframes cfSpotlight {
+      0%   { box-shadow: 0 0 0 4px #F472B6, 0 8px 24px rgba(236, 72, 153, 0.35); }
+      100% { box-shadow: 0 0 0 7px #EC4899, 0 12px 32px rgba(236, 72, 153, 0.65); }
+    }
+
+    @keyframes floatUp {
+      0%   { opacity: 1; transform: translate(-50%, 0) scale(1); }
+      100% { opacity: 0; transform: translate(-50%, -44px) scale(1.18); }
+    }
+
+    @keyframes alarmBorder {
+      0%   { box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.35); }
+      100% { box-shadow: 0 0 0 8px rgba(239, 68, 68, 0.85), 0 0 28px rgba(220, 38, 38, 0.45); }
+    }
+
+    @keyframes urgentPulse {
+      0%   { opacity: 0.45; }
+      100% { opacity: 1; }
+    }
+
     /* =========================================================================
-       3. 頂部導覽列（高 58px，單行不折行）
+       3. 頂部導覽列（高 58px，單行不折行且確保「退出全螢幕」不被裁切）
        ========================================================================= */
     #top-nav {
       height: 58px;
       flex-shrink: 0;
-      padding: 0 18px;
+      padding: 0 12px;
       background: rgba(255, 255, 255, 0.92);
       border-bottom: 3px solid #E9D5FF;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 8px;
       z-index: 60;
     }
 
     .brand-box {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       flex-shrink: 0;
     }
 
     .mario-q-icon {
-      width: 38px;
-      height: 38px;
+      width: 36px;
+      height: 36px;
       border-radius: 10px;
       background: linear-gradient(180deg, #FDE047, #F59E0B);
       border: 3px solid #92400E;
@@ -210,13 +211,13 @@
       align-items: center;
       justify-content: center;
       font-family: var(--font-num);
-      font-size: 24px;
+      font-size: 22px;
       font-weight: 900;
       color: #78350F;
     }
 
     .brand-title {
-      font-size: 28px;
+      font-size: 24px;
       font-weight: 900;
       -webkit-text-stroke: 0.45px currentColor;
       color: var(--ink);
@@ -226,16 +227,16 @@
     .nav-tabs {
       display: flex;
       align-items: center;
-      gap: 6px;
-      padding: 4px 8px;
-      border-radius: 18px;
+      gap: 4px;
+      padding: 3px 6px;
+      border-radius: 16px;
       background: #F8FAFC;
       border: 2px solid #E2E8F0;
     }
 
     .nav-btn {
-      padding: 6px 14px;
-      font-size: 21px;
+      padding: 5px 10px;
+      font-size: 19px;
       -webkit-text-stroke: 0.35px currentColor;
       border-radius: 12px;
     }
@@ -243,15 +244,15 @@
     .nav-right {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       flex-shrink: 0;
     }
 
     .audio-pill {
       display: flex;
       align-items: center;
-      gap: 6px;
-      padding: 4px 10px;
+      gap: 4px;
+      padding: 3px 8px;
       border-radius: 999px;
       background: #FDF2F8;
       border: 2px solid #FBCFE8;
@@ -260,14 +261,14 @@
     .icon-btn {
       background: none;
       border: none;
-      font-size: 20px;
+      font-size: 19px;
       cursor: pointer;
       line-height: 1;
       padding: 2px;
     }
 
     #bgm-vol {
-      width: 68px;
+      width: 54px;
       accent-color: #EC4899;
       cursor: pointer;
     }
@@ -1760,8 +1761,6 @@
           </div>
 
           <div id="cf-queue" style="display:flex; align-items:center; gap:10px; flex-wrap:wrap; padding:8px 14px; border-radius:16px; background:#FFFFFF; border:2px solid #E2E8F0; flex-shrink:0;"></div>
-
-          <div id="cf-turn-bar" style="padding:10px 20px; border-radius:16px; background:linear-gradient(90deg,#FEF3C7,#FCE7F3); border:3px solid #F9A8D4; font-size:32px; font-weight:900; -webkit-text-stroke:0.45px currentColor; text-align:center; flex-shrink:0;"></div>
 
           <div id="cf-decks" class="cf-decks">
             <button onclick="drawCFCard('chance')" class="cf-deck-btn cf-chance">
@@ -3631,8 +3630,8 @@
       document.getElementById("cf-mode-r1").className = `btn ${!isR2 ? "btn-sky" : "btn-soft"}`;
       document.getElementById("cf-mode-r2").className = `btn ${isR2 ? "btn-pink" : "btn-soft"}`;
       document.getElementById("cf-modal-title").textContent = isR2
-        ? "機會與命運時刻！（第二賽制・派代表對決大翻盤）"
-        : "機會與命運時刻！（第一賽制・純分數平衡版）";
+        ? "機會與命運（第二賽制・派代表對決）"
+        : "機會與命運（第一賽制・純分數版）";
       document.getElementById("cf-modal-sub").textContent = isR2
         ? "由低至高抽卡！包含「每組派 1 人上台對決」的高波動互動遊戲，隨時翻盤！"
         : "由低至高抽卡！純分數加減與結盟翻轉，機會穩中帶小雷、命運大洗牌！";
@@ -3706,9 +3705,6 @@
         </div>`;
       }).join("");
 
-      const t = state.teams.find(x => x.id === state.cf.queue[state.cf.turn]);
-      document.getElementById("cf-turn-bar").innerHTML =
-        `👑 順位第 <span class="font-num">${state.cf.turn + 1}</span> 抽：${t.avatar} <span style="color:#DB2777;">${t.name}</span>（目前 <span class="font-num">$${t.money.toLocaleString()}</span>）請抽卡！`;
       document.getElementById("cf-decks").classList.remove("hidden");
       document.getElementById("cf-result").classList.add("hidden");
     }
