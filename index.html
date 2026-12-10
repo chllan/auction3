@@ -76,10 +76,27 @@
     #urgent-vignette.active {
       animation: urgentPulse 0.55s ease-in-out infinite alternate;
     }
+    #urgent-vignette.critical {
+      animation: criticalPulse 0.35s ease-in-out infinite alternate;
+    }
 
     @keyframes urgentPulse {
       from { box-shadow: inset 0 0 38px 10px rgba(239, 68, 68, 0.35); }
       to   { box-shadow: inset 0 0 88px 22px rgba(220, 38, 38, 0.65); }
+    }
+
+    @keyframes criticalPulse {
+      from { box-shadow: inset 0 0 58px 16px rgba(220, 38, 38, 0.55); }
+      to   { box-shadow: inset 0 0 120px 34px rgba(185, 28, 28, 0.88); }
+    }
+
+    .mini-timer-alert {
+      background: linear-gradient(135deg, #FEE2E2, #FECACA) !important;
+      border: 4px solid #DC2626 !important;
+      color: #B91C1C !important;
+      border-radius: 16px;
+      padding: 4px 16px;
+      animation: alarmBorder 0.38s ease-in-out infinite alternate;
     }
 
     @keyframes alarmBorder {
@@ -1763,8 +1780,10 @@
               <span id="cf-res-theory" style="padding:6px 20px; border-radius:999px; background:#FEF3C7; color:#92400E; border:2px solid #F59E0B; font-size:24px; font-weight:900;">📚 對應理論</span>
               <span id="cf-res-rep" class="hidden" style="padding:6px 20px; border-radius:999px; background:#FCE7F3; color:#BE123C; border:2px solid #F43F5E; font-size:24px; font-weight:900;">🏃 派代表挑戰</span>
             </div>
-            <div id="cf-res-emoji" style="font-size:74px; line-height:1;"></div>
-            <div id="cf-res-title" style="font-size:48px; font-weight:900; -webkit-text-stroke:0.7px currentColor; color:#000000; line-height:1.15;"></div>
+            <div style="display:flex; align-items:center; justify-content:center; gap:14px; flex-wrap:wrap;">
+              <span id="cf-res-emoji" style="font-size:56px; line-height:1;"></span>
+              <span id="cf-res-title" style="font-size:48px; font-weight:900; -webkit-text-stroke:0.7px currentColor; color:#000000; line-height:1.15;"></span>
+            </div>
             <div id="cf-res-desc" style="font-size:32px; font-weight:900; color:#1E293B; max-width:1280px; line-height:1.38;"></div>
             <div id="cf-res-actions" style="display:flex; align-items:center; justify-content:center; gap:12px; flex-wrap:wrap; width:100%; margin-top:4px;"></div>
           </div>
@@ -2024,9 +2043,9 @@
     ];
 
     // 第二賽制・機會卡（10張：含互動挑戰 ＋ 大獎/拉霸 ＋ 道德考驗，緊扣考古題理論）
+    // 第二賽制・機會卡（9張：含派代表／全組互動挑戰 ＋ 大獎/拉霸 ＋ 道德考驗，緊扣考古題理論）
     const CHANCE_CARDS_R2 = [
       { id: "c2_g1", rep: "⚔️ 派 1 人代表 1v1", theory: "皮亞傑・自律期公平契約", emoji: "✌️", title: "自律契約・猜拳奪分戰", desc: "本組派 1 人點名任一組代表上台「猜拳三戰兩勝」！贏家直接搶走輸家 $400！" },
-      { id: "c2_g2", rep: "🎤 全組一起挑戰", theory: "柯爾柏格・加一原則", emoji: "⚡", title: "15 秒考古題快問快答", desc: "全組一起接受第3組主持群 15 秒考古題快問快答！答對狂賺 +$600，答錯扣除 -$200！" },
       { id: "c2_g3", rep: "🏃 五組各派 1 人上台", theory: "邊沁・最大多數幸福", emoji: "👑", title: "五組代表・猜拳大亂鬥", desc: "5 組各派 1 人上台猜拳淘汰賽，最後存活的冠軍組獨得 +$700！" },
       { id: "c2_g4", rep: "🎲 派 1 人代表擲骰", theory: "效益論・結果計算對決", emoji: "🎲", title: "快樂骰子・點數大對決", desc: "本組派 1 人指定一組對手比螢幕大骰子！點數高者直接 +$500，輸家扣 -$200！" },
       { id: "c2_g5", rep: "💗 全組一起挑戰", theory: "諾丁斯・關懷肯定", emoji: "🗣️", title: "15 秒真誠讚美大挑戰", desc: "全組一起對指定一組大聲說出 3 個優點！全場認證過關雙方「各得 +$400」，失敗本組 -$150！" },
@@ -2039,8 +2058,8 @@
 
     // 第二賽制・命運卡（10張：含派代表高賭注遊戲 ＋ 劇烈大洗牌，緊扣考古題理論）
     const FATE_CARDS_R2 = [
-      { id: "f2_g1", rep: "🏃 五組各派 1 人上台", theory: "亞里斯多德・德行實踐", emoji: "🏆", title: "五組代表・終極魔王對決", desc: "5 組各派 1 人上台玩指定小遊戲（比手畫腳／終極密碼／猜拳），冠軍獨得 +$800 大獎！" },
-      { id: "f2_g2", rep: "⚔️ 派 1 人代表 1v1", theory: "主外派・外在競爭考驗", emoji: "⚔️", title: "宿命 1v1・$500 奪分決鬥", desc: "本組派 1 人點名任一組代表現場 PK（猜拳／瞪眼／反應力），贏家直接搶走輸家 $500！" },
+      { id: "f2_g1", rep: "🏃 五組各派 1 人上台", theory: "亞里斯多德・德行實踐", emoji: "🏆", title: "五組代表・終極魔王對決", desc: "5 組各派 1 人上台進行指定對決，最後勝出的冠軍組獨得 +$800 大獎！" },
+      { id: "f2_g2", rep: "⚔️ 派 1 人代表 1v1", theory: "主外派・外在競爭考驗", emoji: "⚔️", title: "宿命 1v1・$500 奪分決鬥", desc: "本組派 1 人點名任一組代表進行系統指定的宿命 PK，贏家直接搶走輸家 $500！" },
       { id: "f2_g3", rep: "🎤 派 1 人上台辯論", theory: "柯爾柏格・道德兩難情境", emoji: "🎭", title: "15 秒道德兩難即興辯論", desc: "本組派 1 人上台，15 秒內為「漢斯該不該偷藥」提出一個有力理由！通過 +$600，失敗 -$300！" },
       { id: "f2_g4", rep: "💣 五組各派 1 人上台", theory: "主外派・外在懲罰制裁", emoji: "💣", title: "五組代表・命運炸彈淘汰", desc: "5 組各派 1 人比一輪猜拳抓最後一名！最先輸掉那組扣 -$400，其餘 4 組各得 +$150！" },
       { id: "f2_g5", rep: "🎯 派 1 人狙擊榜首", theory: "教育正義・補償性制衡", emoji: "🎯", title: "狙擊第一名・代表生死戰", desc: "本組派 1 人與目前第一名代表「猜拳一把定生死」！贏了搶走第一名 $500，輸了反送對方 $250！" },
@@ -2239,6 +2258,7 @@
       let bgmOn = true;
       let sfxOn = true;
       let bgmVol = 0.4;
+      let bgmDuck = 1.0; // 倒數時自動壓低背景音（0.35），最後 5 秒完全靜音（0）
       let bgmTimer = null;
       let step = 0;
       let urgent = false;
@@ -2292,8 +2312,8 @@
         const intervalMs = urgent ? 115 : 165;
         bgmTimer = setInterval(() => {
           if (!bgmOn) return;
-          const v = bgmVol * 0.13;
-          if (v <= 0.001) return;
+          const v = bgmVol * 0.13 * bgmDuck;
+          if (v <= 0.0005) { step++; return; }
           const m = melody[step % melody.length];
           const b = bass[step % bass.length];
           const pitchMult = urgent ? 1.06 : 1.0; // 最後 10 秒半音升高＋加速！
@@ -2311,6 +2331,7 @@
         init() { getCtx(); if (bgmOn && !bgmTimer) startBGM(); },
         toggleBGM() { bgmOn = !bgmOn; if (bgmOn) startBGM(); else stopBGM(); return bgmOn; },
         setBGMVolume(val) { bgmVol = Math.max(0, Math.min(1, Number(val) / 100)); },
+        setBGMDuck(mult) { bgmDuck = Math.max(0, Math.min(1, mult)); },
         toggleSFX() { sfxOn = !sfxOn; return sfxOn; },
         setUrgent(flag) {
           if (urgent === flag) return;
@@ -2347,16 +2368,16 @@
           const notes = [523.25, 659.25, 783.99, 587.33, 698.46, 880.00, 659.25, 783.99, 987.77, 1046.5];
           notes.forEach((f, i) => tone(f, 0.07, "square", 0.17, i * 0.065));
         },
-        // 6. 倒數滴答聲
+        // 6. 倒數滴答聲（加大音量，最後 5 秒雙重急促蜂鳴）
         tick(isUrgent, secLeft) {
           if (!sfxOn) return;
           if (!isUrgent) {
-            tone(880, 0.04, "square", 0.07);
+            tone(920, 0.06, "square", 0.18);
           } else {
-            const pitch = 1100 + (10 - secLeft) * 65;
-            tone(pitch, 0.055, "square", 0.15, 0);
-            tone(160,   0.09,  "triangle", 0.28, 0, 80);
-            if (secLeft <= 5) tone(pitch + 180, 0.05, "square", 0.13, 0.35);
+            const pitch = 1150 + (10 - secLeft) * 75;
+            tone(pitch, 0.08, "square", 0.30, 0);
+            tone(180,   0.11, "triangle", 0.38, 0, 80);
+            if (secLeft <= 5) tone(pitch + 220, 0.075, "square", 0.28, 0.32);
           }
         },
         // 7. 時間到音效
@@ -2447,7 +2468,7 @@
       r1: { activeQ: null, revealed: false, settled: false, done: new Set(), choices: {}, lastGains: {}, cp6: false },
       r2: { activeIdx: null, picker: 0, locked: false, settled: false, done: new Set(), bets: {}, choices: {}, lastDeltas: {}, cp6: false },
       bonus: { idx: 0, ansRevealed: false, debugRevealed: new Set() },
-      cf: { queue: [], turn: 0, onDone: null, mode: "r1", miniTimer: null, miniSec: 15, qaIdx: 0, qaShowExp: false },
+      cf: { queue: [], turn: 0, onDone: null, mode: "r1", miniTimer: null, miniSec: 15, qaIdx: 0, qaShowExp: false, drawnIds: new Set() },
       bank: { teamId: 1, amount: 500, qaIdx: 0, qaSec: 15, qaTimer: null, qaShowExp: false },
       pendingSettle: null,
       timers: {
@@ -2458,19 +2479,25 @@
     };
 
     /* =========================================================================
-       5.5 自動存檔與讀取系統（localStorage，重整網頁進度不遺失）
+       5.5 自動存檔與讀檔（重整網頁進度不遺失，回首頁按重新開始才清空）
        ========================================================================= */
-    const SAVE_KEY = "ethics_monopoly_save_v1";
+    const SAVE_KEY = "edu_ethics_game_save_v1";
 
     function saveState() {
       try {
         const payload = {
-          view: state.view,
-          lastGameView: state.lastGameView,
-          hasActiveGame: state.hasActiveGame,
           startMoney: state.startMoney,
           defaultTimer: state.defaultTimer,
-          teams: state.teams.map(t => ({ id: t.id, money: t.money, doubleNext: !!t.doubleNext, debt: t.debt || 0 })),
+          hasActiveGame: state.hasActiveGame,
+          lastGameView: state.lastGameView,
+          view: state.view,
+          pendingSettle: state.pendingSettle,
+          teams: state.teams.map(t => ({
+            id: t.id,
+            money: t.money,
+            doubleNext: !!t.doubleNext,
+            debt: t.debt || 0
+          })),
           r1: {
             activeQId: state.r1.activeQ ? state.r1.activeQ.id : null,
             revealed: state.r1.revealed,
@@ -2495,13 +2522,10 @@
             idx: state.bonus.idx,
             ansRevealed: state.bonus.ansRevealed,
             debugRevealed: Array.from(state.bonus.debugRevealed)
-          },
-          pendingSettle: state.pendingSettle
+          }
         };
         localStorage.setItem(SAVE_KEY, JSON.stringify(payload));
-      } catch (e) {
-        // 忽略瀏覽器無痕或 iframe 限制
-      }
+      } catch (e) {}
     }
 
     function loadState() {
@@ -2870,8 +2894,45 @@
     }
 
     /* =========================================================================
-       8. 倒數計時器系統（支援 -5秒 / +5秒，最後 10 秒 Hurry Up 加速壓迫感）
+       8. 倒數計時器系統（倒數自動壓低背景音、最後 5 秒背景靜音＋全螢幕紅色警戒）
        ========================================================================= */
+    function syncCountdownEffects() {
+      let anyRunning = false;
+      let minSec = Infinity;
+
+      ["r1", "r2", "bonus"].forEach(k => {
+        const t = state.timers[k];
+        if (t.run && t.sec > 0) {
+          anyRunning = true;
+          if (t.sec < minSec) minSec = t.sec;
+        }
+      });
+
+      if (state.cf && state.cf.miniTimer && state.cf.miniSec > 0) {
+        anyRunning = true;
+        if (state.cf.miniSec < minSec) minSec = state.cf.miniSec;
+      }
+
+      if (state.bank && state.bank.qaTimer && state.bank.qaSec > 0) {
+        anyRunning = true;
+        if (state.bank.qaSec < minSec) minSec = state.bank.qaSec;
+      }
+
+      const isUrgent = anyRunning && minSec <= 10;
+      const isLast5 = anyRunning && minSec <= 5;
+
+      // 只要有倒數：背景音壓低至 30%；最後 5 秒：背景音完全靜音（0%）
+      SoundEngine.setBGMDuck(!anyRunning ? 1.0 : isLast5 ? 0 : 0.3);
+      SoundEngine.setUrgent(isUrgent);
+
+      // 所有倒數在最後 10 秒／5 秒皆觸發全螢幕紅色脈動提醒
+      const vig = document.getElementById("urgent-vignette");
+      if (vig) {
+        vig.classList.toggle("active", isUrgent);
+        vig.classList.toggle("critical", isLast5);
+      }
+    }
+
     function updateTimerUI(key) {
       const t = state.timers[key];
       const card = document.getElementById(`${key}-timer-card`);
@@ -2893,9 +2954,7 @@
       card.classList.toggle("timer-urgent", isUrgent);
       btn.textContent = t.run ? "⏸ 暫停" : "▶ 開始";
 
-      const anyUrgent = ["r1", "r2", "bonus"].some(k => state.timers[k].run && state.timers[k].sec <= 10 && state.timers[k].sec > 0);
-      document.getElementById("urgent-vignette").classList.toggle("active", anyUrgent);
-      SoundEngine.setUrgent(anyUrgent);
+      syncCountdownEffects();
     }
 
     function setTimer(key, sec) {
@@ -2967,8 +3026,7 @@
 
     function stopAllTimers() {
       ["r1", "r2", "bonus"].forEach(k => stopTimer(k));
-      document.getElementById("urgent-vignette").classList.remove("active");
-      SoundEngine.setUrgent(false);
+      syncCountdownEffects();
     }
 
     function openTimeupModal() {
@@ -3554,7 +3612,7 @@
       // 依目前資金排名「由低至高」排序，讓資金較低的組別優先選擇、有機會逆轉翻盤！
       const rankedLowToHigh = [...state.teams].sort((a, b) => a.money - b.money || a.id - b.id);
       cfStopMiniTimer();
-      state.cf = { queue: rankedLowToHigh.map(t => t.id), turn: 0, onDone, mode, miniTimer: null, miniSec: 15, qaIdx: Math.floor(Math.random() * BANK_QA_PROMPTS.length), qaShowExp: false };
+      state.cf = { queue: rankedLowToHigh.map(t => t.id), turn: 0, onDone, mode, miniTimer: null, miniSec: 15, qaIdx: Math.floor(Math.random() * BANK_QA_PROMPTS.length), qaShowExp: false, drawnIds: new Set() };
       document.getElementById("modal-cf").classList.remove("hidden");
       updateCFModeUI();
       renderCFTurn();
@@ -3585,6 +3643,9 @@
         clearInterval(state.cf.miniTimer);
         state.cf.miniTimer = null;
       }
+      const el = document.getElementById("cf-mini-timer-display");
+      if (el) el.classList.remove("mini-timer-alert");
+      syncCountdownEffects();
     }
 
     function cfStartMiniTimer(sec) {
@@ -3592,7 +3653,10 @@
       state.cf.miniSec = sec;
       SoundEngine.hurryUp();
       const el = document.getElementById("cf-mini-timer-display");
-      if (el) el.textContent = `⏳ ${sec}s`;
+      if (el) {
+        el.textContent = `⏳ ${sec}s`;
+        el.classList.toggle("mini-timer-alert", sec <= 10);
+      }
       state.cf.miniTimer = setInterval(() => {
         state.cf.miniSec--;
         const tEl = document.getElementById("cf-mini-timer-display");
@@ -3601,10 +3665,15 @@
           if (tEl) tEl.textContent = "⏰ 時間到！";
           SoundEngine.timeup();
         } else {
-          if (tEl) tEl.textContent = `⏳ ${state.cf.miniSec}s`;
-          SoundEngine.tick(true, state.cf.miniSec);
+          if (tEl) {
+            tEl.textContent = `⏳ ${state.cf.miniSec}s`;
+            tEl.classList.toggle("mini-timer-alert", state.cf.miniSec <= 10);
+          }
+          SoundEngine.tick(state.cf.miniSec <= 10, state.cf.miniSec);
+          syncCountdownEffects();
         }
       }, 1000);
+      syncCountdownEffects();
     }
 
     function closeChanceFate() {
@@ -3629,32 +3698,48 @@
         const curr = idx === state.cf.turn;
         const done = idx < state.cf.turn;
         return `<div style="padding:5px 15px; border-radius:12px; font-size:23px; font-weight:900; border:3px solid ${
-          curr ? '#DB2777' : done ? '#6EE7B7' : '#CBD5E1'
-        }; background:${
-          curr ? '#EC4899' : done ? '#ECFDF5' : '#F8FAFC'
-        }; color:${
-          curr ? '#fff' : done ? '#059669' : '#475569'
-        }; text-decoration:${done ? 'line-through' : 'none'}; opacity:${done ? 0.65 : 1};">
+          curr ? '#EC4899' : done ? '#6EE7B7' : '#CBD5E1'
+        }; background:${curr ? '#EC4899' : done ? '#ECFDF5' : '#F8FAFC'}; color:${
+          curr ? '#fff' : done ? '#047857' : '#334155'
+        }; text-decoration:${done ? 'line-through' : 'none'}; opacity:${done ? '0.68' : '1'};">
           #${idx + 1} ${t.avatar} ${t.name}
         </div>`;
       }).join("");
 
       const t = state.teams.find(x => x.id === state.cf.queue[state.cf.turn]);
       document.getElementById("cf-turn-bar").innerHTML =
-        `🚀 逆轉抽卡順位第 ${state.cf.turn + 1} 位（由低至高）：<span style="color:#DB2777;">${t.avatar} ${t.name}</span>（目前 $${t.money.toLocaleString()}）請抽卡！`;
-
+        `👑 順位第 <span class="font-num">${state.cf.turn + 1}</span> 抽：${t.avatar} <span style="color:#DB2777;">${t.name}</span>（目前 <span class="font-num">$${t.money.toLocaleString()}</span>）請抽卡！`;
       document.getElementById("cf-decks").classList.remove("hidden");
       document.getElementById("cf-result").classList.add("hidden");
     }
+
+    const FIXED_1V1_PK_GAMES = [
+      "✌️ 猜拳一把定生死（直接一決勝負！）",
+      "👀 瞪眼大賽（互看不能眨眼，先眨眼就輸！）",
+      "⚡ 搶拍桌子比反應（主持群喊 1-2-3 立刻拍桌！）",
+      "👆 黑白配相反方向（手勢轉向一樣就輸！）"
+    ];
+    const FIXED_5P_PK_GAMES = [
+      "✌️ 五組代表猜拳淘汰賽（最後存活奪冠！）",
+      "🔢 終極密碼 1～50（喊中爆炸淘汰，撐到最後奪冠！）",
+      "🎭 反應力口令「老師說」（做錯動作立即淘汰！）"
+    ];
 
     function drawCFCard(type) {
       SoundEngine.jump();
       cfStopMiniTimer();
       const isR2 = state.cf.mode === "r2";
-      const pool = isR2
+      const fullPool = isR2
         ? (type === "chance" ? CHANCE_CARDS_R2 : FATE_CARDS_R2)
         : (type === "chance" ? CHANCE_CARDS_R1 : FATE_CARDS_R1);
+      // 同一輪抽卡不重複抽到同一張卡片（避免連續出現兩張快問快答）
+      const drawn = state.cf.drawnIds || new Set();
+      const avail = fullPool.filter(c => !drawn.has(c.id));
+      const pool = avail.length > 0 ? avail : fullPool;
       const card = pool[Math.floor(Math.random() * pool.length)];
+      drawn.add(card.id);
+      state.cf.drawnIds = drawn;
+
       const t = state.teams.find(x => x.id === state.cf.queue[state.cf.turn]);
 
       document.getElementById("cf-decks").classList.add("hidden");
@@ -3730,27 +3815,38 @@
         };
         act.appendChild(keepBtn);
       }
-      // --- 第二賽制：互動機率（拉霸、硬幣、輪盤） ---
+      // --- 第二賽制：互動拉霸機 / 擲硬幣 / 風險輪盤 ---
       else if (card.id === "c2_2") {
-        act.innerHTML = `<button id="cf-slot-btn" onclick="cfLuckySlot(${t.id})" class="btn btn-sun" style="padding:13px 34px; font-size:28px;">🎰 啟動彌爾豪華快樂計算機！</button>`;
+        act.innerHTML = `<button id="cf-slot-btn" onclick="cfLuckySlot(${t.id})" class="btn btn-sun" style="padding:14px 36px; font-size:28px;">🎰 啟動效益論快樂拉霸機！</button>`;
       } else if (card.id === "c2_5") {
-        act.innerHTML = `<button id="cf-coin-btn" onclick="cfCoinFlip(${t.id})" class="btn btn-sun" style="padding:13px 34px; font-size:28px;">🪙 擲出高壓道德運氣金幣！</button>`;
+        act.innerHTML = `<button id="cf-coin-btn" onclick="cfCoinFlip(${t.id})" class="btn btn-sun" style="padding:14px 36px; font-size:28px;">🪙 擲出道德運氣硬幣！</button>`;
       } else if (card.id === "f2_3") {
-        act.innerHTML = `<button id="cf-wheel-btn" onclick="cfFateWheel(${t.id})" class="btn btn-purple" style="padding:13px 34px; font-size:28px;">🎡 轉動超級後果主義風險輪盤！</button>`;
+        act.innerHTML = `<button id="cf-wheel-btn" onclick="cfFateWheel(${t.id})" class="btn btn-pink" style="padding:14px 36px; font-size:28px;">🎡 轉動超級結果論風險輪盤！</button>`;
       }
-      // --- 第二賽制：派 1 人代表 1v1 奪分戰（選對手 → 決戰） ---
+      // --- 第二賽制：派 1 人代表 1v1 奪分戰（宿命對決直接隨機訂好 PK 項目，不用選！） ---
       else if (card.id === "c2_g1" || card.id === "f2_g2") {
         const stake = card.id === "f2_g2" ? 500 : 400;
+        const pickedPK = card.id === "f2_g2"
+          ? FIXED_1V1_PK_GAMES[Math.floor(Math.random() * FIXED_1V1_PK_GAMES.length)]
+          : "✌️ 猜拳三戰兩勝";
+        if (card.id === "f2_g2") {
+          document.getElementById("cf-res-desc").innerHTML = `
+            <div style="display:inline-block; padding:8px 24px; border-radius:16px; background:#FEF2F2; border:3px solid #EF4444; color:#B91C1C; font-size:34px; font-weight:900; margin-bottom:8px;">
+              🎯 系統指定 PK：${pickedPK}
+            </div>
+            <div>贏家直接搶走輸家 $${stake}！</div>
+          `;
+        }
         const prompt = document.createElement("div");
         prompt.style.cssText = "width:100%; font-size:24px; font-weight:900; color:#BE123C;";
-        prompt.textContent = `👇 先點選要挑戰哪一組代表（搶走對方 $${stake}）：`;
+        prompt.textContent = `👇 點選要挑戰哪一組代表（直接進行【${pickedPK}】）：`;
         act.appendChild(prompt);
         state.teams.filter(o => o.id !== t.id).forEach(o => {
           const b = document.createElement("button");
           b.className = "btn btn-pink";
           b.style.cssText = "padding:10px 20px; font-size:24px;";
           b.textContent = `⚔️ 挑戰 ${o.avatar} ${o.name}`;
-          b.onclick = () => cfShowDuelOutcome(t, o, stake, card.title);
+          b.onclick = () => cfShowDuelOutcome(t, o, stake, `${card.title}（${pickedPK}）`);
           act.appendChild(b);
         });
       }
@@ -3792,23 +3888,27 @@
           act.appendChild(b);
         });
       }
-      // --- 第二賽制：全組 15 秒快問快答（可換題、可看詳解！） ---
-      else if (card.id === "c2_g2") {
-        state.cf.qaShowExp = false;
-        cfRenderQACard(t);
-      }
-      // --- 第二賽制：15 秒漢斯偷藥即興辯論 ---
+      // --- 第二賽制：15 秒道德兩難即興辯論 ---
       else if (card.id === "f2_g3") {
         act.innerHTML = `
           <span id="cf-mini-timer-display" class="font-num" style="font-size:40px; font-weight:900; color:#DC2626; min-width:110px;">⏳ 15s</span>
-          <button onclick="cfStartMiniTimer(15)" class="btn btn-sun" style="padding:10px 22px; font-size:24px;">▶ 開始 15 秒倒數</button>
-          <button onclick="SoundEngine.fanfare(); cfFinishTurn({[${t.id}]:600}, '🏆 辯論過關！${t.name} 狂賺 +$600！')" class="btn btn-mint" style="padding:10px 24px; font-size:25px;">🏆 代表過關 (+$600)</button>
-          <button onclick="SoundEngine.pipeFail(); cfFinishTurn({[${t.id}]:-300}, '💥 挑戰失敗！${t.name} 扣除 -$300！')" class="btn btn-soft" style="padding:10px 20px; font-size:23px; color:#BE123C;">💥 失敗 (-$300)</button>
+          <button onclick="cfStartMiniTimer(15)" class="btn btn-sun" style="padding:10px 20px; font-size:24px;">▶ 開始 15 秒計時</button>
+          <button onclick="SoundEngine.fanfare(); cfFinishTurn({[${t.id}]:600}, '🎭 辯論精彩過關！${t.name} 獲得 +$600！')" class="btn btn-mint" style="padding:10px 22px; font-size:24px;">🏆 論點有力 (+$600)</button>
+          <button onclick="SoundEngine.pipeFail(); cfFinishTurn({[${t.id}]:-300}, '😅 辯論超時失敗！${t.name} 扣除 -$300！')" class="btn btn-soft" style="padding:10px 18px; font-size:22px; color:#BE123C;">💥 失敗 (-$300)</button>
         `;
       }
-      // --- 第二賽制：五組各派 1 人大亂鬥（點擊勝出冠軍組） ---
+      // --- 第二賽制：五組各派 1 人大亂鬥（終極魔王直接隨機指定一個遊戲，點擊勝出冠軍組） ---
       else if (card.id === "c2_g3" || card.id === "f2_g1") {
         const prize = card.id === "f2_g1" ? 800 : 700;
+        if (card.id === "f2_g1") {
+          const picked5P = FIXED_5P_PK_GAMES[Math.floor(Math.random() * FIXED_5P_PK_GAMES.length)];
+          document.getElementById("cf-res-desc").innerHTML = `
+            <div style="display:inline-block; padding:8px 24px; border-radius:16px; background:#FFFBEB; border:3px solid #F59E0B; color:#92400E; font-size:34px; font-weight:900; margin-bottom:6px;">
+              🎯 系統指定對決：${picked5P}
+            </div>
+            <div>最後勝出的冠軍組獨得 +$${prize} 大獎！</div>
+          `;
+        }
         const prompt = document.createElement("div");
         prompt.style.cssText = "width:100%; font-size:24px; font-weight:900; color:#047857;";
         prompt.textContent = `🏆 5 組各派 1 人上台分出勝負後，點擊最終冠軍組（獨得 +$${prize}）：`;
@@ -3885,41 +3985,6 @@
       const actual = Math.min(maxAmt, loser ? loser.money : maxAmt);
       SoundEngine.fanfare();
       cfFinishTurn({ [winnerId]: maxAmt, [loserId]: -actual }, msg);
-    }
-
-    function cfRenderQACard(t) {
-      cfStopMiniTimer();
-      const item = BANK_QA_PROMPTS[state.cf.qaIdx % BANK_QA_PROMPTS.length];
-      document.getElementById("cf-res-desc").innerHTML = `
-        <div style="background:#FFFBEB; border:3px solid #FBBF24; border-radius:18px; padding:12px 20px; color:#000000; font-size:31px; line-height:1.35;">
-          📌 ${item.q}
-        </div>
-        ${state.cf.qaShowExp ? `<div style="margin-top:8px; background:#ECFDF5; border:3px solid #34D399; border-radius:16px; padding:10px 18px; color:#065F46; font-size:26px; line-height:1.35;">📖 【參考詳解】${item.a}</div>` : ''}
-      `;
-      const act = document.getElementById("cf-res-actions");
-      act.innerHTML = `
-        <span id="cf-mini-timer-display" class="font-num" style="font-size:40px; font-weight:900; color:#DC2626; min-width:110px;">⏳ 15s</span>
-        <button onclick="cfStartMiniTimer(15)" class="btn btn-sun" style="padding:10px 18px; font-size:23px;">▶ 開始 15 秒</button>
-        <button onclick="cfNextQACard(${t.id})" class="btn btn-sky" style="padding:10px 18px; font-size:23px;">🔄 換一題</button>
-        <button onclick="cfToggleQAExp(${t.id})" class="btn btn-purple" style="padding:10px 18px; font-size:23px;">${state.cf.qaShowExp ? '🙈 隱藏詳解' : '👀 查看詳解'}</button>
-        <button onclick="SoundEngine.fanfare(); cfFinishTurn({[${t.id}]:600}, '🏆 全組快問快答大成功！${t.name} 狂賺 +$600！')" class="btn btn-mint" style="padding:10px 22px; font-size:24px;">🏆 全組答對 (+$600)</button>
-        <button onclick="SoundEngine.pipeFail(); cfFinishTurn({[${t.id}]:-200}, '💥 快問快答失敗！${t.name} 扣除 -$200！')" class="btn btn-soft" style="padding:10px 18px; font-size:22px; color:#BE123C;">💥 答錯 (-$200)</button>
-      `;
-    }
-
-    function cfNextQACard(tid) {
-      SoundEngine.jump();
-      state.cf.qaIdx = (state.cf.qaIdx + 1) % BANK_QA_PROMPTS.length;
-      state.cf.qaShowExp = false;
-      const t = state.teams.find(x => x.id === tid);
-      if (t) cfRenderQACard(t);
-    }
-
-    function cfToggleQAExp(tid) {
-      SoundEngine.jump();
-      state.cf.qaShowExp = !state.cf.qaShowExp;
-      const t = state.teams.find(x => x.id === tid);
-      if (t) cfRenderQACard(t);
     }
 
     function cfRunDiceDuel(t, o) {
@@ -4178,20 +4243,20 @@
     }
 
     /* =========================================================================
-       13.5 倫理學中央銀行（15 秒考古題快問快答借款挑戰・附完整詳解與換題！）
+       13.5 倫理學中央銀行（15 秒考古題快問快答借款挑戰・精簡單題附詳解與換題！）
        ========================================================================= */
     const BANK_QA_PROMPTS = [
       { q: "15 秒內說出：諾丁斯（Noddings）關懷倫理學的「四大道德教育方法」？", a: "身教（楷模）、對話、實踐、肯定（注意：不是價值澄清法！）。" },
       { q: "15 秒內說出：姬莉根（Gilligan）女性道德發展「三階段」的正確順序？", a: "①個體生存（只顧自己）→ ②自我犧牲（為他人犧牲自己）→ ③不傷害／均等的道德（兼顧自己與他人）。" },
       { q: "15 秒內說出：亞里斯多德將美德分「知德」與「行德」，其中「行德」主要透過什麼養成？", a: "透過日常生活中的不斷實踐與「習慣養成」（知德則是可教之德）。" },
       { q: "15 秒內舉出一個符合康德「把學生當作目的看待、不當工具」的教師作為？", a: "鼓勵學生自我探索成為理性自律的人（而非把學生當作爭光、職場或同儕榜樣的工具）。" },
-      { q: "15 秒內說明：羅爾斯《正義論》中的「無知之幕」與「差異原則」各是什麼？", a: "無知之幕＝立約前忘掉自身身分與偏好；差異原則＝優先改善處於最不利地位者（如《飢餓遊戲》最貧困區）的處境。" },
+      { q: "15 秒內說明：羅爾斯《正義論》中的「差異原則」主張資源應優先照顧誰？", a: "優先改善處於「最不利地位者」（例如《飢餓遊戲》最貧困區）的處境。" },
       { q: "15 秒內回答：分蛋糕給十歲哥哥和兩歲妹妹「讓兩人都吃得一樣飽就是公平」，屬於哪一種正義？", a: "「需求的正義」：依每個人的實際需求分配，讓不同個體的需求獲得相同的滿足。" },
       { q: "15 秒內說明：皮亞傑「他律道德期」與「自律道德期」判斷是非的最大差異？", a: "他律期看外在規則與後果大小；自律期能從行為背後的「動機與意圖」（例如載人掛急診闖紅燈）來判斷是非。" },
-      { q: "15 秒內說明：道德哲學「主內派」與「主外派」的差異，並各舉一個代表學派？", a: "主內派重視內在動機與理性自律（如康德義務論）；主外派重視行為結果與外在獎懲（如邊沁／彌爾效益論）。" },
-      { q: "15 秒內回答：柯爾柏格（Kohlberg）道德發展論有「幾期幾階段」？第一階段服從規範的原因為何？", a: "三期六階段（前習俗、習俗、後習俗各兩階段）；第一階段服從主要是為了「逃避懲罰」。" },
-      { q: "15 秒內回答：我國品德教育理論源頭為何？《葬送的芙莉蓮》欣梅爾「幫助他人本身，而非被感謝」反映何種倫理觀？", a: "品德教育理論源自亞里斯多德「德行倫理學」；欣梅爾台詞反映康德義務論的「善的意志」。" },
-      { q: "15 秒內回答：諾丁斯關懷倫理學中，關懷者需具備哪兩大特性？又認同誰的「學校似家」理念？", a: "兩大特性為「專注（全神貫注）」與「動機替代（動機轉移）」；認同蒙特梭利的「學校似家」理念。" },
+      { q: "15 秒內說明：道德哲學「主內派」與「主外派」最核心的判斷標準差異？", a: "主內派重視內在動機與理性自律（如康德義務論）；主外派重視行為結果與外在獎懲（如邊沁／彌爾效益論）。" },
+      { q: "15 秒內回答：柯爾柏格（Kohlberg）道德發展論共有「幾期幾階段」？", a: "三期六階段（前習俗、習俗、後習俗各兩階段）。" },
+      { q: "15 秒內回答：《葬送的芙莉蓮》勇者欣梅爾說「幫助他人本身，而非被感謝」反映何種倫理觀？", a: "康德義務論的「善的意志」（不求回報與感謝、出於純正義務心行善）。" },
+      { q: "15 秒內回答：諾丁斯關懷倫理學中，關懷者必須具備哪兩大特性？", a: "「專注（全神貫注傾聽）」與「動機替代／轉移（感同身受投入協助）」。" },
       { q: "15 秒內回答：亞里斯多德《尼各馬科倫理學》主張所有行為的最終目的「最高善」是什麼？", a: "「幸福（Eudaimonia）」，因此亞里斯多德德行倫理學又稱為「幸福論」。" }
     ];
 
@@ -4307,6 +4372,9 @@
         clearInterval(state.bank.qaTimer);
         state.bank.qaTimer = null;
       }
+      const el = document.getElementById("bank-qa-timer");
+      if (el) el.classList.remove("mini-timer-alert");
+      syncCountdownEffects();
     }
 
     function bankStartQATimer() {
@@ -4314,7 +4382,10 @@
       state.bank.qaSec = 15;
       SoundEngine.hurryUp();
       const el = document.getElementById("bank-qa-timer");
-      if (el) el.textContent = `⏳ 15s`;
+      if (el) {
+        el.textContent = `⏳ 15s`;
+        el.classList.remove("mini-timer-alert");
+      }
       state.bank.qaTimer = setInterval(() => {
         state.bank.qaSec--;
         const tEl = document.getElementById("bank-qa-timer");
@@ -4323,10 +4394,15 @@
           if (tEl) tEl.textContent = "⏰ 時間到";
           SoundEngine.timeup();
         } else {
-          if (tEl) tEl.textContent = `⏳ ${state.bank.qaSec}s`;
+          if (tEl) {
+            tEl.textContent = `⏳ ${state.bank.qaSec}s`;
+            tEl.classList.toggle("mini-timer-alert", state.bank.qaSec <= 10);
+          }
           SoundEngine.tick(state.bank.qaSec <= 10, state.bank.qaSec);
+          syncCountdownEffects();
         }
       }, 1000);
+      syncCountdownEffects();
     }
 
     function bankGrantLoan() {
