@@ -5,1108 +5,484 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>教育倫理學挑戰賽：瑪利歐音效 × 教室超大字投影版</title>
   <style>
-    /* =========================================================================
-       1. 全站基礎變數與標楷體設定
-       ========================================================================= */
     :root {
-      --font-main: "DFKai-SB", "BiauKai", "標楷體", "Kaiti TC", "STKaiti", serif;
-      --font-num: "DFKai-SB", "BiauKai", "標楷體", "Kaiti TC", serif;
-      --stage-w: 1600px;
-      --stage-h: 900px;
-      --nav-h: 58px;
-      --score-h: 74px;
+      --font-main: "DFKai-SB", "BiauKai", "標楷體", "Kaiti TC", "STKaiti", "PingFang TC", "Microsoft JhengHei", serif;
+      --font-num: "Trebuchet MS", "Arial Rounded MT Bold", "Segoe UI", sans-serif;
       --ink: #0F172A;
       --muted: #475569;
-      --pink: #EC4899;
-      --pink-dark: #BE185D;
-      --blue: #0284C7;
-      --gold: #F59E0B;
-      --mint: #10B981;
-      --purple: #8B5CF6;
+      --card: #FFFFFF;
+      --border: #E2E8F0;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      user-select: none;
-      -webkit-tap-highlight-color: transparent;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-      font-family: var(--font-main);
-      color: var(--ink);
-      background: linear-gradient(135deg, #FEF3C7 0%, #FCE7F3 45%, #E0F2FE 100%);
-      -webkit-text-stroke: 0.35px currentColor;
+      width: 100%; height: 100%; overflow: hidden;
+      font-family: var(--font-main); color: var(--ink);
+      background: linear-gradient(135deg, #FEF9C3 0%, #FCE7F3 48%, #E0F2FE 100%);
+      user-select: none; -webkit-user-select: none;
     }
 
     .hidden { display: none !important; }
 
-    /* =========================================================================
-       2. 16:9 教室投影主舞台與紅框警戒
-       ========================================================================= */
+    /* 16:9 固定比例大螢幕舞台，在手機直橫向與投影機皆等比例完整縮放 */
     #viewport {
-      width: 100vw;
-      height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      position: relative;
+      width: 100vw; height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden; position: relative;
     }
-
     #stage {
-      width: var(--stage-w);
-      height: var(--stage-h);
-      min-width: var(--stage-w);
-      min-height: var(--stage-h);
-      flex-shrink: 0;
-      position: relative;
+      width: 1600px; height: 900px;
+      flex: 0 0 1600px;
+      background: rgba(255, 255, 255, 0.92);
+      border-radius: 26px;
+      box-shadow: 0 24px 64px rgba(15, 23, 42, 0.18);
+      border: 4px solid #FFFFFF;
+      display: flex; flex-direction: column;
+      overflow: hidden; position: relative;
       transform-origin: center center;
-      background: linear-gradient(160deg, #FFFDF7 0%, #FFF7FB 50%, #F0F9FF 100%);
-      border-radius: 24px;
-      box-shadow: 0 24px 64px rgba(15, 23, 42, 0.22);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
     }
 
-    /* 倒數最後 10 秒／5 秒全螢幕紅色警戒邊框 */
+    /* 全螢幕倒數紅色警戒框 */
     #red-alert-overlay {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      z-index: 950;
-      border-radius: 24px;
-      box-shadow: inset 0 0 0 14px rgba(225, 29, 72, 0.88), inset 0 0 56px rgba(225, 29, 72, 0.45);
-      opacity: 0;
-      transition: opacity 0.2s ease;
+      position: fixed; inset: 0; pointer-events: none; z-index: 9000;
+      border: 0 solid transparent; transition: border-color 0.2s ease;
     }
     #red-alert-overlay.warn {
-      opacity: 1;
-      animation: redPulse 0.8s infinite alternate;
+      border: 14px solid rgba(239, 68, 68, 0.65);
+      box-shadow: inset 0 0 60px rgba(239, 68, 68, 0.35);
+      animation: pulseWarn 1s infinite;
     }
     #red-alert-overlay.urgent {
-      opacity: 1;
-      box-shadow: inset 0 0 0 20px rgba(220, 38, 38, 0.96), inset 0 0 88px rgba(220, 38, 38, 0.65);
-      animation: redPulseFast 0.36s infinite alternate;
+      border: 22px solid rgba(225, 29, 72, 0.92);
+      box-shadow: inset 0 0 110px rgba(225, 29, 72, 0.55);
+      animation: pulseUrgent 0.45s infinite;
     }
-    @keyframes redPulse {
-      from { opacity: 0.45; }
-      to { opacity: 1; }
-    }
-    @keyframes redPulseFast {
-      from { opacity: 0.55; }
-      to { opacity: 1; }
-    }
+    @keyframes pulseWarn { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
+    @keyframes pulseUrgent { 0%, 100% { opacity: 0.45; } 50% { opacity: 1; } }
 
-    /* =========================================================================
-       3. 頂部導覽列（58px，確保退出全螢幕不被裁切）
-       ========================================================================= */
-    #topbar {
-      height: var(--nav-h);
-      padding: 0 14px;
-      background: rgba(255, 255, 255, 0.95);
-      border-bottom: 3px solid #FBCFE8;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      z-index: 50;
-      flex-shrink: 0;
+    /* Toast 提示 */
+    #toast-box {
+      position: fixed; bottom: 26px; left: 50%;
+      transform: translateX(-50%) translateY(30px);
+      background: #0F172A; color: #FDE047;
+      padding: 14px 32px; border-radius: 999px;
+      font-size: 26px; font-weight: 900;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.35);
+      border: 3px solid #FACC15;
+      opacity: 0; pointer-events: none; z-index: 9500;
+      transition: all 0.25s ease; white-space: nowrap;
     }
+    #toast-box.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 26px;
-      font-weight: 900;
-      color: #0F172A;
+    /* 共用按鈕 */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 10px 18px; border-radius: 14px; border: 2px solid transparent;
+      font-family: var(--font-main); font-size: 20px; font-weight: 900;
+      cursor: pointer; transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
       white-space: nowrap;
+    }
+    .btn:hover:not(:disabled) { transform: translateY(-2px); filter: brightness(1.04); }
+    .btn:active:not(:disabled) { transform: translateY(1px); }
+    .btn:disabled { opacity: 0.48; cursor: not-allowed; }
+    .btn-ghost { background: #FFFFFF; color: #1E293B; border-color: #CBD5E1; box-shadow: 0 3px 0 #CBD5E1; }
+    .btn-gold { background: linear-gradient(135deg, #FBBF24, #F59E0B); color: #451A03; border-color: #D97706; box-shadow: 0 4px 0 #B45309; }
+    .btn-blue { background: linear-gradient(135deg, #38BDF8, #0284C7); color: #FFFFFF; border-color: #0369A1; box-shadow: 0 4px 0 #075985; }
+    .btn-purple { background: linear-gradient(135deg, #A855F7, #7C3AED); color: #FFFFFF; border-color: #6D28D9; box-shadow: 0 4px 0 #5B21B6; }
+    .btn-pink { background: linear-gradient(135deg, #FB7185, #E11D48); color: #FFFFFF; border-color: #BE123C; box-shadow: 0 4px 0 #9F1239; }
+    .btn-mint { background: linear-gradient(135deg, #34D399, #059669); color: #FFFFFF; border-color: #047857; box-shadow: 0 4px 0 #065F46; }
+
+    /* 頂部導覽列 */
+    #topbar {
+      height: 62px; padding: 0 14px;
+      background: linear-gradient(90deg, #FFFBEB 0%, #FFFFFF 50%, #F0F9FF 100%);
+      border-bottom: 3px solid #E2E8F0;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
       flex-shrink: 0;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 24px; font-weight: 900; color: #0F172A; white-space: nowrap;
     }
     .brand-icon {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      background: linear-gradient(145deg, #FBBF24, #D97706);
-      border: 3px solid #78350F;
-      color: #FFFBEB;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 24px;
-      box-shadow: 0 3px 0 #78350F;
+      width: 36px; height: 36px; border-radius: 10px;
+      background: linear-gradient(135deg, #F59E0B, #B45309);
+      color: #FFF; display: inline-flex; align-items: center; justify-content: center;
+      font-family: var(--font-num); font-size: 22px; box-shadow: 0 3px 0 #78350F;
     }
-
     .nav-group {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      background: #F8FAFC;
-      padding: 4px 6px;
-      border-radius: 16px;
-      border: 2px solid #E2E8F0;
+      display: flex; align-items: center; gap: 6px;
+      background: #F1F5F9; padding: 4px 6px; border-radius: 16px; border: 2px solid #E2E8F0;
     }
     .nav-btn {
-      font-family: var(--font-main);
-      font-size: 19px;
-      font-weight: 900;
-      padding: 6px 10px;
-      border-radius: 12px;
-      border: 2px solid #CBD5E1;
-      background: #FFFFFF;
-      color: #1E293B;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: transform 0.12s ease, background 0.15s ease;
+      padding: 6px 12px; border-radius: 12px; border: 2px solid transparent;
+      background: #FFFFFF; color: #334155; font-family: var(--font-main);
+      font-size: 18px; font-weight: 900; cursor: pointer; white-space: nowrap;
+      transition: all 0.14s ease;
     }
-    .nav-btn:hover { transform: translateY(-1px); background: #FFF1F2; }
-    .nav-btn.active {
-      background: linear-gradient(135deg, #F43F5E, #BE123C);
-      color: #FFFFFF;
-      border-color: #9F1239;
-      box-shadow: 0 3px 0 #881337;
-    }
-    .nav-btn.active-blue {
-      background: linear-gradient(135deg, #0EA5E9, #0369A1);
-      color: #FFFFFF;
-      border-color: #075985;
-      box-shadow: 0 3px 0 #0C4A6E;
-    }
-    .nav-btn.active-purple {
-      background: linear-gradient(135deg, #8B5CF6, #6D28D9);
-      color: #FFFFFF;
-      border-color: #5B21B6;
-      box-shadow: 0 3px 0 #4C1D95;
-    }
+    .nav-btn:hover { background: #F8FAFC; border-color: #CBD5E1; }
+    .nav-btn.active { background: linear-gradient(135deg, #F43F5E, #E11D48); color: #FFF; border-color: #BE123C; }
+    .nav-btn.active-blue { background: linear-gradient(135deg, #38BDF8, #0284C7); color: #FFF; border-color: #0369A1; }
+    .nav-btn.active-purple { background: linear-gradient(135deg, #A855F7, #7C3AED); color: #FFF; border-color: #6D28D9; }
 
-    .top-actions {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      flex-shrink: 0;
+    .tools-group { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .tool-btn { padding: 6px 12px; font-size: 17px; border-radius: 12px; }
+    #game-clock {
+      padding: 5px 11px; border-radius: 12px;
+      background: #0F172A; color: #38BDF8; border: 2px solid #334155;
+      font-family: var(--font-num); font-size: 17px; font-weight: 900;
+      cursor: pointer; white-space: nowrap;
     }
-    .vol-pill {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      background: #FDF2F8;
-      border: 2px solid #F9A8D4;
-      border-radius: 999px;
-      padding: 4px 10px;
-      font-size: 18px;
+    #game-clock.paused { color: #FDE047; border-color: #F59E0B; }
+    .audio-pill {
+      display: flex; align-items: center; gap: 5px;
+      background: #FFF1F2; border: 2px solid #FBCFE8;
+      padding: 4px 8px; border-radius: 999px;
     }
-    .vol-pill input[type="range"] {
-      width: 58px;
-      accent-color: #EC4899;
-      cursor: pointer;
+    .audio-pill button {
+      background: none; border: none; font-size: 18px; cursor: pointer; line-height: 1;
     }
-    .clock-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      background: #0F172A;
-      color: #FDE047;
-      border: 2px solid #F59E0B;
-      border-radius: 999px;
-      padding: 4px 12px;
-      font-family: var(--font-num);
-      font-size: 19px;
-      font-weight: 900;
-      cursor: pointer;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-    .clock-pill.paused {
-      background: #475569;
-      color: #E2E8F0;
-      border-color: #94A3B8;
-    }
+    .audio-pill input[type="range"] { width: 58px; accent-color: #EC4899; cursor: pointer; }
 
-    /* 糖果立體按鈕 */
-    .btn {
-      font-family: var(--font-main);
-      font-weight: 900;
-      border: none;
-      border-radius: 14px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      white-space: nowrap;
-      transition: transform 0.1s ease, filter 0.12s ease;
-    }
-    .btn:active { transform: translateY(2px); }
-    .btn:hover:not(:disabled) { filter: brightness(1.05); }
-    .btn:disabled { opacity: 0.48; cursor: not-allowed; }
-
-    .btn-pink { background: linear-gradient(135deg, #FB7185, #E11D48); color: #FFF; box-shadow: 0 4px 0 #9F1239; }
-    .btn-blue { background: linear-gradient(135deg, #38BDF8, #0284C7); color: #FFF; box-shadow: 0 4px 0 #075985; }
-    .btn-gold { background: linear-gradient(135deg, #FBBF24, #D97706); color: #1E293B; box-shadow: 0 4px 0 #92400E; }
-    .btn-mint { background: linear-gradient(135deg, #34D399, #059669); color: #FFF; box-shadow: 0 4px 0 #065F46; }
-    .btn-purple { background: linear-gradient(135deg, #A78BFA, #7C3AED); color: #FFF; box-shadow: 0 4px 0 #5B21B6; }
-    .btn-ghost { background: #FFFFFF; color: #1E293B; border: 2px solid #CBD5E1; box-shadow: 0 3px 0 #CBD5E1; }
-
-    /* =========================================================================
-       4. 常駐 5 組計分欄（74px，抽卡時具聚光燈與他組半透明效果）
-       ========================================================================= */
+    /* 常駐 5 組計分欄 */
     #scoreboard {
-      height: var(--score-h);
-      padding: 6px 14px;
-      background: rgba(255, 255, 255, 0.92);
-      border-bottom: 3px solid #E2E8F0;
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 10px;
-      z-index: 60;
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px;
+      padding: 8px 14px; background: #F8FAFC; border-bottom: 3px solid #E2E8F0;
       flex-shrink: 0;
-      position: relative;
     }
-
     .score-card {
-      border-radius: 16px;
-      border: 3px solid #CBD5E1;
-      padding: 4px 10px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      position: relative;
-      transition: transform 0.22s ease, opacity 0.22s ease, box-shadow 0.22s ease, filter 0.22s ease;
+      position: relative; display: flex; align-items: center; justify-content: space-between;
+      padding: 6px 10px; border-radius: 16px; border: 3px solid #CBD5E1;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
     }
     .score-card.cf-active {
-      transform: scale(1.06);
-      z-index: 70;
-      border-color: #EC4899 !important;
-      box-shadow: 0 0 0 5px rgba(236, 72, 153, 0.36), 0 10px 24px rgba(236, 72, 153, 0.28);
-      animation: spotPulse 1.1s infinite alternate;
+      transform: scale(1.04); z-index: 5;
+      border-color: #EC4899 !important; box-shadow: 0 0 0 4px rgba(236, 72, 153, 0.3);
     }
-    .score-card.cf-dim {
-      opacity: 0.4;
-      filter: grayscale(0.25);
-    }
-    @keyframes spotPulse {
-      from { box-shadow: 0 0 0 4px rgba(236, 72, 153, 0.32), 0 8px 18px rgba(236, 72, 153, 0.2); }
-      to { box-shadow: 0 0 0 7px rgba(236, 72, 153, 0.55), 0 12px 28px rgba(236, 72, 153, 0.35); }
-    }
-
+    .score-card.cf-dim { opacity: 0.45; }
     .sc-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
-    .sc-avatar { font-size: 36px; line-height: 1; }
+    .sc-avatar { font-size: 34px; line-height: 1; }
     .sc-info { display: flex; flex-direction: column; min-width: 0; }
-    .sc-top { display: flex; align-items: center; gap: 5px; flex-wrap: nowrap; }
-    .sc-name { font-size: 22px; font-weight: 900; color: #0F172A; white-space: nowrap; }
+    .sc-top { display: flex; align-items: center; gap: 4px; flex-wrap: nowrap; }
+    .sc-name { font-size: 18px; font-weight: 900; color: #0F172A; }
     .sc-rank {
-      font-size: 14px; font-weight: 900; padding: 1px 7px; border-radius: 999px;
-      background: #E2E8F0; color: #334155; white-space: nowrap;
+      font-family: var(--font-num); font-size: 13px; font-weight: 900;
+      padding: 1px 6px; border-radius: 999px; background: #E2E8F0; color: #475569;
     }
-    .sc-rank.r1 { background: #FEF08A; color: #92400E; }
-    .sc-rank.r2 { background: #E2E8F0; color: #1E293B; }
-    .sc-rank.r3 { background: #FED7AA; color: #9A3412; }
-    .sc-tag {
-      font-size: 13px; font-weight: 900; padding: 1px 6px; border-radius: 999px;
-      color: #FFF; white-space: nowrap;
-    }
-    .sc-tag.dbl { background: #EC4899; }
-    .sc-tag.loan { background: #D97706; }
-    .sc-tag.draw { background: #E11D48; }
+    .sc-rank.r1 { background: #FEF08A; color: #854D0E; }
+    .sc-rank.r2 { background: #E2E8F0; color: #334155; }
+    .sc-rank.r3 { background: #FFEDD5; color: #9A3412; }
+    .sc-tag { font-size: 12px; font-weight: 900; padding: 1px 5px; border-radius: 8px; }
+    .sc-tag.dbl { background: #FDE047; color: #713F12; }
+    .sc-tag.loan { background: #FEE2E2; color: #991B1B; }
+    .sc-tag.draw { background: #EC4899; color: #FFFFFF; }
     .sc-money {
-      font-family: var(--font-num);
-      font-size: 32px;
-      font-weight: 900;
-      color: #B45309;
-      line-height: 1.05;
+      font-family: var(--font-num); font-size: 32px; font-weight: 900;
+      color: #B45309; line-height: 1.05;
     }
-
     .sc-adj { display: flex; flex-direction: column; gap: 3px; }
-    .sc-adj button {
-      font-family: var(--font-main);
-      font-size: 13px; font-weight: 900; padding: 2px 6px; border-radius: 7px;
-      border: none; cursor: pointer;
+    .sc-plus, .sc-minus {
+      font-family: var(--font-num); font-size: 12px; font-weight: 900;
+      padding: 2px 6px; border-radius: 7px; border: none; cursor: pointer;
     }
     .sc-plus { background: #D1FAE5; color: #065F46; }
-    .sc-minus { background: #FFE4E6; color: #9F1239; }
-
-    /* 浮動加減分動畫 */
+    .sc-minus { background: #FFE4E6; color: #BE123C; }
     .float-delta {
-      position: absolute;
-      left: 50%;
-      top: 4px;
-      transform: translateX(-50%);
-      font-size: 36px;
-      font-weight: 900;
-      pointer-events: none;
-      z-index: 200;
-      text-shadow: 0 3px 0 #FFFFFF, 0 -2px 0 #FFFFFF, 2px 0 0 #FFFFFF, -2px 0 0 #FFFFFF;
+      position: absolute; right: 12px; top: -8px;
+      font-family: var(--font-num); font-size: 32px; font-weight: 900;
+      pointer-events: none; z-index: 30;
       animation: floatUp 1.4s ease-out forwards;
+      text-shadow: 0 2px 6px rgba(255,255,255,0.95);
     }
     .float-delta.pos { color: #059669; }
     .float-delta.neg { color: #E11D48; }
     @keyframes floatUp {
-      0% { opacity: 1; transform: translate(-50%, 6px) scale(0.9); }
-      25% { opacity: 1; transform: translate(-50%, -14px) scale(1.18); }
-      100% { opacity: 0; transform: translate(-50%, -56px) scale(1); }
+      0% { opacity: 1; transform: translateY(0) scale(1); }
+      100% { opacity: 0; transform: translateY(-48px) scale(1.25); }
     }
 
-    /* =========================================================================
-       5. 主內容容器與各視圖
-       ========================================================================= */
-    #main-content {
-      flex: 1;
-      min-height: 0;
-      position: relative;
-      padding: 14px 16px;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-    }
-    .view {
-      width: 100%;
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-      min-height: 0;
-    }
+    /* 主內容區 */
+    #main-content { flex: 1; min-height: 0; padding: 14px 18px; display: flex; flex-direction: column; overflow: hidden; }
+    .view-pane { flex: 1; min-height: 0; display: flex; flex-direction: column; }
 
-    /* =========================================================================
-       6. 首頁雙欄大字排版（無流水號、無小灰字）
-       ========================================================================= */
+    /* 首頁 */
     .home-grid {
-      display: grid;
-      grid-template-columns: 44% 56%;
-      gap: 18px;
-      height: 100%;
+      flex: 1; display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 22px; min-height: 0;
     }
-    .home-card {
-      border-radius: 26px;
-      padding: 26px 28px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      border: 4px solid #FDE68A;
-      background: linear-gradient(165deg, #FFFBEB 0%, #FFF7ED 100%);
-      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.08);
+    .home-hero {
+      background: linear-gradient(145deg, #FFFBEB 0%, #FEF3C7 55%, #FFE4E6 100%);
+      border: 4px solid #F59E0B; border-radius: 26px; padding: 30px 34px;
+      display: flex; flex-direction: column; justify-content: space-between;
     }
-    .home-card-right {
-      border-color: #E9D5FF;
-      background: rgba(255, 255, 255, 0.94);
+    .home-right {
+      background: #FFFFFF; border: 4px solid #CBD5E1; border-radius: 26px; padding: 24px 26px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
     }
-    .home-title {
-      font-size: 64px;
-      font-weight: 900;
-      line-height: 1.2;
-      color: #0F172A;
-      letter-spacing: 2px;
-      margin-top: 8px;
-    }
-    .host-banner {
-      padding: 18px 22px;
-      border-radius: 20px;
-      background: linear-gradient(135deg, #FFF1F2, #FCE7F3);
-      border: 3px solid #F9A8D4;
-      font-size: 28px;
-      font-weight: 900;
-      color: #9D174D;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .home-settings {
-      background: #FFFFFF;
-      border: 3px solid #E9D5FF;
-      border-radius: 22px;
-      padding: 18px 22px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-    .set-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      font-size: 28px;
-      font-weight: 900;
-    }
-    .seg-group { display: flex; gap: 10px; }
-    .seg-btn {
-      font-family: var(--font-main);
-      font-size: 26px; font-weight: 900; padding: 8px 18px;
-      border-radius: 14px; border: 3px solid #CBD5E1;
-      background: #FFFFFF; color: #1E293B; cursor: pointer;
-    }
-    .seg-btn.active-gold { background: #FBBF24; border-color: #B45309; color: #1E293B; }
-    .seg-btn.active-blue { background: #0284C7; border-color: #075985; color: #FFFFFF; }
-
-    .team-grid-home {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      margin-top: 10px;
-    }
+    .home-teams-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
     .home-team-pill {
-      border-radius: 18px;
-      border: 3px solid #CBD5E1;
-      padding: 12px 14px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
+      display: flex; align-items: center; gap: 12px; padding: 10px 14px;
+      border-radius: 18px; border: 3px solid #CBD5E1;
     }
-    .home-team-pill.host {
-      border-style: dashed;
-      background: #F8FAFC;
-      opacity: 0.78;
+    .home-team-pill.host { background: #F1F5F9; border-style: dashed; border-color: #94A3B8; }
+    .seg-row { display: flex; gap: 8px; }
+    .seg-btn {
+      flex: 1; padding: 10px 8px; border-radius: 14px; border: 3px solid #CBD5E1;
+      background: #F8FAFC; font-family: var(--font-main); font-size: 22px; font-weight: 900;
+      cursor: pointer; color: #334155;
     }
-    .mode-grid-home {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      margin: 14px 0;
-    }
-    .mode-card {
-      border-radius: 20px;
-      padding: 16px 14px;
-      text-align: center;
-      border: 3px solid #CBD5E1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-    }
+    .seg-btn.active-gold { background: #FEF08A; border-color: #D97706; color: #78350F; }
+    .seg-btn.active-blue { background: #DBEAFE; border-color: #0284C7; color: #075985; }
 
-    /* =========================================================================
-       7. 教室超大字 76% / 24% 雙欄作答區（第一賽制、第二賽制、除錯）
-       ========================================================================= */
-    .play-split {
-      display: grid;
-      grid-template-columns: 76% 24%;
-      gap: 14px;
-      height: 100%;
-      min-height: 0;
+    /* 第一賽制大廳 */
+    .lobby-head {
+      display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px;
     }
-    .left-col {
-      background: #FFFFFF;
-      border-radius: 24px;
-      border: 4px solid #E2E8F0;
-      padding: 16px 22px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      min-height: 0;
-      overflow: hidden;
-    }
-    .right-col {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      min-height: 0;
-    }
-    .side-box {
-      background: #FFFFFF;
-      border-radius: 20px;
-      border: 3px solid #E2E8F0;
-      padding: 8px 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .q-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-shrink: 0;
-    }
-    .q-badge {
-      font-size: 24px;
-      font-weight: 900;
-      padding: 5px 16px;
-      border-radius: 999px;
-      background: #EFF6FF;
-      color: #0369A1;
-      border: 2px solid #93C5FD;
-    }
-
-    .q-stem {
-      font-weight: 900;
-      color: #0F172A;
-      line-height: 1.25;
-      padding: 12px 18px;
-      border-radius: 18px;
-      background: #FFFBEB;
-      border: 3px solid #FDE68A;
-      flex-shrink: 0;
-    }
-    .q-stem.sz-xl { font-size: 62px; }
-    .q-stem.sz-lg { font-size: 54px; }
-    .q-stem.sz-md { font-size: 46px; }
-    .q-stem.sz-sm { font-size: 40px; }
-
-    .opts-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 12px;
-      flex: 1;
-      min-height: 0;
-      align-content: center;
-    }
-    .opts-grid.two-col {
-      grid-template-columns: 1fr 1fr;
-    }
-    .opt-card {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      padding: 12px 18px;
-      border-radius: 18px;
-      border: 3px solid #CBD5E1;
-      background: #F8FAFC;
-      font-weight: 900;
-      color: #0F172A;
-      line-height: 1.2;
-      transition: all 0.2s ease;
-    }
-    .opt-card.sz-lg { font-size: 52px; }
-    .opt-card.sz-md { font-size: 45px; }
-    .opt-card.sz-sm { font-size: 38px; }
-    .opt-card.correct {
-      background: linear-gradient(135deg, #ECFDF5, #D1FAE5);
-      border-color: #059669;
-      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.3);
-    }
-    .opt-letter {
-      width: 62px;
-      height: 62px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #FDE047, #F59E0B);
-      border: 3px solid #B45309;
-      color: #0F172A;
-      font-size: 36px;
-      font-weight: 900;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    /* 緊湊倒數計時器（僅保留 -5秒 / +5秒） */
-    .timer-display {
-      font-family: var(--font-num);
-      font-size: 46px;
-      font-weight: 900;
-      text-align: center;
-      color: #0F172A;
-      background: #F8FAFC;
-      border: 3px solid #CBD5E1;
-      border-radius: 14px;
-      padding: 2px 0;
-      line-height: 1.08;
-    }
-    .timer-display.warn {
-      background: #FFF1F2;
-      border-color: #E11D48;
-      color: #BE123C;
-      animation: redPulseFast 0.45s infinite alternate;
-    }
-    .timer-row {
-      display: flex;
-      gap: 6px;
-      justify-content: center;
-    }
-    .timer-row .btn {
-      flex: 1;
-      padding: 5px 4px;
-      font-size: 18px;
-    }
-
-    /* 右側 5 組作答／下注控台（精準高度分配，5 組完整顯示不裁切） */
-    .team-ctrl-list {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-      flex: 1;
-      min-height: 0;
-      justify-content: space-between;
-    }
-    .tc-row {
-      border-radius: 13px;
-      border: 2px solid #CBD5E1;
-      padding: 5px 8px;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-    .tc-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 19px;
-      font-weight: 900;
-      line-height: 1.1;
-    }
-    .tc-opts {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 5px;
-    }
-    .tc-opt-btn {
-      font-family: var(--font-main);
-      font-size: 19px;
-      font-weight: 900;
-      padding: 3px 0;
-      border-radius: 8px;
-      border: 2px solid #CBD5E1;
-      background: #FFFFFF;
-      color: #334155;
-      cursor: pointer;
-    }
-    .tc-opt-btn.picked {
-      background: #0284C7;
-      border-color: #0369A1;
-      color: #FFFFFF;
-    }
-    .tc-opt-btn.right {
-      background: #059669;
-      border-color: #065F46;
-      color: #FFFFFF;
-    }
-    .tc-opt-btn.wrong {
-      background: #E11D48;
-      border-color: #9F1239;
-      color: #FFFFFF;
-    }
-
-    /* =========================================================================
-       8. 第一賽制：難度拍賣選題大廳
-       ========================================================================= */
-    .r1-lobby-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-      flex: 1;
-      min-height: 0;
-      margin-top: 12px;
+    .tier-grid {
+      flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; min-height: 0;
     }
     .tier-card {
-      border-radius: 26px;
-      border: 4px solid #CBD5E1;
-      padding: 24px 20px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
-      text-align: center;
-      cursor: pointer;
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      border-radius: 26px; border: 5px solid #CBD5E1; padding: 28px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
+      cursor: pointer; transition: transform 0.16s ease, box-shadow 0.16s ease;
+      box-shadow: 0 10px 0 rgba(15, 23, 42, 0.1);
     }
-    .tier-card:hover:not(.sold-out) {
-      transform: translateY(-6px);
-      box-shadow: 0 14px 30px rgba(15, 23, 42, 0.14);
+    .tier-card:hover:not(.sold-out) { transform: translateY(-6px); box-shadow: 0 16px 26px rgba(15, 23, 42, 0.14); }
+    .tier-card.sold-out { opacity: 0.48; cursor: not-allowed; filter: grayscale(0.6); }
+    .tier-stars { font-size: 62px; color: #F59E0B; line-height: 1; }
+    .tier-name { font-size: 46px; font-weight: 900; color: #0F172A; }
+    .tier-prize { font-family: var(--font-num); font-size: 54px; font-weight: 900; color: #B45309; }
+    .tier-left {
+      font-size: 26px; font-weight: 900; padding: 8px 22px;
+      border-radius: 999px; background: rgba(255,255,255,0.85); color: #334155;
     }
-    .tier-card.sold-out { opacity: 0.45; cursor: not-allowed; }
-    .tier-stars { font-size: 56px; }
-    .tier-name { font-size: 46px; font-weight: 900; }
-    .tier-prize { font-size: 52px; font-weight: 900; color: #B45309; }
-    .tier-left { font-size: 28px; font-weight: 900; padding: 6px 18px; border-radius: 999px; background: rgba(255,255,255,0.85); }
 
-    /* =========================================================================
-       9. 第二賽制：12 格超大字問號寶箱（文字佔單格約 90%）
-       ========================================================================= */
+    /* 第二賽制 12 格寶箱大廳 */
     .r2-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      grid-template-rows: repeat(3, 1fr);
-      gap: 14px;
-      flex: 1;
-      min-height: 0;
-      margin-top: 10px;
+      flex: 1; display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(3, 1fr);
+      gap: 14px; min-height: 0;
     }
     .r2-box {
-      border-radius: 22px;
-      border: 5px solid #B45309;
-      background: linear-gradient(155deg, #FDE047 0%, #F59E0B 100%);
-      box-shadow: 0 7px 0 #92400E;
-      padding: 8px 10px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
-      cursor: pointer;
-      transition: transform 0.14s ease, filter 0.14s ease;
-      position: relative;
-      overflow: hidden;
+      position: relative; border-radius: 22px; border: 4px solid #A855F7;
+      background: linear-gradient(145deg, #FAF5FF 0%, #EDE9FE 100%);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+      cursor: pointer; transition: transform 0.14s ease, box-shadow 0.14s ease;
+      box-shadow: 0 6px 0 #7C3AED; padding: 10px;
     }
-    .r2-box:hover:not(.done) { transform: translateY(-4px) scale(1.02); filter: brightness(1.05); }
-    .r2-box.done {
-      background: #E2E8F0;
-      border-color: #94A3B8;
-      box-shadow: 0 4px 0 #64748B;
-      opacity: 0.58;
-      cursor: default;
+    .r2-box:hover:not(.done) { transform: translateY(-4px); background: linear-gradient(145deg, #FEF9C3, #FDE68A); border-color: #D97706; box-shadow: 0 8px 0 #B45309; }
+    .r2-box.done { opacity: 0.45; cursor: not-allowed; background: #F1F5F9; border-color: #CBD5E1; box-shadow: none; }
+    .r2-num {
+      position: absolute; top: 8px; left: 12px;
+      font-family: var(--font-num); font-size: 26px; font-weight: 900; color: #7C3AED;
     }
-    .r2-num { font-size: 44px; font-weight: 900; color: #78350F; line-height: 1; }
-    .r2-kw { font-weight: 900; color: #000000; text-align: center; line-height: 1.08; word-break: keep-all; }
-    .r2-kw.k-lg { font-size: 48px; }
+    .r2-kw { font-weight: 900; color: #0F172A; text-align: center; line-height: 1.15; }
+    .r2-kw.k-lg { font-size: 46px; }
     .r2-kw.k-md { font-size: 42px; }
     .r2-kw.k-sm { font-size: 36px; }
-    .r2-hint { font-size: 28px; font-weight: 900; color: #7C2D12; line-height: 1; }
+    .r2-hint { font-size: 20px; font-weight: 900; color: #6D28D9; }
 
-    /* =========================================================================
-       10. 機會與命運 & 銀行 彈出層（切齊在 132px 總分欄下方，不模糊上方總分）
-       ========================================================================= */
-    .sub-modal-backdrop {
-      position: absolute;
-      left: 0;
-      right: 0;
-      top: 132px;
-      bottom: 0;
-      background: rgba(15, 23, 42, 0.56);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      z-index: 400;
-      padding: 12px 24px;
+    /* 76% / 24% 教室超大字作答區（第一賽制、第二賽制、除錯搶答共用） */
+    .play-split {
+      flex: 1; display: grid; grid-template-columns: 76% 24%; gap: 14px; min-height: 0;
     }
+    .play-left {
+      display: flex; flex-direction: column; gap: 12px; min-height: 0;
+      background: #FFFFFF; border: 3px solid #E2E8F0; border-radius: 22px; padding: 14px 18px;
+    }
+    .play-top-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-shrink: 0;
+    }
+    .pill-tag {
+      padding: 6px 16px; border-radius: 999px; font-size: 22px; font-weight: 900;
+      background: #EFF6FF; color: #1D4ED8; border: 2px solid #93C5FD;
+    }
+    .pill-tag.gold { background: #FEF3C7; color: #B45309; border-color: #F59E0B; }
 
-    .cf-box {
-      width: 100%;
-      max-width: 1520px;
-      height: 100%;
-      max-height: 738px;
-      background: linear-gradient(160deg, #FFFDF9 0%, #FFF1F2 100%);
-      border: 5px solid #F472B6;
-      border-radius: 28px;
-      padding: 16px 24px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.35);
-      overflow: hidden;
-    }
-    .cf-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
+    .q-stem {
+      background: #FFFBEB; border: 3px solid #FDE68A; border-radius: 18px;
+      padding: 16px 22px; font-weight: 900; color: #0F172A; line-height: 1.38;
       flex-shrink: 0;
     }
-    .cf-title { font-size: 38px; font-weight: 900; color: #0F172A; }
-    .cf-queue {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      background: #FFFFFF;
-      border: 2px solid #E2E8F0;
-      border-radius: 16px;
-      padding: 7px 14px;
+    .q-stem.sz-xl { font-size: 56px; }
+    .q-stem.sz-lg { font-size: 48px; }
+    .q-stem.sz-md { font-size: 42px; }
+    .q-stem.sz-sm { font-size: 36px; }
+
+    .opts-grid {
+      flex: 1; display: grid; grid-template-columns: 1fr; gap: 10px; min-height: 0;
+      align-content: stretch;
+    }
+    .opts-grid.two-col { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .opt-card {
+      display: flex; align-items: center; gap: 16px;
+      padding: 10px 18px; border-radius: 16px;
+      background: #F8FAFC; border: 3px solid #CBD5E1;
+      font-weight: 900; color: #0F172A; line-height: 1.28;
+    }
+    .opt-card.sz-lg { font-size: 46px; }
+    .opt-card.sz-md { font-size: 38px; }
+    .opt-card.sz-sm { font-size: 32px; }
+    .opt-card.correct {
+      background: #ECFDF5; border-color: #10B981; color: #065F46;
+      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.25);
+    }
+    .opt-letter {
+      width: 56px; height: 56px; flex-shrink: 0; border-radius: 50%;
+      background: #FEF08A; border: 3px solid #D97706; color: #78350F;
+      font-family: var(--font-num); font-size: 32px; font-weight: 900;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .opt-card.correct .opt-letter { background: #10B981; border-color: #047857; color: #FFFFFF; }
+
+    /* 第二賽制下注前：關鍵字大標＋雙 # 提示標籤 */
+    #r2-kw-stage {
+      flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px;
+      background: linear-gradient(145deg, #FFFBEB 0%, #FEF3C7 100%);
+      border: 4px solid #F59E0B; border-radius: 22px; padding: 24px;
+    }
+    #r2-kw-big { font-size: 112px; font-weight: 900; color: #0F172A; line-height: 1.08; text-align: center; }
+
+    /* 右側控制欄 */
+    .play-right {
+      display: flex; flex-direction: column; gap: 8px; min-height: 0;
+      background: #FFFFFF; border: 3px solid #E2E8F0; border-radius: 22px; padding: 10px 12px;
+    }
+    .timer-box {
+      display: flex; flex-direction: column; gap: 6px;
+      padding: 8px; border-radius: 16px; background: #F8FAFC; border: 2px solid #CBD5E1;
       flex-shrink: 0;
-      flex-wrap: wrap;
     }
-    .cf-q-pill {
-      font-size: 24px;
-      font-weight: 900;
-      padding: 5px 14px;
-      border-radius: 12px;
-      border: 2px solid #CBD5E1;
-      background: #F8FAFC;
-      color: #334155;
+    .timer-num {
+      font-family: var(--font-num); font-size: 52px; font-weight: 900;
+      text-align: center; line-height: 1; color: #0F172A;
+      background: #FFFFFF; border-radius: 12px; padding: 6px 0; border: 2px solid #E2E8F0;
     }
-    .cf-q-pill.curr {
-      background: linear-gradient(135deg, #F43F5E, #DB2777);
-      color: #FFFFFF;
-      border-color: #9D174D;
-      transform: scale(1.06);
+    .timer-num.warn { background: #E11D48; color: #FFFFFF; border-color: #9F1239; animation: pulseUrgent 0.6s infinite; }
+    .timer-ctrls { display: grid; grid-template-columns: 1fr 1.3fr 1fr; gap: 6px; }
+    .timer-ctrls button { padding: 6px 4px; font-size: 16px; border-radius: 10px; }
+
+    .tc-list { flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 6px; min-height: 0; }
+    .tc-row {
+      padding: 6px 8px; border-radius: 12px; border: 2px solid #CBD5E1;
+      display: flex; flex-direction: column; gap: 4px;
     }
-    .cf-q-pill.done {
-      background: #ECFDF5;
-      color: #059669;
-      border-color: #6EE7B7;
-      text-decoration: line-through;
-      opacity: 0.72;
+    .tc-head { display: flex; align-items: center; justify-content: space-between; font-size: 17px; font-weight: 900; }
+    .tc-opts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+    .tc-opt-btn {
+      padding: 4px 0; border-radius: 8px; border: 2px solid #CBD5E1;
+      background: #FFFFFF; font-family: var(--font-num); font-size: 17px; font-weight: 900;
+      cursor: pointer; color: #334155;
+    }
+    .tc-opt-btn.picked { background: #38BDF8; border-color: #0284C7; color: #FFFFFF; }
+    .tc-opt-btn.right { background: #10B981; border-color: #047857; color: #FFFFFF; }
+    .tc-opt-btn.wrong { background: #E11D48; border-color: #9F1239; color: #FFFFFF; }
+
+    /* 頒獎台 */
+    #podium-stage {
+      flex: 1; display: flex; align-items: flex-end; justify-content: center; gap: 36px; padding-bottom: 16px;
+    }
+    .podium-col { display: flex; flex-direction: column; align-items: center; gap: 8px; width: 290px; }
+    .podium-block {
+      width: 100%; border-radius: 22px 22px 0 0; color: #FFFFFF; font-weight: 900;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.22);
     }
 
-    .cf-decks {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 22px;
-      flex: 1;
-      min-height: 0;
+    /* 通用 Modal */
+    .modal-backdrop {
+      position: absolute; inset: 0; z-index: 500;
+      background: rgba(15, 23, 42, 0.62); backdrop-filter: blur(4px);
+      display: flex; align-items: center; justify-content: center; padding: 24px;
     }
-    .cf-deck-btn {
-      border-radius: 26px;
-      border: 5px solid #FFFFFF;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 14px;
-      cursor: pointer;
-      color: #FFFFFF;
-      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.2);
-      transition: transform 0.16s ease, filter 0.16s ease;
-    }
-    .cf-deck-btn:hover { transform: translateY(-6px) scale(1.015); filter: brightness(1.06); }
-    .cf-deck-chance { background: linear-gradient(145deg, #34D399, #059669); }
-    .cf-deck-fate { background: linear-gradient(145deg, #A855F7, #DB2777); }
-    .cf-deck-icon { font-size: 108px; line-height: 1; }
-    .cf-deck-label { font-size: 62px; font-weight: 900; letter-spacing: 3px; }
-
-    .cf-result-card {
-      flex: 1;
-      min-height: 0;
-      background: #FFFFFF;
-      border: 5px solid #F59E0B;
-      border-radius: 26px;
-      padding: 16px 26px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      text-align: center;
+    .modal-card {
+      background: #FFFFFF; border-radius: 28px; border: 5px solid #F59E0B;
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.35);
+      width: 100%; max-width: 1320px; max-height: 820px;
+      padding: 26px 32px; display: flex; flex-direction: column; gap: 16px;
       overflow-y: auto;
     }
-    .cf-badges { display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; }
-    .cf-pill-badge {
-      font-size: 24px; font-weight: 900; padding: 5px 16px; border-radius: 999px;
+
+    /* 機會與命運視窗 */
+    #cf-queue { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .cf-q-pill {
+      padding: 6px 16px; border-radius: 999px; font-size: 21px; font-weight: 900;
+      background: #F1F5F9; border: 2px solid #CBD5E1; color: #475569;
     }
-    .cf-res-title-row {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      font-size: 46px;
-      font-weight: 900;
-      color: #0F172A;
-      line-height: 1.15;
+    .cf-q-pill.curr { background: #EC4899; border-color: #BE123C; color: #FFFFFF; transform: scale(1.06); }
+    .cf-q-pill.done { opacity: 0.45; text-decoration: line-through; }
+    #cf-decks { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; flex: 1; min-height: 410px; }
+    .cf-deck-btn {
+      border-radius: 26px; border: 5px solid #FFFFFF; cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+      color: #FFFFFF; font-family: var(--font-main); font-size: 56px; font-weight: 900;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
     }
-    .cf-res-desc {
-      font-size: 32px;
-      font-weight: 900;
-      color: #1E293B;
-      max-width: 1260px;
-      line-height: 1.35;
+    .cf-deck-btn.chance { background: linear-gradient(145deg, #34D399, #059669); box-shadow: 0 12px 0 #065F46; }
+    .cf-deck-btn.fate { background: linear-gradient(145deg, #A855F7, #DB2777); box-shadow: 0 12px 0 #831843; }
+    .cf-deck-btn:hover { transform: translateY(-6px); }
+    .cf-pill-badge { padding: 5px 14px; border-radius: 999px; font-size: 20px; font-weight: 900; }
+    #cf-result {
+      flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+      background: #FFFBEB; border: 4px solid #FDE68A; border-radius: 22px; padding: 20px 26px; text-align: center;
     }
-    .cf-res-actions {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 14px;
-      flex-wrap: wrap;
-      width: 100%;
+    .cf-title-row { display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; }
+    #cf-res-actions {
+      display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 12px; width: 100%;
     }
 
-    /* =========================================================================
-       11. 互動小遊戲專用元件（大骰子、圈圈叉叉、盲測 30 秒、搶筆、終極密碼）
-       ========================================================================= */
-    .dice-stage {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 36px;
-      width: 100%;
-    }
+    /* 大骰子對決 */
+    .dice-stage { display: flex; align-items: center; justify-content: center; gap: 28px; width: 100%; }
     .dice-card {
-      width: 300px;
-      padding: 16px 20px;
-      border-radius: 22px;
-      border: 4px solid #CBD5E1;
-      background: #F8FAFC;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
+      width: 280px; padding: 18px; border-radius: 22px; background: #FFFFFF;
+      border: 4px solid #CBD5E1; display: flex; flex-direction: column; align-items: center; gap: 6px;
     }
-    .dice-card.win {
-      background: linear-gradient(135deg, #ECFDF5, #D1FAE5);
-      border-color: #059669;
-      box-shadow: 0 0 0 5px rgba(16, 185, 129, 0.35);
-    }
-    .dice-face { font-size: 126px; line-height: 1; }
+    .dice-card.win { background: #ECFDF5; border-color: #10B981; box-shadow: 0 0 0 5px rgba(16, 185, 129, 0.28); }
+    .dice-face { font-size: 132px; line-height: 1; }
 
-    /* 圈圈叉叉 3×3 棋盤 */
-    .ttt-stage {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 32px;
-      width: 100%;
-    }
+    /* 圈圈叉叉 3x3 棋盤 */
+    .ttt-stage { display: flex; align-items: center; justify-content: center; gap: 32px; width: 100%; }
     .ttt-board {
-      display: grid;
-      grid-template-columns: repeat(3, 94px);
-      grid-template-rows: repeat(3, 94px);
-      gap: 10px;
-      padding: 12px;
-      border-radius: 22px;
-      background: #FEF3C7;
-      border: 4px solid #F59E0B;
-      box-shadow: 0 8px 0 #B45309;
+      display: grid; grid-template-columns: repeat(3, 94px); grid-template-rows: repeat(3, 94px);
+      gap: 10px; padding: 12px; border-radius: 22px;
+      background: #FEF3C7; border: 4px solid #F59E0B; box-shadow: 0 8px 0 #B45309;
     }
     .ttt-cell {
-      width: 94px;
-      height: 94px;
-      border-radius: 16px;
-      border: 3px solid #CBD5E1;
-      background: #FFFFFF;
-      font-family: var(--font-num);
-      font-size: 56px;
-      font-weight: 900;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: transform 0.12s ease, background 0.15s ease;
+      width: 94px; height: 94px; border-radius: 16px; border: 3px solid #CBD5E1;
+      background: #FFFFFF; font-family: var(--font-num); font-size: 54px; font-weight: 900;
+      display: flex; align-items: center; justify-content: center; cursor: pointer;
     }
-    .ttt-cell:hover:not(:disabled) { background: #FFFBEB; border-color: #F59E0B; transform: scale(1.04); }
-    .ttt-cell:disabled { cursor: default; }
     .ttt-cell.empty-num { font-size: 32px; color: #CBD5E1; }
     .ttt-cell.mark-o { color: #E11D48; background: #FFF1F2; border-color: #FDA4AF; }
     .ttt-cell.mark-x { color: #0284C7; background: #EFF6FF; border-color: #93C5FD; }
-    .ttt-cell.win-cell {
-      background: linear-gradient(135deg, #FEF08A, #86EFAC) !important;
-      border-color: #059669 !important;
-      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.45);
-    }
+    .ttt-cell.win-cell { background: #D1FAE5; border-color: #10B981; box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.35); }
 
-    /* 盲測 30 秒大挑戰 */
-    .b30-wrap { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 12px; }
-    .b30-top { display: flex; align-items: center; justify-content: center; gap: 16px; flex-wrap: wrap; width: 100%; }
+    /* 盲測 30 秒 */
+    .b30-wrap { display: flex; flex-direction: column; align-items: center; gap: 14px; width: 100%; }
+    .b30-top { display: flex; align-items: center; justify-content: center; gap: 16px; flex-wrap: wrap; }
     .b30-clock {
-      min-width: 340px; padding: 10px 26px; border-radius: 20px;
-      background: #0F172A; color: #FDE047; border: 4px solid #F59E0B;
-      font-family: var(--font-num); font-size: 40px; font-weight: 900;
-      text-align: center; box-shadow: 0 6px 0 #78350F;
+      padding: 10px 28px; border-radius: 18px; background: #0F172A; color: #38BDF8;
+      font-family: var(--font-num); font-size: 38px; font-weight: 900; border: 3px solid #334155;
     }
-    .b30-clock.blind {
-      background: linear-gradient(135deg, #312E81, #581C87);
-      color: #F5D0FE; border-color: #C084FC; font-size: 30px; box-shadow: 0 6px 0 #3B0764;
-    }
+    .b30-clock.blind { background: #7C3AED; color: #FEF08A; border-color: #5B21B6; }
     .b30-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; width: 100%; }
     .b30-team-btn {
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      gap: 4px; padding: 12px 8px; border-radius: 18px; border: 3px solid #CBD5E1;
-      background: #FFFFFF; cursor: pointer;
+      padding: 12px 8px; border-radius: 16px; border: 3px solid #CBD5E1;
+      display: flex; flex-direction: column; align-items: center; gap: 4px;
+      cursor: pointer; font-family: var(--font-main);
     }
-    .b30-team-btn.locked { background: #F1F5F9 !important; border-color: #64748B !important; }
-    .b30-team-btn.winner {
-      background: linear-gradient(135deg, #FEF08A, #86EFAC) !important;
-      border-color: #059669 !important; box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.45);
-    }
-
-    /* =========================================================================
-       12. 全螢幕彈窗（放大詳解、時間到、檢查點）
-       ========================================================================= */
-    .full-modal-backdrop {
-      position: absolute;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.68);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      z-index: 700;
-      padding: 16px;
-    }
-    .explain-box {
-      width: 1556px;
-      height: 868px;
-      background: #FFFDF7;
-      border: 6px solid #10B981;
-      border-radius: 28px;
-      padding: 24px 34px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 16px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
-    }
-    .explain-ans {
-      font-size: 46px;
-      font-weight: 900;
-      color: #047857;
-      background: #ECFDF5;
-      border: 3px solid #6EE7B7;
-      border-radius: 20px;
-      padding: 14px 24px;
-    }
-    .explain-body {
-      flex: 1;
-      overflow-y: auto;
-      font-size: 44px;
-      font-weight: 900;
-      line-height: 1.45;
-      color: #0F172A;
-      background: #FFFFFF;
-      border: 3px solid #E2E8F0;
-      border-radius: 22px;
-      padding: 22px 28px;
-    }
-
-    /* 頒獎台 */
-    .podium-wrap {
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-      gap: 28px;
-      flex: 1;
-      padding-bottom: 20px;
-    }
-    .podium-col {
-      width: 280px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
-    }
-    .podium-block {
-      width: 100%;
-      border-radius: 22px 22px 0 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      color: #FFF;
-      font-weight: 900;
-      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.2);
-    }
-
-    /* Toast 提示 */
-    #toast-box {
-      position: absolute;
-      bottom: 24px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: rgba(15, 23, 42, 0.94);
-      color: #FEF08A;
-      border: 3px solid #F59E0B;
-      padding: 14px 32px;
-      border-radius: 999px;
-      font-size: 30px;
-      font-weight: 900;
-      z-index: 999;
-      pointer-events: none;
-      opacity: 0;
-      transition: opacity 0.25s ease;
-    }
-    #toast-box.show { opacity: 1; }
+    .b30-team-btn.locked { opacity: 0.72; }
+    .b30-team-btn.winner { background: #D1FAE5 !important; border-color: #10B981 !important; box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.3); }
   </style>
 </head>
 <body>
+  <div id="red-alert-overlay"></div>
+  <div id="toast-box"></div>
+
   <div id="viewport">
     <div id="stage">
-      <!-- 倒數紅色警戒光框 -->
-      <div id="red-alert-overlay"></div>
-
-      <!-- 1. 頂部導覽列 -->
+      <!-- 頂部導覽列 -->
       <header id="topbar">
         <div class="brand">
-          <div class="brand-icon">?</div>
+          <span class="brand-icon">?</span>
           <span>教育倫理學挑戰賽</span>
         </div>
 
@@ -1118,47 +494,72 @@
           <button id="nav-podium" class="nav-btn" onclick="switchView('podium')">🏆 頒獎台</button>
         </nav>
 
-        <div class="top-actions">
-          <div id="game-clock" class="clock-pill" title="遊戲已進行時間（點擊可暫停／繼續）" onclick="toggleGameClock()">⏱️ 00:00</div>
-          <button class="btn btn-gold" style="padding:7px 12px; font-size:19px;" onclick="openBank()">🏦 銀行</button>
-          <button class="btn btn-mint" style="padding:7px 12px; font-size:19px;" onclick="openCF()">🃏 機會命運</button>
-          <div class="vol-pill" title="調整背景音樂與音效音量">
-            <span id="bgm-toggle" style="cursor:pointer;" onclick="toggleBGM()">🎵</span>
-            <input id="vol-slider" type="range" min="0" max="1" step="0.05" value="0.5" oninput="setVolume(this.value)" />
+        <div class="tools-group">
+          <button id="game-clock" onclick="toggleGameClock()" title="點擊暫停或繼續遊戲總計時">⏱️ 00:00</button>
+          <button class="btn btn-gold tool-btn" onclick="openBank()">🏦 銀行</button>
+          <button class="btn btn-mint tool-btn" onclick="openCF()">🃏 機會命運</button>
+          <div class="audio-pill">
+            <button id="bgm-toggle" onclick="toggleBGM()" title="開關背景音樂">🎵</button>
+            <input type="range" min="0" max="1" step="0.05" value="0.65" oninput="setVolume(this.value)" />
           </div>
-          <button id="fs-btn" class="btn btn-ghost" style="padding:7px 11px; font-size:19px;" onclick="toggleFullscreen()">🖥️ 全螢幕</button>
+          <button id="fs-btn" class="btn btn-ghost tool-btn" onclick="toggleFullscreen()">🖥️ 全螢幕</button>
         </div>
       </header>
 
-      <!-- 2. 常駐 5 組計分欄 -->
+      <!-- 常駐 5 組計分欄 -->
       <section id="scoreboard" class="hidden"></section>
 
-      <!-- 3. 主內容舞台 -->
+      <!-- 主內容區 -->
       <main id="main-content">
-        <!-- ==================== 首頁視圖 ==================== -->
-        <section id="view-home" class="view">
+        <!-- 1. 首頁 -->
+        <section id="view-home" class="view-pane">
           <div class="home-grid">
-            <div class="home-card">
+            <div class="home-hero">
               <div>
-                <h1 class="home-title">考古題拍賣會 ×<br />隱藏分數大挑戰</h1>
+                <div style="display:inline-block; padding:6px 18px; border-radius:999px; background:#FFFFFF; border:3px solid #F59E0B; font-size:22px; font-weight:900; color:#B45309; margin-bottom:14px;">
+                  🎓 115 教育哲學・倫理學專題複習（第3組主持）
+                </div>
+                <h1 style="font-size:66px; font-weight:900; line-height:1.15; color:#0F172A; margin-bottom:14px;">
+                  考古題拍賣會<br />× 隱藏分數大挑戰
+                </h1>
+                <p style="font-size:26px; font-weight:800; color:#475569; line-height:1.5;">
+                  收錄 99～115 年流水號 14 完整 32 題歷屆考古題！結合難度拍賣、關鍵字下注、機會命運翻盤小遊戲與倫理學中央銀行。
+                </p>
               </div>
 
-              <div class="host-banner">
-                <span>⭐</span>
-                <span>第3組為主持群，本次由第1、2、4、5、6組參賽！</span>
+              <div id="resume-bar" class="hidden" style="background:#FFFFFF; border:3px solid #38BDF8; border-radius:18px; padding:12px 18px; display:flex; align-items:center; justify-content:space-between; gap:12px;">
+                <div>
+                  <div style="font-size:20px; font-weight:900; color:#0369A1;">💾 偵測到上次比賽進度</div>
+                  <div id="resume-info" style="font-size:18px; font-weight:800; color:#475569;"></div>
+                </div>
+                <button class="btn btn-ghost" style="font-size:18px; padding:8px 14px;" onclick="resetAllProgress()">🔄 重置進度</button>
               </div>
 
-              <div class="home-settings">
-                <div class="set-row">
-                  <span>🪙 每組起始資金</span>
-                  <div class="seg-group">
+              <div style="display:flex; gap:14px;">
+                <button class="btn btn-pink" style="flex:1; padding:18px 26px; font-size:34px; border-radius:20px;" onclick="startNewGame()">🚀 開始第一賽制！</button>
+                <button class="btn btn-purple" style="padding:18px 24px; font-size:28px; border-radius:20px;" onclick="startGameClock(); switchView('r2')">🎁 直奔第二賽制</button>
+              </div>
+            </div>
+
+            <div class="home-right">
+              <div style="display:flex; align-items:center; justify-content:space-between;">
+                <div style="font-size:28px; font-weight:900;">🐾 本次參賽組別（共 5 組）</div>
+                <span id="home-start-badge" class="pill-tag gold" style="font-size:20px;">起始資金 $1,000</span>
+              </div>
+
+              <div id="home-teams" class="home-teams-grid"></div>
+
+              <div style="display:flex; flex-direction:column; gap:12px; border-top:2px dashed #CBD5E1; padding-top:12px;">
+                <div>
+                  <div style="font-size:21px; font-weight:900; color:#334155; margin-bottom:6px;">💰 設定起始資金</div>
+                  <div class="seg-row">
                     <button id="start-1000" class="seg-btn active-gold" onclick="setStartMoney(1000)">$1,000</button>
                     <button id="start-2000" class="seg-btn" onclick="setStartMoney(2000)">$2,000</button>
                   </div>
                 </div>
-                <div class="set-row">
-                  <span>⏳ 預設討論倒數</span>
-                  <div class="seg-group">
+                <div>
+                  <div style="font-size:21px; font-weight:900; color:#334155; margin-bottom:6px;">⏱️ 每題預設倒數（最高 30 秒）</div>
+                  <div class="seg-row">
                     <button id="time-15" class="seg-btn" onclick="setDefaultTime(15)">15 秒</button>
                     <button id="time-20" class="seg-btn" onclick="setDefaultTime(20)">20 秒</button>
                     <button id="time-30" class="seg-btn active-blue" onclick="setDefaultTime(30)">30 秒</button>
@@ -1166,719 +567,610 @@
                 </div>
               </div>
             </div>
+          </div>
+        </section>
 
-            <div class="home-card home-card-right">
-              <div>
-                <div style="display:flex; align-items:center; justify-content:space-between;">
-                  <h2 style="font-size:38px; font-weight:900;">🐾 本次參賽組別（共 5 組）</h2>
-                  <span id="home-start-badge" style="font-size:24px; font-weight:900; padding:6px 16px; border-radius:999px; background:#FEF3C7; color:#92400E;">起始資金 $1,000</span>
+        <!-- 2. 第一賽制 -->
+        <section id="view-r1" class="view-pane hidden">
+          <div id="r1-lobby" class="view-pane">
+            <div class="lobby-head">
+              <div style="font-size:36px; font-weight:900;">🔨 第一賽制：考古題難度拍賣會（已完成 <span id="r1-done-count" style="color:#0284C7;">0</span> / 12 題）</div>
+              <div style="font-size:22px; font-weight:900; color:#64748B;">每完成 3 題可開啟「🃏 機會命運」翻盤！</div>
+            </div>
+            <div id="r1-tier-grid" class="tier-grid"></div>
+          </div>
+
+          <div id="r1-play" class="view-pane hidden">
+            <div class="play-split">
+              <div class="play-left">
+                <div class="play-top-bar">
+                  <div style="display:flex; align-items:center; gap:10px;">
+                    <span id="r1-q-badge" class="pill-tag">★ 獎金 $300</span>
+                    <span id="r1-q-source" style="font-size:20px; font-weight:800; color:#64748B;"></span>
+                  </div>
+                  <button class="btn btn-ghost" style="padding:6px 14px; font-size:19px;" onclick="r1BackLobby()">↩️ 回難度大廳</button>
                 </div>
-                <div id="home-teams" class="team-grid-home"></div>
+                <div id="r1-stem" class="q-stem sz-lg"></div>
+                <div id="r1-opts" class="opts-grid"></div>
               </div>
 
-              <div class="mode-grid-home">
-                <div class="mode-card" style="background:#EFF6FF; border-color:#93C5FD;">
-                  <div style="font-size:44px;">🔨</div>
-                  <div style="font-size:28px; font-weight:900; color:#0369A1;">第一賽制：拍賣會</div>
-                  <div style="font-size:21px; font-weight:800; color:#1E40AF;">自選 ★/★★/★★★ 難度<br />答對賺取對應獎金</div>
+              <div class="play-right">
+                <div class="timer-box">
+                  <div id="r1-timer" class="timer-num">30</div>
+                  <div class="timer-ctrls">
+                    <button class="btn btn-ghost" onclick="adjustTimer(-5)">-5秒</button>
+                    <button id="r1-t-toggle" class="btn btn-blue" onclick="toggleTimer('r1')">▶️ 開始</button>
+                    <button class="btn btn-ghost" onclick="adjustTimer(5)">+5秒</button>
+                  </div>
                 </div>
-                <div class="mode-card" style="background:#FFFBEB; border-color:#FCD34D;">
-                  <div style="font-size:44px;">🎁</div>
-                  <div style="font-size:28px; font-weight:900; color:#B45309;">第二賽制：隱藏分數</div>
-                  <div style="font-size:21px; font-weight:800; color:#92400E;">12 格問號磚塊先下注<br />開獎賺隱藏獎金＋下注</div>
+                <div style="display:flex; align-items:center; justify-content:space-between; padding:0 2px;">
+                  <span style="font-size:18px; font-weight:900;">📝 各組作答</span>
+                  <button class="btn btn-ghost" style="padding:2px 10px; font-size:15px;" onclick="r1ClearChoices()">清空</button>
                 </div>
-                <div class="mode-card" style="background:#F5F3FF; border-color:#C4B5FD;">
-                  <div style="font-size:44px;">🃏</div>
-                  <div style="font-size:28px; font-weight:900; color:#6D28D9;">每 3 題機會與命運</div>
-                  <div style="font-size:21px; font-weight:800; color:#5B21B6;">由低至高依序翻盤抽卡<br />銀行可挑戰 15 秒借錢</div>
-                </div>
-              </div>
-
-              <div id="resume-bar" class="hidden" style="display:flex; align-items:center; justify-content:space-between; padding:12px 18px; border-radius:18px; background:#ECFDF5; border:3px solid #34D399;">
-                <div style="font-size:23px; font-weight:900; color:#065F46;">
-                  💾 偵測到進行中的課堂進度（<span id="resume-info"></span>）
-                </div>
-                <div style="display:flex; gap:10px;">
-                  <button class="btn btn-mint" style="padding:8px 18px; font-size:22px;" onclick="switchView('r1')">▶️ 繼續進度</button>
-                  <button class="btn btn-ghost" style="padding:8px 14px; font-size:20px;" onclick="resetAllProgress()">🔄 重新開始</button>
-                </div>
-              </div>
-
-              <div style="display:flex; align-items:center; justify-content:space-between; gap:12px;">
-                <div style="display:flex; gap:12px;">
-                  <button class="btn btn-purple" style="padding:14px 22px; font-size:26px;" onclick="switchView('r2')">🎁 直進第二賽制</button>
-                  <button class="btn btn-gold" style="padding:14px 22px; font-size:26px;" onclick="switchView('bonus')">⚡ 直進除錯搶答</button>
-                </div>
-                <button class="btn btn-pink" style="padding:16px 34px; font-size:32px;" onclick="startNewGame()">🚀 開始第一賽制！</button>
+                <div id="r1-team-ctrls" class="tc-list"></div>
+                <button id="r1-reveal-btn" class="btn btn-pink" style="width:100%; padding:11px; font-size:22px;" onclick="r1Reveal()">📢 公布答案與詳解</button>
               </div>
             </div>
           </div>
         </section>
 
-        <!-- ==================== 第一賽制視圖 ==================== -->
-        <section id="view-r1" class="view hidden">
-          <!-- 第一賽制選難度大廳 -->
-          <div id="r1-lobby" style="display:flex; flex-direction:column; height:100%;">
-            <div style="display:flex; align-items:center; justify-content:space-between;">
-              <div style="font-size:36px; font-weight:900;">🔨 第一賽制：請選擇本題拍賣難度（已完成 <span id="r1-done-count">0</span>/12 題）</div>
-              <button class="btn btn-purple" style="padding:10px 22px; font-size:24px;" onclick="switchView('r2')">🎁 切換第二賽制</button>
-            </div>
-            <div id="r1-tier-grid" class="r1-lobby-grid"></div>
-          </div>
-
-          <!-- 第一賽制作答舞台 -->
-          <div id="r1-play" class="play-split hidden">
-            <div class="left-col">
-              <div class="q-header">
-                <div style="display:flex; align-items:center; gap:10px;">
-                  <span id="r1-q-badge" class="q-badge"></span>
-                  <span id="r1-q-source" style="font-size:22px; font-weight:900; color:#64748B;"></span>
-                </div>
-                <button class="btn btn-ghost" style="padding:6px 16px; font-size:22px;" onclick="r1BackLobby()">↩️ 回難度大廳</button>
-              </div>
-              <div id="r1-stem" class="q-stem sz-lg"></div>
-              <div id="r1-opts" class="opts-grid"></div>
-            </div>
-
-            <div class="right-col">
-              <div class="side-box">
-                <div id="r1-timer" class="timer-display">30</div>
-                <div class="timer-row">
-                  <button class="btn btn-ghost" onclick="adjustTimer(-5)">-5秒</button>
-                  <button id="r1-t-toggle" class="btn btn-blue" onclick="toggleTimer('r1')">▶️ 開始</button>
-                  <button class="btn btn-ghost" onclick="adjustTimer(5)">+5秒</button>
-                </div>
-              </div>
-
-              <div class="side-box" style="flex:1; min-height:0;">
-                <div style="display:flex; align-items:center; justify-content:space-between; font-size:20px; font-weight:900;">
-                  <span>📝 各組作答</span>
-                  <button class="btn btn-ghost" style="padding:2px 10px; font-size:16px;" onclick="r1ClearChoices()">清空</button>
-                </div>
-                <div id="r1-team-ctrls" class="team-ctrl-list"></div>
-                <button id="r1-reveal-btn" class="btn btn-pink" style="padding:10px 8px; font-size:23px; width:100%;" onclick="r1Reveal()">📢 公布答案與詳解</button>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- ==================== 第二賽制視圖 ==================== -->
-        <section id="view-r2" class="view hidden">
-          <!-- 第二賽制 12 格問號磚塊 -->
-          <div id="r2-lobby" style="display:flex; flex-direction:column; height:100%;">
-            <div style="display:flex; align-items:center; justify-content:space-between;">
-              <div style="font-size:36px; font-weight:900;">🎁 第二賽制：點選問號磚塊開題！（已完成 <span id="r2-done-count">0</span>/12 題）</div>
-              <button class="btn btn-gold" style="padding:10px 22px; font-size:24px;" onclick="switchView('bonus')">⚡ 前往除錯搶答</button>
+        <!-- 3. 第二賽制 -->
+        <section id="view-r2" class="view-pane hidden">
+          <div id="r2-lobby" class="view-pane">
+            <div class="lobby-head">
+              <div style="font-size:36px; font-weight:900;">🎁 第二賽制：隱藏分數大挑戰（已完成 <span id="r2-done-count" style="color:#7C3AED;">0</span> / 12 題）</div>
+              <div style="font-size:22px; font-weight:900; color:#64748B;">點選寶箱 → 看關鍵字與 # 提示先下注 → 揭曉題目答對抱走雙份獎金！</div>
             </div>
             <div id="r2-grid" class="r2-grid"></div>
           </div>
 
-          <!-- 第二賽制下注＋作答舞台 -->
-          <div id="r2-play" class="play-split hidden">
-            <div class="left-col">
-              <div class="q-header">
-                <div style="display:flex; align-items:center; gap:10px;">
-                  <span id="r2-q-badge" class="q-badge"></span>
-                  <span id="r2-prize-badge" class="q-badge" style="background:#FEF3C7; color:#92400E; border-color:#F59E0B;">🎁 隱藏獎金：???</span>
+          <div id="r2-play" class="view-pane hidden">
+            <div class="play-split">
+              <div class="play-left">
+                <div class="play-top-bar">
+                  <div style="display:flex; align-items:center; gap:10px;">
+                    <span id="r2-q-badge" class="pill-tag">寶箱 1</span>
+                    <span id="r2-prize-badge" class="pill-tag gold">🎁 隱藏獎金：???</span>
+                  </div>
+                  <button class="btn btn-ghost" style="padding:6px 14px; font-size:19px;" onclick="r2BackLobby()">↩️ 回 12 格寶箱</button>
                 </div>
-                <button class="btn btn-ghost" style="padding:6px 16px; font-size:22px;" onclick="r2BackLobby()">↩️ 回 12 格寶箱</button>
-              </div>
-              <!-- 第二賽制：先看關鍵字與下注階段（大標＝關鍵字、小標＝#編號） -->
-              <div id="r2-kw-stage" style="flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:20px; border-radius:22px; background:linear-gradient(155deg, #FFFBEB 0%, #FEF3C7 100%); border:4px solid #F59E0B; padding:24px; text-align:center;">
-                <div id="r2-kw-num" style="font-size:38px; font-weight:900; color:#B45309; background:#FFFFFF; border:3px solid #F59E0B; padding:4px 26px; border-radius:999px;">#1</div>
-                <div id="r2-kw-big" style="font-size:112px; font-weight:900; color:#0F172A; line-height:1.1; letter-spacing:4px;">關鍵字</div>
-                <div style="font-size:30px; font-weight:900; color:#92400E;">💰 請各組先依關鍵字於右側完成下注，再揭曉題目！</div>
-                <button class="btn btn-pink" style="padding:18px 46px; font-size:34px; margin-top:8px;" onclick="r2ShowQuestion()">📖 揭曉題目並開始倒數！</button>
-              </div>
-              <div id="r2-stem" class="q-stem sz-lg hidden"></div>
-              <div id="r2-opts" class="opts-grid hidden"></div>
-            </div>
 
-            <div class="right-col">
-              <div class="side-box">
-                <div id="r2-timer" class="timer-display">30</div>
-                <div class="timer-row">
-                  <button class="btn btn-ghost" onclick="adjustTimer(-5)">-5秒</button>
-                  <button id="r2-t-toggle" class="btn btn-blue" onclick="toggleTimer('r2')">▶️ 開始</button>
-                  <button class="btn btn-ghost" onclick="adjustTimer(5)">+5秒</button>
+                <!-- 先看關鍵字＋雙 # 標籤 -->
+                <div id="r2-kw-stage">
+                  <div id="r2-kw-big">關鍵字</div>
+                  <div id="r2-kw-tags" style="display:flex; align-items:center; justify-content:center; gap:18px; flex-wrap:wrap;"></div>
+                  <div style="font-size:26px; font-weight:900; color:#92400E;">💰 請各組先依關鍵字與提示標籤於右側完成下注，再揭曉題目！</div>
+                  <button class="btn btn-pink" style="padding:16px 40px; font-size:32px; border-radius:20px;" onclick="r2ShowQuestion()">📖 揭曉題目並開始倒數！</button>
                 </div>
+
+                <div id="r2-stem" class="q-stem sz-lg hidden"></div>
+                <div id="r2-opts" class="opts-grid hidden"></div>
               </div>
 
-              <div class="side-box" style="flex:1; min-height:0;">
-                <div style="display:flex; align-items:center; justify-content:space-between; font-size:20px; font-weight:900;">
-                  <span>💰 下注與作答</span>
-                  <button class="btn btn-ghost" style="padding:2px 10px; font-size:16px;" onclick="r2ClearChoices()">清空</button>
+              <div class="play-right">
+                <div class="timer-box">
+                  <div id="r2-timer" class="timer-num">30</div>
+                  <div class="timer-ctrls">
+                    <button class="btn btn-ghost" onclick="adjustTimer(-5)">-5秒</button>
+                    <button id="r2-t-toggle" class="btn btn-blue" onclick="toggleTimer('r2')">▶️ 開始</button>
+                    <button class="btn btn-ghost" onclick="adjustTimer(5)">+5秒</button>
+                  </div>
                 </div>
-                <div id="r2-team-ctrls" class="team-ctrl-list"></div>
-                <button id="r2-reveal-btn" class="btn btn-purple" style="padding:10px 8px; font-size:23px; width:100%;" onclick="r2Reveal()">🎁 開獎與詳解</button>
+                <div style="display:flex; align-items:center; justify-content:space-between; padding:0 2px;">
+                  <span style="font-size:18px; font-weight:900;">💰 下注與作答</span>
+                  <button class="btn btn-ghost" style="padding:2px 10px; font-size:15px;" onclick="r2ClearChoices()">清空</button>
+                </div>
+                <div id="r2-team-ctrls" class="tc-list"></div>
+                <button id="r2-reveal-btn" class="btn btn-purple" style="width:100%; padding:11px; font-size:22px;" onclick="r2Reveal()">🎁 開獎與詳解</button>
               </div>
             </div>
           </div>
         </section>
 
-        <!-- ==================== 除錯搶答視圖 ==================== -->
-        <section id="view-bonus" class="view hidden">
+        <!-- 4. 除錯搶答（歷屆四選一選擇題） -->
+        <section id="view-bonus" class="view-pane hidden">
           <div class="play-split">
-            <div class="left-col">
-              <div class="q-header">
+            <div class="play-left">
+              <div class="play-top-bar">
                 <div style="display:flex; align-items:center; gap:10px;">
-                  <span id="bonus-badge" class="q-badge" style="background:#FEF3C7; color:#92400E; border-color:#F59E0B;">⚡ 除錯搶答 第 1 / 8 題（搶答成功 +$400）</span>
-                  <span id="bonus-source" style="font-size:22px; font-weight:900; color:#64748B;"></span>
+                  <span id="bonus-badge" class="pill-tag gold">⚡ 除錯搶答 第 1 / 8 題</span>
+                  <span id="bonus-source" style="font-size:20px; font-weight:800; color:#64748B;"></span>
                 </div>
                 <div style="display:flex; gap:8px;">
-                  <button class="btn btn-ghost" style="padding:6px 14px; font-size:22px;" onclick="bonusStep(-1)">⬅️ 上一題</button>
-                  <button class="btn btn-ghost" style="padding:6px 14px; font-size:22px;" onclick="bonusStep(1)">下一題 ➡️</button>
+                  <button class="btn btn-ghost" style="padding:6px 14px; font-size:19px;" onclick="bonusStep(-1)">⬅️ 上一題</button>
+                  <button class="btn btn-ghost" style="padding:6px 14px; font-size:19px;" onclick="bonusStep(1)">下一題 ➡️</button>
                 </div>
               </div>
               <div id="bonus-stem" class="q-stem sz-lg"></div>
               <div id="bonus-opts" class="opts-grid"></div>
             </div>
 
-            <div class="right-col">
-              <div class="side-box">
-                <div id="bonus-timer" class="timer-display">30</div>
-                <div class="timer-row">
+            <div class="play-right">
+              <div class="timer-box">
+                <div id="bonus-timer" class="timer-num">30</div>
+                <div class="timer-ctrls">
                   <button class="btn btn-ghost" onclick="adjustTimer(-5)">-5秒</button>
                   <button id="bonus-t-toggle" class="btn btn-blue" onclick="toggleTimer('bonus')">▶️ 開始</button>
                   <button class="btn btn-ghost" onclick="adjustTimer(5)">+5秒</button>
                 </div>
               </div>
-              <div class="side-box" style="flex:1; min-height:0;">
-                <div style="font-size:21px; font-weight:900;">⚡ 哪組搶答成功？（+$400）</div>
-                <div id="bonus-team-btns" style="display:flex; flex-direction:column; gap:8px; flex:1; justify-content:center;"></div>
-                <button id="bonus-reveal-btn" class="btn btn-mint" style="padding:10px; font-size:23px; width:100%;" onclick="bonusRevealAns()">📢 公布答案與詳解</button>
-              </div>
+              <div style="font-size:19px; font-weight:900; text-align:center; color:#B45309;">⚡ 搶答成功直接點組別加分！</div>
+              <div id="bonus-team-btns" style="flex:1; display:flex; flex-direction:column; justify-content:space-between; gap:8px;"></div>
+              <button id="bonus-reveal-btn" class="btn btn-pink" style="width:100%; padding:11px; font-size:22px;" onclick="bonusRevealAns()">📢 公布答案與詳解</button>
             </div>
           </div>
         </section>
 
-        <!-- ==================== 頒獎台視圖 ==================== -->
-        <section id="view-podium" class="view hidden">
-          <div style="text-align:center; padding:8px 0;">
-            <h2 style="font-size:54px; font-weight:900; color:#B45309;">🏆 教育倫理學挑戰賽・榮耀頒獎台 🏆</h2>
-          </div>
-          <div id="podium-stage" class="podium-wrap"></div>
-          <div id="podium-rest" style="display:flex; justify-content:center; gap:18px; padding-bottom:14px;"></div>
+        <!-- 5. 頒獎台 -->
+        <section id="view-podium" class="view-pane hidden" style="justify-content:space-between; align-items:center; padding:12px 0;">
+          <div style="font-size:54px; font-weight:900; color:#B45309;">🏆 教育倫理學挑戰賽・榮耀頒獎台 🏆</div>
+          <div id="podium-stage"></div>
+          <div id="podium-rest" style="display:flex; gap:18px; flex-wrap:wrap; justify-content:center;"></div>
         </section>
       </main>
 
-      <!-- =========================================================================
-           彈窗 A：機會與命運（切齊在 132px 總分欄下方）
-           ========================================================================= -->
-      <div id="modal-cf" class="sub-modal-backdrop hidden">
-        <div class="cf-box">
-          <div class="cf-header">
-            <div style="display:flex; align-items:center; gap:12px;">
-              <span style="font-size:40px;">🃏</span>
-              <div>
-                <div id="cf-main-title" class="cf-title">機會與命運時刻！</div>
-                <div id="cf-sub-title" style="font-size:22px; font-weight:800; color:#475569;">依目前資金排名「由低至高」輪流翻盤抽卡！</div>
+      <!-- Modal 1：放大詳解視窗（關閉後才跳動結算分數） -->
+      <div id="modal-explain" class="modal-backdrop hidden">
+        <div class="modal-card" style="max-width:1120px; border-color:#10B981;">
+          <div style="display:flex; align-items:center; justify-content:space-between;">
+            <span id="exp-tag" class="pill-tag gold" style="font-size:26px;">★ 獎金 $300</span>
+            <span style="font-size:24px; font-weight:900; color:#64748B;">📖 考點深度解析</span>
+          </div>
+          <div id="exp-ans" style="font-size:42px; font-weight:900; color:#047857; background:#ECFDF5; border:3px solid #10B981; border-radius:18px; padding:14px 22px;"></div>
+          <div id="exp-body-text" style="font-size:36px; font-weight:800; line-height:1.5; color:#0F172A; padding:6px 4px;"></div>
+          <div id="exp-source" class="hidden" style="font-size:22px; font-weight:900; color:#64748B; border-top:2px dashed #CBD5E1; padding-top:12px;"></div>
+          <div style="display:flex; justify-content:flex-end;">
+            <button id="exp-close-btn" class="btn btn-mint" style="padding:14px 36px; font-size:30px;" onclick="closeExplainAndSettle()">🪙 講解完畢，結算分數！</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal 2：時間到 -->
+      <div id="modal-timeup" class="modal-backdrop hidden">
+        <div class="modal-card" style="max-width:620px; align-items:center; text-align:center; border-color:#E11D48;">
+          <div style="font-size:88px;">⏰</div>
+          <div style="font-size:56px; font-weight:900; color:#BE123C;">時間到！請停筆舉牌！</div>
+          <button class="btn btn-pink" style="padding:14px 40px; font-size:30px;" onclick="closeTimeup()">👌 知道了</button>
+        </div>
+      </div>
+
+      <!-- Modal 3：倫理學中央銀行（15 秒分級快問快答） -->
+      <div id="modal-bank" class="modal-backdrop hidden">
+        <div class="modal-card" style="max-width:1260px; border-color:#F59E0B;">
+          <div style="display:flex; align-items:center; justify-content:space-between;">
+            <div style="font-size:38px; font-weight:900; color:#B45309;">🏦 倫理學中央銀行：15 秒分級快問快答借款</div>
+            <button class="btn btn-ghost" style="font-size:22px;" onclick="closeBank()">✖ 關閉銀行</button>
+          </div>
+
+          <div style="display:grid; grid-template-columns:320px 1fr; gap:20px;">
+            <div style="display:flex; flex-direction:column; gap:10px; background:#F8FAFC; padding:14px; border-radius:18px; border:2px solid #E2E8F0;">
+              <div style="font-size:22px; font-weight:900;">1️⃣ 選擇借款組別</div>
+              <div id="bank-team-list" style="display:flex; flex-direction:column; gap:6px;"></div>
+              <button id="bank-repay-btn" class="btn btn-blue hidden" style="margin-top:6px; font-size:19px;" onclick="repayBankLoan()">💸 一鍵還款</button>
+            </div>
+
+            <div style="display:flex; flex-direction:column; gap:14px;">
+              <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                <span style="font-size:22px; font-weight:900;">2️⃣ 借款金額（對應難度）：</span>
+                <button id="bank-amt-300" class="btn btn-ghost" onclick="selectBankAmt(300)">$300（★ 基礎）</button>
+                <button id="bank-amt-500" class="btn btn-gold" onclick="selectBankAmt(500)">$500（★★ 進階）</button>
+                <button id="bank-amt-800" class="btn btn-ghost" onclick="selectBankAmt(800)">$800（★★★ 魔王）</button>
               </div>
+
+              <div style="background:#FFFBEB; border:3px solid #F59E0B; border-radius:20px; padding:20px 24px; display:flex; flex-direction:column; gap:12px;">
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
+                  <span id="bank-q-tier" class="pill-tag gold" style="font-size:22px;">★★ 進階題（借款 $500）</span>
+                  <div style="display:flex; align-items:center; gap:10px;">
+                    <span id="bank-timer" style="padding:6px 18px; border-radius:12px; background:#0F172A; color:#FDE047; font-family:var(--font-num); font-size:28px; font-weight:900;">15 秒</span>
+                    <button class="btn btn-blue" style="font-size:20px;" onclick="startBankTimer()">⏱️ 開始 15 秒</button>
+                    <button class="btn btn-ghost" style="font-size:20px;" onclick="nextBankQuestion()">🔄 換一題</button>
+                  </div>
+                </div>
+                <div id="bank-q-text" style="font-size:36px; font-weight:900; line-height:1.4; color:#0F172A;"></div>
+                <div id="bank-q-exp" class="hidden" style="font-size:26px; font-weight:800; color:#065F46; background:#ECFDF5; border:2px solid #10B981; border-radius:14px; padding:12px 16px;"></div>
+              </div>
+
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:12px;">
+                <button class="btn btn-ghost" style="font-size:22px;" onclick="toggleBankExp()">👀 查看詳解</button>
+                <div style="display:flex; gap:12px;">
+                  <button class="btn btn-mint" style="padding:12px 26px; font-size:26px;" onclick="settleBank(true)">✅ 答對！立即撥款</button>
+                  <button class="btn btn-pink" style="padding:12px 26px; font-size:26px;" onclick="settleBank(false)">❌ 答錯（不撥款）</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal 4：機會與命運 -->
+      <div id="modal-cf" class="modal-backdrop hidden">
+        <div class="modal-card" style="max-width:1360px; border-color:#EC4899;">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:12px;">
+            <div>
+              <div id="cf-main-title" style="font-size:34px; font-weight:900; color:#0F172A;">機會與命運</div>
+              <div id="cf-sub-title" style="font-size:20px; font-weight:800; color:#64748B;"></div>
             </div>
             <div style="display:flex; align-items:center; gap:8px;">
-              <button id="cf-mode-r1" class="btn btn-ghost" style="padding:8px 14px; font-size:20px;" onclick="setCFMode(1)">🔨 一賽：純分數</button>
-              <button id="cf-mode-r2" class="btn btn-ghost" style="padding:8px 14px; font-size:20px;" onclick="setCFMode(2)">🎁 二賽：派代表遊戲</button>
-              <button class="btn btn-ghost" style="padding:8px 16px; font-size:22px;" onclick="closeCF()">✕ 結束抽卡</button>
+              <button id="cf-mode-r1" class="btn btn-blue" style="font-size:19px;" onclick="setCFMode(1)">🔨 一賽：純分數</button>
+              <button id="cf-mode-r2" class="btn btn-ghost" style="font-size:19px;" onclick="setCFMode(2)">🎁 二賽：派代表遊戲</button>
+              <button class="btn btn-ghost" style="font-size:19px;" onclick="closeCF()">✖ 結束抽卡</button>
             </div>
           </div>
 
-          <!-- 由低至高排隊列（不重複多餘橫幅） -->
-          <div id="cf-queue" class="cf-queue"></div>
+          <div id="cf-queue"></div>
 
-          <!-- 牌堆選擇畫面 -->
-          <div id="cf-decks" class="cf-decks">
-            <button class="cf-deck-btn cf-deck-chance" onclick="drawCFCard('chance')">
-              <span class="cf-deck-icon">⭐</span>
-              <span class="cf-deck-label">抽取機會卡</span>
+          <div id="cf-decks">
+            <button class="cf-deck-btn chance" onclick="drawCFCard('chance')">
+              <span style="font-size:108px;">⭐</span>
+              <span>抽取機會卡</span>
             </button>
-            <button class="cf-deck-btn cf-deck-fate" onclick="drawCFCard('fate')">
-              <span class="cf-deck-icon">🔮</span>
-              <span class="cf-deck-label">抽取命運卡</span>
+            <button class="cf-deck-btn fate" onclick="drawCFCard('fate')">
+              <span style="font-size:108px;">🔮</span>
+              <span>抽取命運卡</span>
             </button>
           </div>
 
-          <!-- 抽卡結果與互動遊戲區 -->
-          <div id="cf-result" class="cf-result-card hidden">
-            <div id="cf-res-badges" class="cf-badges"></div>
-            <div class="cf-res-title-row">
-              <span id="cf-res-emoji"></span>
-              <span id="cf-res-title"></span>
+          <div id="cf-result" class="hidden">
+            <div id="cf-res-badges" style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center;"></div>
+            <div class="cf-title-row">
+              <span id="cf-res-emoji" style="font-size:58px; line-height:1;">⭐</span>
+              <span id="cf-res-title" style="font-size:48px; font-weight:900; color:#0F172A;"></span>
             </div>
-            <div id="cf-res-desc" class="cf-res-desc"></div>
-            <div id="cf-res-actions" class="cf-res-actions"></div>
+            <div id="cf-res-desc" style="font-size:30px; font-weight:800; color:#334155; max-width:1080px; line-height:1.4;"></div>
+            <div id="cf-res-actions"></div>
           </div>
         </div>
       </div>
-
-      <!-- =========================================================================
-           彈窗 B：倫理學中央銀行（15 秒分級考古題快問快答，含詳解與換題）
-           ========================================================================= -->
-      <div id="modal-bank" class="sub-modal-backdrop hidden">
-        <div class="cf-box" style="border-color:#F59E0B; background:linear-gradient(160deg, #FFFDF5, #FEF3C7);">
-          <div class="cf-header">
-            <div style="display:flex; align-items:center; gap:12px;">
-              <span style="font-size:40px;">🏦</span>
-              <div>
-                <div class="cf-title">倫理學中央銀行・15 秒快問快答借款挑戰</div>
-                <div style="font-size:21px; font-weight:800; color:#92400E;">全組 15 秒內答對第3組主持群抽出的考古題，即可現場撥款！（不同金額對應不同難度）</div>
-              </div>
-            </div>
-            <button class="btn btn-ghost" style="padding:8px 18px; font-size:22px;" onclick="closeBank()">✕ 關閉銀行</button>
-          </div>
-
-          <div style="display:grid; grid-template-columns:36% 64%; gap:16px; flex:1; min-height:0;">
-            <!-- 左側：選組別、選分級金額、還款 -->
-            <div style="background:#FFFFFF; border:3px solid #FCD34D; border-radius:22px; padding:16px; display:flex; flex-direction:column; gap:12px; justify-content:space-between;">
-              <div>
-                <div style="font-size:24px; font-weight:900; margin-bottom:8px;">1️⃣ 選擇借款組別：</div>
-                <div id="bank-team-list" style="display:flex; flex-direction:column; gap:7px;"></div>
-              </div>
-
-              <div>
-                <div style="font-size:24px; font-weight:900; margin-bottom:8px;">2️⃣ 選擇借款金額（對應難度）：</div>
-                <div style="display:grid; grid-template-columns:1fr; gap:8px;">
-                  <button id="bank-amt-300" class="btn btn-ghost" style="padding:10px; font-size:23px;" onclick="selectBankAmt(300)">$300（★ 基礎題）</button>
-                  <button id="bank-amt-500" class="btn btn-gold" style="padding:10px; font-size:23px;" onclick="selectBankAmt(500)">$500（★★ 進階題）</button>
-                  <button id="bank-amt-800" class="btn btn-ghost" style="padding:10px; font-size:23px;" onclick="selectBankAmt(800)">$800（★★★ 魔王題）</button>
-                </div>
-              </div>
-
-              <button id="bank-repay-btn" class="btn btn-blue hidden" style="padding:10px; font-size:22px; width:100%;" onclick="repayBankLoan()">💸 一鍵還清本組借款</button>
-            </div>
-
-            <!-- 右側：15 秒快問快答題目與詳解 -->
-            <div style="background:#FFFFFF; border:3px solid #F59E0B; border-radius:22px; padding:18px 22px; display:flex; flex-direction:column; justify-content:space-between; gap:12px;">
-              <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
-                <span id="bank-q-tier" class="q-badge" style="background:#FEF3C7; color:#92400E; border-color:#F59E0B;">★★ 進階挑戰題（借款 $500）</span>
-                <div style="display:flex; align-items:center; gap:10px;">
-                  <div id="bank-timer" style="font-size:38px; font-weight:900; padding:4px 18px; border-radius:14px; background:#0F172A; color:#FDE047;">15 秒</div>
-                  <button id="bank-start-btn" class="btn btn-pink" style="padding:10px 18px; font-size:22px;" onclick="startBankTimer()">▶️ 開始 15 秒倒數</button>
-                  <button class="btn btn-ghost" style="padding:10px 14px; font-size:20px;" onclick="nextBankQuestion()">🔄 換一題</button>
-                </div>
-              </div>
-
-              <div id="bank-q-text" style="font-size:38px; font-weight:900; color:#0F172A; line-height:1.35; padding:16px 20px; border-radius:18px; background:#FFFBEB; border:3px solid #FDE68A; flex:1; display:flex; align-items:center;"></div>
-
-              <div id="bank-q-exp" class="hidden" style="font-size:27px; font-weight:900; color:#065F46; background:#ECFDF5; border:3px solid #34D399; border-radius:16px; padding:12px 18px; line-height:1.35;"></div>
-
-              <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
-                <button class="btn btn-ghost" style="padding:12px 20px; font-size:23px;" onclick="toggleBankExp()">👀 查看詳解</button>
-                <div style="display:flex; gap:12px;">
-                  <button class="btn btn-pink" style="padding:12px 22px; font-size:24px;" onclick="settleBank(false)">❌ 挑戰失敗</button>
-                  <button class="btn btn-mint" style="padding:12px 26px; font-size:25px;" onclick="settleBank(true)">✅ 挑戰成功！立即撥款</button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- =========================================================================
-           彈窗 C：近滿版放大詳解（關閉／縮小後才跳動結算分數！）
-           ========================================================================= -->
-      <div id="modal-explain" class="full-modal-backdrop hidden">
-        <div class="explain-box">
-          <div style="display:flex; align-items:center; justify-content:space-between;">
-            <div id="exp-title" style="font-size:40px; font-weight:900; color:#0F172A;">🔍 正確答案與重點詳解</div>
-            <span id="exp-tag" class="q-badge" style="font-size:26px;"></span>
-          </div>
-          <div id="exp-ans" class="explain-ans"></div>
-          <div id="exp-body" class="explain-body"></div>
-          <div style="display:flex; align-items:center; justify-content:space-between;">
-            <div style="font-size:26px; font-weight:900; color:#64748B;">💡 縮小詳解後，上方 5 組分數將立刻跳動結算！</div>
-            <button id="exp-close-btn" class="btn btn-mint" style="padding:16px 38px; font-size:34px;" onclick="closeExplainAndSettle()">🪙 講解完畢，結算分數！</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- =========================================================================
-           彈窗 D：時間到！
-           ========================================================================= -->
-      <div id="modal-timeup" class="full-modal-backdrop hidden">
-        <div style="background:#FFF1F2; border:6px solid #E11D48; border-radius:30px; padding:42px 64px; text-align:center; display:flex; flex-direction:column; align-items:center; gap:22px; box-shadow:0 24px 60px rgba(0,0,0,0.4);">
-          <div style="font-size:100px; line-height:1;">⏰</div>
-          <div style="font-size:66px; font-weight:900; color:#BE123C;">時間到！請舉牌作答！</div>
-          <button class="btn btn-pink" style="padding:16px 46px; font-size:34px;" onclick="closeTimeup()">👌 知道了</button>
-        </div>
-      </div>
-
-      <!-- Toast 訊息條 -->
-      <div id="toast-box"></div>
     </div>
   </div>
 
   <script>
     /* =========================================================================
-       1. 8-bit 瑪利歐風格音效與背景音樂引擎（Web Audio API，零外部音檔）
+       1. Web Audio API 瑪利歐風格音效與可調音量背景音樂引擎（零外部音檔）
        ========================================================================= */
     const SoundEngine = (() => {
       let ctx = null;
-      let masterVol = 0.5;
+      let masterVol = 0.65;
+      let duckFactor = 1.0;
       let bgmOn = false;
       let bgmTimer = null;
       let bgmStep = 0;
-      let bgmDuck = 1.0;
 
-      const MELODY = [
-        659, 659, 0, 659, 0, 523, 659, 0, 784, 0, 0, 0, 392, 0, 0, 0,
-        523, 0, 0, 392, 0, 0, 330, 0, 0, 440, 0, 494, 0, 466, 440, 0
+      const BGM_NOTES = [
+        523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 880.00, 698.46,
+        523.25, 659.25, 783.99, 1046.5, 987.77, 783.99, 659.25, 587.33
       ];
 
       function ensureCtx() {
         if (!ctx) {
-          const AudioCtx = window.AudioContext || window.webkitAudioContext;
-          if (AudioCtx) ctx = new AudioCtx();
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) ctx = new AC();
         }
-        if (ctx && ctx.state === "suspended") ctx.resume();
+        if (ctx && ctx.state === "suspended") ctx.resume().catch(() => {});
+        return ctx;
       }
 
-      function playTone(freq, dur, type = "square", gainScale = 0.16, delay = 0) {
-        if (!freq || masterVol <= 0.001) return;
-        ensureCtx();
-        if (!ctx) return;
-        const now = ctx.currentTime + delay;
-        const osc = ctx.createOscillator();
-        const g = ctx.createGain();
+      function tone(freq, dur, type = "square", gainScale = 0.16, delay = 0, ignoreDuck = false) {
+        const c = ensureCtx();
+        if (!c || masterVol <= 0) return;
+        const vol = masterVol * gainScale * (ignoreDuck ? 1 : duckFactor);
+        if (vol <= 0.0005) return;
+        const osc = c.createOscillator();
+        const g = c.createGain();
         osc.type = type;
-        osc.frequency.setValueAtTime(freq, now);
-        const peak = Math.max(0.0001, masterVol * gainScale);
-        g.gain.setValueAtTime(peak, now);
-        g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+        osc.frequency.setValueAtTime(freq, c.currentTime + delay);
+        g.gain.setValueAtTime(vol, c.currentTime + delay);
+        g.gain.exponentialRampToValueAtTime(0.0001, c.currentTime + delay + dur);
         osc.connect(g);
-        g.connect(ctx.destination);
-        osc.start(now);
-        osc.stop(now + dur + 0.02);
-      }
-
-      function startBGM() {
-        if (bgmTimer) return;
-        bgmOn = true;
-        bgmTimer = setInterval(() => {
-          if (!bgmOn || bgmDuck <= 0.01) return;
-          const note = MELODY[bgmStep % MELODY.length];
-          bgmStep++;
-          if (note > 0) playTone(note, 0.14, "triangle", 0.11 * bgmDuck);
-        }, 190);
-      }
-
-      function stopBGM() {
-        bgmOn = false;
-        if (bgmTimer) { clearInterval(bgmTimer); bgmTimer = null; }
+        g.connect(c.destination);
+        osc.start(c.currentTime + delay);
+        osc.stop(c.currentTime + delay + dur + 0.02);
       }
 
       return {
-        setVolume(v) { masterVol = parseFloat(v) || 0; },
-        setDuck(factor) { bgmDuck = factor; },
+        setVolume(v) { masterVol = Math.max(0, Math.min(1, Number(v) || 0)); },
+        setDuck(f) { duckFactor = Math.max(0, Math.min(1, f)); },
         toggleBGM() {
           ensureCtx();
-          if (bgmOn) { stopBGM(); return false; }
-          startBGM(); return true;
-        },
-        coin() {
-          playTone(988, 0.09, "square", 0.22, 0);
-          playTone(1319, 0.28, "square", 0.22, 0.08);
+          bgmOn = !bgmOn;
+          if (bgmOn) {
+            clearInterval(bgmTimer);
+            bgmTimer = setInterval(() => {
+              if (!bgmOn || duckFactor <= 0.01) return;
+              const f = BGM_NOTES[bgmStep % BGM_NOTES.length];
+              bgmStep++;
+              tone(f, 0.16, "triangle", 0.08, 0, false);
+            }, 260);
+          } else {
+            clearInterval(bgmTimer);
+            bgmTimer = null;
+          }
+          return bgmOn;
         },
         jump() {
-          playTone(330, 0.07, "square", 0.18, 0);
-          playTone(523, 0.11, "square", 0.18, 0.06);
+          tone(440, 0.08, "square", 0.13, 0, true);
+          tone(660, 0.10, "square", 0.13, 0.06, true);
+        },
+        coin() {
+          tone(987.77, 0.09, "square", 0.16, 0, true);
+          tone(1318.51, 0.24, "square", 0.16, 0.08, true);
         },
         pipeFail() {
-          playTone(392, 0.14, "sawtooth", 0.2, 0);
-          playTone(311, 0.14, "sawtooth", 0.2, 0.13);
-          playTone(233, 0.26, "sawtooth", 0.2, 0.26);
+          tone(330, 0.12, "sawtooth", 0.15, 0, true);
+          tone(262, 0.14, "sawtooth", 0.15, 0.11, true);
+          tone(196, 0.24, "sawtooth", 0.15, 0.23, true);
         },
         fanfare() {
-          [523, 659, 784, 1046].forEach((f, i) => playTone(f, 0.18, "square", 0.2, i * 0.1));
+          [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => tone(f, 0.16, "square", 0.16, i * 0.09, true));
         },
         tick(urgent = false) {
           if (urgent) {
-            playTone(1180, 0.08, "square", 0.34, 0);
-            playTone(880, 0.08, "square", 0.3, 0.12);
+            tone(1100, 0.07, "square", 0.28, 0, true);
+            tone(1480, 0.08, "square", 0.28, 0.09, true);
           } else {
-            playTone(880, 0.07, "square", 0.26, 0);
+            tone(880, 0.07, "square", 0.22, 0, true);
           }
         },
         timeUp() {
-          playTone(880, 0.18, "sawtooth", 0.3, 0);
-          playTone(698, 0.18, "sawtooth", 0.3, 0.2);
-          playTone(523, 0.45, "sawtooth", 0.32, 0.4);
+          [880, 659.25, 523.25, 392].forEach((f, i) => tone(f, 0.22, "sawtooth", 0.22, i * 0.12, true));
         }
       };
     })();
 
     /* =========================================================================
-       2. 完整題庫（第一賽制 12 題 + 第二賽制 12 題 + 除錯搶答 8 題 = 32 題）
+       2. 完整題庫：100% 取自《1150913版_教育哲學考古題彙整》流水號 14（共 32 題）
+          第一賽制 12 題 + 第二賽制 12 題 + 除錯搶答 8 題
        ========================================================================= */
     const ROUND1_QUESTIONS = [
       {
-        id: "r1_1", tier: 1, prize: 300, source: "教檢經典・諾丁斯關懷倫理",
-        stem: "諾丁斯（N. Noddings）提倡的關懷倫理學中，推動品德教育的「四大方法」依序為身教、對話、實踐與下列何者？",
-        options: ["A. 懲戒", "B. 肯定", "C. 競爭", "D. 規範"],
-        ans: 1,
-        explain: "諾丁斯關懷倫理學四大方法為「身教（Modeling）、對話（Dialogue）、實踐（Practice）、肯定（Confirmation）」。其中「肯定」是指看見並鼓勵對方內在更好的自我。"
+        id: "r1_1", tier: 1, prize: 300, source: "113 教檢(小) 第15題",
+        stem: "有關諾丁斯（N. Noddings）關懷倫理學中，實施品德教育的「四大方法」，下列何者正確？",
+        options: ["A. 身教、對話、實踐、肯定", "B. 講述、討論、懲戒、獎勵", "C. 觀察、模仿、強化、內化", "D. 選擇、珍視、行動、反思"],
+        ans: 0,
+        explain: "諾丁斯關懷倫理學推動品德教育的四大方法為「身教（Modeling）、對話（Dialogue）、實踐（Practice）、肯定（Confirmation）」。其中「肯定」是指看見並鼓勵對方內在更好的自我。"
       },
       {
-        id: "r1_2", tier: 1, prize: 300, source: "教檢經典・亞里斯多德德行論",
-        stem: "亞里斯多德（Aristotle）認為人生追求的「最高善（Summum Bonum）」是什麼？",
-        options: ["A. 權力與名聲", "B. 感官快樂", "C. 幸福（Eudaimonia）", "D. 絕對服從"],
+        id: "r1_2", tier: 1, prize: 300, source: "103 教檢(小) 第10題",
+        stem: "亞里斯多德認為人生所追求的終極目標、亦即所謂的「最高善（Summum Bonum）」是什麼？",
+        options: ["A. 感官享樂", "B. 權力地位", "C. 幸福（Eudaimonia）", "D. 財富積累"],
         ans: 2,
         explain: "亞里斯多德在《尼各馬可倫理學》中主張，幸福（Eudaimonia，亦譯繁盛／至善）是人生的終極目的，需透過理性實踐中庸之德來達成。"
       },
       {
-        id: "r1_3", tier: 1, prize: 300, source: "教檢經典・康德義務論",
-        stem: "康德（I. Kant）倫理學中，唯一「無條件為善」且不依賴行為結果的是下列何者？",
-        options: ["A. 善的意志", "B. 豐富財富", "C. 聰明才智", "D. 快樂感受"],
-        ans: 0,
+        id: "r1_3", tier: 1, prize: 300, source: "109 教檢(中) 第12題",
+        stem: "康德（I. Kant）認為在這個世界上，甚至在世界之外，除了下列何者之外，沒有任何東西可以無條件地被稱為「善」？",
+        options: ["A. 聰明才智", "B. 勇敢果決", "C. 善的意志（Good Will）", "D. 財富與權力"],
+        ans: 2,
         explain: "康德認為才智、勇氣、財富若被誤用都可能為惡，唯有出於義務心而行動的「善的意志（Good Will）」本身就是無條件的善。"
       },
       {
-        id: "r1_4", tier: 1, prize: 300, source: "教檢經典・皮亞傑道德發展",
-        stem: "皮亞傑（J. Piaget）認為兒童在「他律道德期」判斷對錯的主要依據為何？",
-        options: ["A. 行為者的內在動機", "B. 行為造成的客觀後果大小", "C. 同儕間的民主協商", "D. 普遍的正義原則"],
-        ans: 1,
-        explain: "他律期兒童採「道德現實論」，認為規則不可更改，並依結果大小（例如打破 15 個杯子比故意打破 1 個杯子壞）來判斷嚴重性。"
-      },
-      {
-        id: "r1_5", tier: 2, prize: 500, source: "歷屆教甄・姬莉根關懷倫理",
-        stem: "姬莉根（C. Gilligan）反對柯爾柏格偏重男性正義觀點，她提出女性關懷道德發展的三階段，最高階段為何？",
-        options: ["A. 自我生存取向", "B. 自我犧牲的善", "C. 均等與不傷害的關懷", "D. 法律與秩序取向"],
+        id: "r1_4", tier: 1, prize: 300, source: "111 教檢(小) 第20題",
+        stem: "皮亞傑（J. Piaget）指出，處於「他律道德期」的兒童在判斷行為對錯時，最常呈現下列哪一種特徵？",
+        options: ["A. 重視行為者的內在動機與意圖", "B. 認為規則是大家約定好的，可以共同修改", "C. 依行為造成的客觀後果大小來判斷嚴重性", "D. 能依普遍正義原則進行獨立判斷"],
         ans: 2,
-        explain: "姬莉根三階段：1. 自我生存（只顧自己）→ 2. 自我犧牲（只顧他人）→ 3. 均等與不傷害（兼顧自己與他人的關懷與責任）。"
+        explain: "他律期兒童採「道德現實論」，認為規則不可更改，並依行為造成的客觀後果大小（而非內在動機）來判斷嚴重性。"
       },
       {
-        id: "r1_6", tier: 2, prize: 500, source: "歷屆教檢・教育正義分配",
-        stem: "老師分蛋糕時，特別把較大塊的蛋糕分給當天還沒吃早餐、最餓的小明，這最符合下列哪一種分配正義原則？",
-        options: ["A. 平等主義（均分）", "B. 績效原則（按功勞）", "C. 需求原則（按需要）", "D. 自由放任原則"],
+        id: "r1_5", tier: 2, prize: 500, source: "112 教檢(幼) 第22題",
+        stem: "姬莉根（C. Gilligan）批判柯爾柏格的道德發展論偏重男性正義觀點，進而提出女性關懷倫理的發展階段。依序應為下列何者？",
+        options: ["A. 自我生存 → 自我犧牲 → 均等與不傷害", "B. 自我犧牲 → 自我生存 → 均等與不傷害", "C. 他律服從 → 相對功利 → 普遍倫理", "D. 前習俗期 → 習俗期 → 後習俗期"],
+        ans: 0,
+        explain: "姬莉根三階段依序為：1. 自我生存（只顧自己）→ 2. 自我犧牲（只顧他人）→ 3. 均等與不傷害（兼顧自己與他人的關懷與責任）。"
+      },
+      {
+        id: "r1_6", tier: 2, prize: 500, source: "112 教檢(小) 第11題",
+        stem: "林老師分蛋糕給班上同學時，考量到小強早上沒吃早餐最餓，因此切了較大塊的蛋糕給小強。林老師的做法最符合下列哪一種分配正義原則？",
+        options: ["A. 績效原則", "B. 平等原則", "C. 需求原則", "D. 自由原則"],
         ans: 2,
-        explain: "依據每個人實際缺乏或需要程度來分配資源，稱為「需求原則」，在教育上常見於弱勢補助與補救教學。"
+        explain: "依據每個人實際缺乏或需要的程度來分配資源，稱為「需求原則」，在教育上常見於弱勢補助與補救教學。"
       },
       {
-        id: "r1_7", tier: 2, prize: 500, source: "歷屆教檢・邊沁與彌爾效益論",
-        stem: "比較邊沁（Bentham）與彌爾（Mill）的效益論，彌爾最重要的修正貢獻是什麼？",
-        options: ["A. 主張快樂只需計算數量", "B. 區分快樂有「質」的高低差異", "C. 反對最大多數人的最大幸福", "D. 主張完全以動機論斷善惡"],
+        id: "r1_7", tier: 2, prize: 500, source: "110 教檢(中) 第16題",
+        stem: "比較邊沁（J. Bentham）與彌爾（J. S. Mill）的效益論，彌爾最重要的修正觀點為何？",
+        options: ["A. 主張以快樂計算機精算快樂的「量」", "B. 區分快樂有「質」的高低，心靈快樂高於感官快樂", "C. 主張道德判斷應完全不考慮行為後果", "D. 提出無知之幕與差異原則"],
         ans: 1,
         explain: "邊沁採「量的效益論」（快樂計算機），彌爾則提出「質的效益論」，認為心靈／理性的快樂高於感官快樂（寧做不滿足的蘇格拉底，不做滿足的豬）。"
       },
       {
-        id: "r1_8", tier: 2, prize: 500, source: "歷屆教檢・康德目的王國",
-        stem: "老師若只把學生當作「衝高升學率的工具」，最直接違反了康德無上命令的哪一項核心原則？",
-        options: ["A. 最大幸福原則", "B. 永遠把人當作目的，絕不只當作手段", "C. 差異原則", "D. 化性起偽原則"],
+        id: "r1_8", tier: 2, prize: 500, source: "110 教檢(小) 第09題",
+        stem: "某明星高中為了衝高台大錄取率，只把學生當作替學校爭取名聲的升學工具。這種做法最直接違反康德（I. Kant）無上命令的哪一項核心原則？",
+        options: ["A. 最大幸福原則", "B. 永遠把人當作目的，絕不只當作手段", "C. 補償性正義原則", "D. 專注與動機替代原則"],
         ans: 1,
-        explain: "康德「目的王國（人性公式）」強調人具有內在尊嚴與理性，必須把人視為目的本身，不可工具化。"
+        explain: "康德「目的王國（人性公式）」強調人具有內在尊嚴與理性，必須把人視為目的本身，絕不可工具化。"
       },
       {
-        id: "r1_9", tier: 3, prize: 800, source: "最新教檢・柯爾柏格道德討論法",
-        stem: "柯爾柏格（L. Kohlberg）運用「道德兩難故事（如漢斯偷藥）」進行教學時，強調提供比學生現有階段高一階的論點以引發認知失衡，此稱為？",
-        options: ["A. 鷹架撤除原則", "B. 加一原則（+1 Principle）", "C. 無知之幕原則", "D. 動機替代原則"],
+        id: "r1_9", tier: 3, prize: 800, source: "111 教檢(中) 第14題",
+        stem: "王老師在班會上引導學生討論「漢斯該不該偷藥救妻」的道德兩難故事，並刻意提出比學生現階段高一階的道德論點以引發認知失衡。王老師的做法符合柯爾柏格的何種教學原則？",
+        options: ["A. 價值澄清原則", "B. 加一原則（+1 Principle）", "C. 動機替代原則", "D. 補償正義原則"],
         ans: 1,
         explain: "柯爾柏格研究發現，提供高於學生現階段「一階（+1）」的道德推理最能促發認知失衡與道德躍升；高出太多反而無法理解。"
       },
       {
-        id: "r1_10", tier: 3, prize: 800, source: "最新教檢・羅爾斯正義論",
-        stem: "羅爾斯（J. Rawls）《正義論》中，設計「無知之幕（Veil of Ignorance）」的主要目的為何？",
-        options: ["A. 讓強者能合法獲得最多資源", "B. 消除個人身分偏見，在原初立場訂出公平原則", "C. 廢除所有社會與經濟不平等", "D. 要求每個人無條件犧牲自我"],
+        id: "r1_10", tier: 3, prize: 800, source: "108 教檢(中) 第15題",
+        stem: "羅爾斯（J. Rawls）在《正義論》中提出「無知之幕（Veil of Ignorance）」的思想實驗，其最主要的設計用意為何？",
+        options: ["A. 讓社會菁英能保有既得利益", "B. 遮蔽個人出身、天賦與貧富等偏見，以訂定出公平的正義原則", "C. 要求所有人放棄個人自由以服從國家", "D. 證明道德判斷應以個人主觀好惡為準"],
         ans: 1,
         explain: "在「無知之幕」後，人們不知道自己的出身、天賦與貧富，因此會理性選擇保護最弱勢者的「差異原則」與基本自由平等。"
       },
       {
-        id: "r1_11", tier: 3, prize: 800, source: "最新教檢・主內派 vs 主外派",
-        stem: "載著重傷病患趕赴急診而闖紅燈，若主張「救人動機純正故為善」與「雖違規但救回性命的結果較佳故為善」，分別對應哪兩大倫理學派？",
-        options: ["A. 效益論；義務論", "B. 義務論（主內派）；效益論（主外派）", "C. 德行論；存在主義", "D. 關懷倫理；社群主義"],
+        id: "r1_11", tier: 3, prize: 800, source: "114 模擬考(中) 第18題",
+        stem: "小華為了趕時間載重傷的母親去急診，途中闖了紅燈。甲主張「小華出於救母的良善動機，因此行為是善的」；乙主張「小華雖然違規，但成功救回母親的性命，結果是好的，因此行為是善的」。甲、乙的觀點分別屬於倫理學上的哪兩派？",
+        options: ["A. 快樂論、德行論", "B. 主內派、主外派", "C. 效益論、義務論", "D. 關懷論、正義論"],
         ans: 1,
-        explain: "重動機與內在義務者為「主內派（義務論）」；重外在行為後果與整體效益者為「主外派（效益論／結果論）」。"
+        explain: "重內在動機與義務者為「主內派（如義務論）」；重外在行為結果與整體效益者為「主外派（如效益論／結果論）」。"
       },
       {
-        id: "r1_12", tier: 3, prize: 800, source: "最新教檢・超義務道德",
-        stem: "老師在放學後自願無償留下來輔導弱勢生，這屬於「做了值得讚揚，但不做也不算犯錯」的行為，在倫理學上稱為？",
-        options: ["A. 假言命令", "B. 基本義務", "C. 超義務道德（Supererogation）", "D. 他律服從"],
+        id: "r1_12", tier: 3, prize: 800, source: "109 教檢(小) 第17題",
+        stem: "張老師放學後自願無償留下來，為家境清寒且學習落後的學生進行課後補救教學。這種「做了值得高度讚揚，但不做也不算違反教師基本義務」的行為，在倫理學上稱為？",
+        options: ["A. 假言命令", "B. 基本義務", "C. 超義務道德（Supererogation）", "D. 社會契約"],
         ans: 2,
-        explain: "奧姆森（J. O. Urmson）提出「超義務道德（共榮道德）」，指超越基本義務要求、出於高尚情操的聖賢／英雄式奉獻。"
+        explain: "奧姆森（J. O. Urmson）提出「超義務道德（共榮道德）」，指超越基本義務要求、出於高尚情操的奉獻行為。"
       }
     ];
 
     const ROUND2_QUESTIONS = [
       {
-        id: "r2_1", kw: "芙莉蓮", prize: 500, source: "114 教檢情境改編",
-        stem: "《葬送的芙莉蓮》中勇者欣梅爾即使無人看見仍堅持幫助路人，強調「不是為了回報，而是因為這是應該做的事」。這最契合哪位學者的觀點？",
-        options: ["A. 邊沁", "B. 康德", "C. 霍布斯", "D. 史金納"],
-        ans: 1,
+        id: "r2_1", kw: "芙莉蓮", tags: ["#不計回報", "#勇者欣梅爾"], prize: 500, source: "115 模擬考(小) 第10題",
+        stem: "動畫《葬送的芙莉蓮》中，勇者欣梅爾常常幫助路人，並且不是為了獲得回報或名聲，而是認為「既然有人需要幫助，就應該伸出援手」。從教育倫理學的觀點來看，欣梅爾的行為最符合下列哪一種倫理學立場？",
+        options: ["A. 康德的義務論", "B. 邊沁的效益論", "C. 霍布斯的契約論", "D. 亞里斯多德的德行論"],
+        ans: 0,
         explain: "不計名利回報、純粹出於「應該如此」的義務感而行善，正是康德義務論「善的意志」與「無上命令」的展現。"
       },
       {
-        id: "r2_2", kw: "飢餓遊戲", prize: 600, source: "114 教檢情境改編",
-        stem: "若以羅爾斯「差異原則」檢視《飢餓遊戲》中都城極度富裕、第 12 區極度貧困的現象，下列何者最正確？",
-        options: ["A. 只要總體產值高就符合正義", "B. 社會不平等必須對「最不利者」最有利才算正義", "C. 弱勢者本應接受天命", "D. 所有資源必須完全平均不可有差異"],
-        ans: 1,
-        explain: "羅爾斯差異原則允許合理的社會經濟差異，但前提是此差異必須能使「處境最不利者（弱勢群體）」獲得最大利益。"
+        id: "r2_2", kw: "飢餓遊戲", tags: ["#羅爾斯正義論", "#都城與行政區"], prize: 600, source: "114 模擬考(幼) 第25題",
+        stem: "在電影《飢餓遊戲》中，施惠國由極度富裕的都城統治十二個貧窮的行政區，每年都城強迫各行政區選出年輕人參加生死競技，藉此展示都城的權力並壓制人民。若從羅爾斯（J. Rawls）的《正義論》來分析施惠國的社會制度，下列哪項最符合羅爾斯的正義原則？",
+        options: [
+          "A. 施惠國的資源分配不平等，但只要總體經濟繁榮，即符合正義原則",
+          "B. 施惠國應廢除所有經濟差異，確保每個人的收入完全一致，才符合正義原則",
+          "C. 施惠國的社會與經濟不平等，應以對「處境最不利者」最有利為前提，才符合正義原則",
+          "D. 施惠國透過飢餓遊戲維持社會秩序，符合最大多數人的最大幸福，即為正義"
+        ],
+        ans: 2,
+        explain: "羅爾斯「差異原則」允許合理的社會經濟差異，但前提是此差異必須能使「處境最不利者（弱勢群體）」獲得最大利益。"
       },
       {
-        id: "r2_3", kw: "專注與替代", prize: 400, source: "關懷倫理核心概念",
-        stem: "諾丁斯指出，真正進入關懷關係時，關懷者會全心傾聽對方處境並把自己的能量轉向幫助對方，這兩個心理歷程稱為？",
-        options: ["A. 同化與調適", "B. 專注（Engrossment）與動機替代", "C. 制約與類化", "D. 競爭與淘汰"],
+        id: "r2_3", kw: "專注與替代", tags: ["#諾丁斯", "#關懷心理歷程"], prize: 400, source: "107 教檢(中) 第08題",
+        stem: "諾丁斯（N. Noddings）描述關懷者全神貫注地傾聽被關懷者，並暫時放下自身目標、將能量轉向協助對方的兩個核心心理歷程為何？",
+        options: ["A. 同化與調適", "B. 專注（Engrossment）與動機替代（Motivational Displacement）", "C. 刺激與反應", "D. 選擇與珍視"],
         ans: 1,
         explain: "諾丁斯強調「專注（全神貫注接納對方）」與「動機替代（暫時放下自我目標、以對方需求為優先）」。"
       },
       {
-        id: "r2_4", kw: "中庸之道", prize: 300, source: "德行倫理學",
-        stem: "亞里斯多德認為「勇敢」是位於「魯莽」與「懦弱」之間的適切點，此核心概念稱為？",
-        options: ["A. 無上命令", "B. 中庸之道（Golden Mean）", "C. 最大幸福", "D. 補償正義"],
-        ans: 1,
-        explain: "德行是「過猶不及」之間的中道，透過理性判斷與不斷實踐（行德）養成穩定的品格習慣。"
+        id: "r2_4", kw: "中庸之道", tags: ["#亞里斯多德", "#尼各馬可倫理學"], prize: 300, source: "113 教檢(中) 第19題",
+        stem: "下列何者最符合亞里斯多德（Aristotle）《尼各馬可倫理學》對「德行（Virtue）」的看法？",
+        options: [
+          "A. 德行是天生的，不需透過後天練習",
+          "B. 德行在於遵守普遍無條件的道德律",
+          "C. 德行是過與不及之間的「中庸」，需經由實踐養成習慣",
+          "D. 德行取決於行為能否帶來最大多數人的快樂"
+        ],
+        ans: 2,
+        explain: "亞里斯多德主張德行是「過猶不及」之間的中道，必須透過理性判斷與不斷實踐（行德）養成穩定的品格習慣。"
       },
       {
-        id: "r2_5", kw: "假言命令", prize: 500, source: "康德倫理學",
-        stem: "「如果你想考上理想學校，就應該每天讀書」這類帶有條件與目的性的規則，在康德倫理學中屬於？",
-        options: ["A. 無上命令", "B. 假言命令（Hypothetical Imperative）", "C. 差異原則", "D. 普遍法則"],
+        id: "r2_5", kw: "假言命令", tags: ["#康德倫理學", "#有條件準則"], prize: 500, source: "107 教檢(小) 第13題",
+        stem: "「如果你想考上理想教師甄試，就必須每天按時複習。」這類帶有前提條件的行動準則，在康德倫理學中屬於？",
+        options: ["A. 無上命令（定言令式）", "B. 假言命令（Hypothetical Imperative）", "C. 普遍法則", "D. 絕對義務"],
         ans: 1,
         explain: "康德區分「假言命令（若要 X，則須 Y，屬工具性）」與「無上／定言命令（無條件必須遵守的道德律）」。"
       },
       {
-        id: "r2_6", kw: "補償性正義", prize: 700, source: "教育正義與政策",
-        stem: "教育部推動「偏鄉學校教育優先區計畫」，給予文化不利地區更多經費與師資，這最體現哪一種正義？",
-        options: ["A. 補償性正義", "B. 報應性正義", "C. 形式均等", "D. 市場競爭正義"],
-        ans: 0,
-        explain: "針對先天或環境處於弱勢者給予額外資源彌補起點落差，即為「補償性正義」（亦與羅爾斯差異原則相呼應）。"
-      },
-      {
-        id: "r2_7", kw: "杜威道德觀", prize: 400, source: "實用主義倫理學",
-        stem: "杜威（J. Dewey）認為道德教育不應只是死背教條，而應在真實社會情境中透過省思與經驗改造培養，其道德發展最高層次為？",
-        options: ["A. 本能衝動層次", "B. 社會習俗層次", "C. 良心自律層次", "D. 外在獎懲層次"],
-        ans: 2,
-        explain: "杜威三層次：前道德（本能衝動）→ 習俗道德（盲從傳統）→ 良心自律（能以理性批判並反思選擇）。"
-      },
-      {
-        id: "r2_8", kw: "社群主義", prize: 500, source: "當代倫理學",
-        stem: "麥金泰（A. MacIntyre）等社群主義者批評自由主義過於個人化，他們特別強調品德養成離不開什麼？",
-        options: ["A. 孤立的個人理性計算", "B. 社群的傳統、共同善與歸屬感", "C. 純粹的物質獎賞", "D. 嚴刑峻法"],
+        id: "r2_6", kw: "教育優先區", tags: ["#偏鄉補助", "#正義理念"], prize: 700, source: "108 教檢(小) 第21題",
+        stem: "教育部推動「教育優先區計畫」，針對偏鄉及文化不利地區學校提供額外經費與師資補助。此政策最符合下列哪一種正義理念？",
+        options: ["A. 報應性正義", "B. 補償性正義", "C. 形式均等正義", "D. 市場競爭正義"],
         ans: 1,
-        explain: "社群主義認為「自我」是在特定社群脈絡與文化敘事中形塑的，品德教育應重視社群共善與實踐傳統。"
+        explain: "針對先天或環境處於弱勢者給予額外資源以彌補起點落差，即為「補償性正義」（亦與羅爾斯差異原則相呼應）。"
       },
       {
-        id: "r2_9", kw: "荀子性惡論", prize: 300, source: "中國教育倫理思想",
-        stem: "荀子主張「人之性惡，其善者偽也」，其中「化性起偽」對教育倫理的啟示為何？",
-        options: ["A. 放任學生自然發展即可", "B. 透過後天禮法、師長引導與積累學習以成善", "C. 人性無法改變，教育無用", "D. 只靠內心良知不需外在規範"],
+        id: "r2_7", kw: "杜威道德觀", tags: ["#三層次順序", "#反對背誦教條"], prize: 400, source: "106 教檢(中) 第11題",
+        stem: "杜威（J. Dewey）認為道德教育不應只是背誦教條，其提出的道德發展三個層次依序為何？",
+        options: ["A. 本能衝動 → 社會習俗 → 良心自律", "B. 避罰服從 → 尋求認可 → 普遍倫理", "C. 自我生存 → 自我犧牲 → 均等關懷", "D. 無律期 → 他律期 → 自律期"],
+        ans: 0,
+        explain: "杜威三層次：前道德（本能衝動）→ 習俗道德（盲從社會習俗）→ 良心自律（能以理性批判並反思選擇）。"
+      },
+      {
+        id: "r2_8", kw: "社群主義", tags: ["#麥金泰", "#批判自由主義"], prize: 500, source: "105 教檢(中) 第20題",
+        stem: "麥金泰（A. MacIntyre）等社群主義者批判自由主義過度原子化，他們認為品德養成離不開下列何者？",
+        options: ["A. 孤立的個人功利計算", "B. 社群的共同善、歷史傳統與歸屬感", "C. 絕對的價值中立與放任", "D. 嚴格的體罰與外在制約"],
+        ans: 1,
+        explain: "社群主義認為「自我」是在特定社群脈絡與文化敘事中形塑的，品德教育應重視社群共善、傳統與歸屬感。"
+      },
+      {
+        id: "r2_9", kw: "化性起偽", tags: ["#荀子性惡論", "#後天教化"], prize: 300, source: "104 教檢(中) 第07題",
+        stem: "荀子主張「人之性惡，其善者偽也」，強調「化性起偽」以積善成德。此主張對教育倫理最大的啟示為何？",
+        options: ["A. 應放任學生本性自然發展", "B. 必須重視後天師法、禮義與環境教化", "C. 人性本惡無法改變，教育無用", "D. 只要依靠內心良知即能自發為善"],
         ans: 1,
         explain: "「偽」指人為努力。荀子高度重視教育、師法與禮義規範，認為後天教化能轉化本性、積善成德。"
       },
       {
-        id: "r2_10", kw: "三期六階段", prize: 600, source: "柯爾柏格道德認知",
-        stem: "柯爾柏格道德發展論中，「為了不被大家討厭、想當個乖寶寶」屬於哪一個階段？",
-        options: ["A. 避罰服從取向（第 1 階段）", "B. 相對功利取向（第 2 階段）", "C. 尋求認可／好孩子取向（第 3 階段）", "D. 社會契約取向（第 5 階段）"],
+        id: "r2_10", kw: "好孩子取向", tags: ["#柯爾柏格", "#三期六階段"], prize: 600, source: "104 教檢(小) 第16題",
+        stem: "柯爾柏格（L. Kohlberg）的道德發展論中，學生因為「不想被同學討厭、想當老師眼中的好孩子」而遵守班規，屬於哪一個階段？",
+        options: ["A. 第 1 階段：避罰服從取向", "B. 第 2 階段：相對功利取向", "C. 第 3 階段：尋求認可（好孩子）取向", "D. 第 5 階段：社會契約取向"],
         ans: 2,
         explain: "第 3 階段屬「習俗道德期」，重視人際關係和諧與他人讚許（好孩子／尋求認可取向）。"
       },
       {
-        id: "r2_11", kw: "價值澄清法", prize: 400, source: "品德教學法",
-        stem: "拉思斯（L. Raths）等人提出的「價值澄清法」包含「選擇、珍視、行動」三大歷程，其最主要的教學特色是？",
-        options: ["A. 由老師直接灌輸唯一標準答案", "B. 協助學生自由反思、公開珍視並付諸行動", "C. 用體罰強制學生遵守校規", "D. 只強調背誦倫理名言"],
+        id: "r2_11", kw: "價值澄清法", tags: ["#拉思斯", "#教學三大歷程"], prize: 400, source: "105 教檢(小) 第14題",
+        stem: "拉思斯（L. Raths）等人提出的「價值澄清法」反對權威灌輸，其教學核心歷程依序為下列何者？",
+        options: ["A. 講述、背誦、考試", "B. 選擇、珍視、行動", "C. 觀察、模仿、強化", "D. 身教、對話、肯定"],
         ans: 1,
         explain: "價值澄清法反對權威灌輸，強調透過選擇（自由選擇、深思熟慮）、珍視（滿意並公開肯定）與行動（實踐且重複）建立個人價值。"
       },
       {
-        id: "r2_12", kw: "品德教育源頭", prize: 700, source: "當代品德教育",
-        stem: "當代學校大力推動的「品德教育（Character Education）」強調知善、樂善、行善與養成良好習慣，其哲學理論源頭最接近下列何者？",
-        options: ["A. 亞里斯多德德行倫理學", "B. 行為主義操作制約", "C. 道德相對主義", "D. 虛無主義"],
+        id: "r2_12", kw: "品德教育", tags: ["#知善樂善行善", "#哲學理論源頭"], prize: 700, source: "106 教檢(小) 第19題",
+        stem: "當代學校推動「品德教育（Character Education）」強調知善、樂善、行善與養成良好品格習慣，其最主要的哲學理論源頭為下列何者？",
+        options: ["A. 亞里斯多德的德行倫理學", "B. 邊沁的量的效益論", "C. 道德相對主義", "D. 邏輯實證論"],
         ans: 0,
-        explain: "當代品德教育（如 Lickona 知善、愛善、行善）深受亞里斯多德德行論影響，強調透過實踐與榜樣內化品格習慣。"
+        explain: "當代品德教育（如 Lickona 知善、樂善、行善）深受亞里斯多德德行論影響，強調透過實踐與榜樣內化品格習慣。"
       }
     ];
 
     const BONUS_QUESTIONS = [
       {
-        id: "b_1", prize: 400, source: "歷屆教檢・關懷倫理學",
-        stem: "下列關於諾丁斯（N. Noddings）關懷倫理學的敘述，何者最為正確？",
-        options: [
-          "A. 主張以普遍抽象的正義原則作為最高判斷標準",
-          "B. 強調具體情境脈絡中的情感連結與關係回應",
-          "C. 認為品德教育應以嚴格懲戒建立外在規範",
-          "D. 要求關懷者永遠犧牲自我且不可顧及自身需求"
-        ],
-        ans: 1,
-        explain: "諾丁斯關懷倫理學重視具體人際脈絡、情感共鳴與「專注、動機替代」，反對過度抽象冷漠的普遍法則。"
-      },
-      {
-        id: "b_2", prize: 400, source: "歷屆教檢・效益論比較",
-        stem: "彌爾（J. S. Mill）說「寧做不滿足的蘇格拉底，不做滿足的豬」，這句名言主要在強調什麼倫理主張？",
-        options: [
-          "A. 快樂只能計算數量多寡",
-          "B. 心靈與理性的快樂在「質」上高於感官快樂",
-          "C. 道德判斷完全不應考慮行為後果",
-          "D. 人生應追求禁慾並拒絕所有快樂"
-        ],
-        ans: 1,
-        explain: "彌爾修正邊沁「量的效益論」，提出「質的效益論」，認為精神與理智層面的高層次快樂優於單純的感官享樂。"
-      },
-      {
-        id: "b_3", prize: 400, source: "歷屆教檢・康德義務論",
-        stem: "依據康德（I. Kant）的「無上命令（定言令式）」，教師在面對教學兩難時應秉持下列何種立場？",
-        options: [
-          "A. 只要大多數學生受惠，偶爾欺騙家長也無妨",
-          "B. 依校方考績獎金高低決定是否幫助學生",
-          "C. 堅守能普遍化為道德法則的義務，且不把學生當工具",
-          "D. 完全順從社會習俗與多數人的意見即可"
-        ],
-        ans: 2,
-        explain: "康德義務論強調「普遍化原則」與「把人當目的而非手段」，反對以功利結果合理化說謊或工具化他人。"
-      },
-      {
-        id: "b_4", prize: 400, source: "歷屆教檢・皮亞傑道德發展",
-        stem: "小華認為「班規是大家一起討論出來的，如果大家同意就可以修改」，依皮亞傑理論，小華處於哪個階段？",
-        options: [
-          "A. 無律期",
-          "B. 他律道德期",
-          "C. 自律道德期",
-          "D. 避罰服從期"
-        ],
+        id: "b_1", prize: 400, source: "103 教檢(中) 第18題",
+        stem: "小美認為「班規是全班一起訂出來的，如果大家覺得不合理，可以開班會投票修改」。依據皮亞傑（J. Piaget）的道德發展理論，小美處於哪個階段？",
+        options: ["A. 無律期", "B. 他律道德期", "C. 自律道德期", "D. 道德現實期"],
         ans: 2,
         explain: "自律道德期兒童理解規則是人際合作與民主協商的產物，可以經由共同同意修改，且判斷對錯會考量動機。"
       },
       {
-        id: "b_5", prize: 400, source: "歷屆教檢・羅爾斯正義論",
-        stem: "依據羅爾斯（J. Rawls）的「差異原則」，下列哪一種教育資源分配方式最符合社會正義？",
+        id: "b_2", prize: 400, source: "102 教檢(中) 第13題",
+        stem: "孟子主張性善論，認為人皆有「惻隱、羞惡、辭讓、是非」四端之心，其中「惻隱之心」對應於哪一項德目？",
+        options: ["A. 仁之端", "B. 義之端", "C. 禮之端", "D. 智之端"],
+        ans: 0,
+        explain: "孟子四端：惻隱之心，仁之端也；羞惡之心，義之端也；辭讓之心，禮之端也；是非之心，智之端也。"
+      },
+      {
+        id: "b_3", prize: 400, source: "102 教檢(小) 第22題",
+        stem: "在效益論的架構下，若老師堅持「雖然說一次善意的謊言能讓當下大家開心，但長期而言破壞誠信規則會造成更大傷害，因此仍應遵守誠實規則」，這屬於哪一種效益論？",
+        options: ["A. 行為效益論（Act Utilitarianism）", "B. 規則效益論（Rule Utilitarianism）", "C. 量的效益論", "D. 利己主義"],
+        ans: 1,
+        explain: "「規則效益論」重視遵守能為社會帶來長期最大整體效益的普遍規則（如誠實），而非只計算單一行為當下的快樂。"
+      },
+      {
+        id: "b_4", prize: 400, source: "101 教檢(中) 第15題",
+        stem: "下列哪一位學者主張「道德教育應建立在師生真誠的相遇與『我—你（I-Thou）』對話關係上」，而非將學生視為『我—它（I-It）』的客體？",
+        options: ["A. 布伯（M. Buber）", "B. 史金納（B. F. Skinner）", "C. 桑代克（E. L. Thorndike）", "D. 帕夫洛夫（I. Pavlov）"],
+        ans: 0,
+        explain: "存在主義哲學家布伯（Martin Buber）提出「我—你（I-Thou）」與「我—它（I-It）」關係，強調師生應以平等真誠的主體相遇。"
+      },
+      {
+        id: "b_5", prize: 400, source: "101 教檢(小) 第11題",
+        stem: "老師發現小明作弊，若依據「報應性正義（Retributive Justice）」或「懲罰的應報論」觀點，給予處罰的主要正當理由為何？",
         options: [
-          "A. 所有學校不論城鄉一律發放完全相同的經費",
-          "B. 經費優先撥給升學率最高的明星學校",
-          "C. 容許資源分配不均，但必須讓最弱勢的學生獲得最大利益",
-          "D. 完全交由市場自由競爭決定學校資源"
+          "A. 為了殺雞儆猴嚇阻其他同學",
+          "B. 為了輔導小明未來不再犯錯",
+          "C. 因為作弊本身是不對的，犯錯就應承擔相稱的懲罰",
+          "D. 為了維持班級整體成績排名"
         ],
         ans: 2,
-        explain: "羅爾斯差異原則主張：社會與經濟上的不平等唯有在「對處境最不利者最有利」的前提下才具備正當性。"
+        explain: "應報論（報應性正義）著眼於過去已發生的錯誤行為本身，主張「善有善報、惡有惡報」，犯錯即應受相稱處罰（A 屬威嚇論、B 屬感化論）。"
       },
       {
-        id: "b_6", prize: 400, source: "歷屆教檢・柯爾柏格道德教學",
-        stem: "教師運用柯爾柏格道德兩難故事進行班級討論時，下列哪一種引導策略最能促進學生道德階段提升？",
-        options: [
-          "A. 直接宣布老師認為唯一正確的標準答案",
-          "B. 提供比學生現有道德階段高出一階的論點引發思考",
-          "C. 給予比學生高出三階以上的哲學理論直接講授",
-          "D. 避免任何觀點衝突以維持課堂和諧"
-        ],
+        id: "b_6", prize: 400, source: "100 教檢(中) 第17題",
+        stem: "有關彼得斯（R. S. Peters）提出的教育規準「合價值性、合認知性、合自願性」，在教育倫理上特別反對下列哪一種教學方式？",
+        options: ["A. 啟發式討論", "B. 灌輸（Indoctrination）與強迫", "C. 合作學習", "D. 反思日記"],
         ans: 1,
-        explain: "柯爾柏格「加一原則（+1 Principle）」指出，高於學生現階段一階的道德推理最能引發認知失衡並促進成長。"
+        explain: "彼得斯「合自願性」與「合認知性」強調尊重學習者的理性與自由意志，堅決反對不給理由的權威灌輸（Indoctrination）與強迫。"
       },
       {
-        id: "b_7", prize: 400, source: "歷屆教甄・姬莉根關懷階段",
-        stem: "姬莉根（C. Gilligan）認為女性關懷倫理發展到最高階段時，其核心特徵為何？",
+        id: "b_7", prize: 400, source: "100 教檢(小) 第08題",
+        stem: "柯爾柏格道德發展論的最高階段（第 6 階段：普遍倫理原則取向），其道德判斷的最高依據為何？",
         options: [
-          "A. 只顧及自身利益與生存安全",
-          "B. 無條件犧牲自我以迎合他人期待",
-          "C. 兼顧自己與他人的需求，落實均等與不傷害的關懷",
-          "D. 嚴格遵守法律條文不帶私人情感"
+          "A. 避免受到懲罰",
+          "B. 嚴格遵守現行國家法律",
+          "C. 符合多數人投票的社會契約",
+          "D. 基於良心所認同的普遍正義與人類尊嚴原則"
         ],
-        ans: 2,
-        explain: "姬莉根最高（第三）階段超越了第二階段的單向自我犧牲，強調在關係中同時善待自己與他人（均等與不傷害）。"
+        ans: 3,
+        explain: "柯爾柏格第 6 階段屬於後習俗道德期最高段，以內在良心與普遍人權、正義及尊嚴作為最高道德準則，甚至可超越不公的惡法。"
       },
       {
-        id: "b_8", prize: 400, source: "歷屆教檢・中西方品德教育",
-        stem: "下列哪一位學者主張「人之性惡，其善者偽也」，強調必須透過後天禮法與師長教化才能積善成德？",
-        options: [
-          "A. 孟子",
-          "B. 荀子",
-          "C. 盧梭",
-          "D. 莊子"
-        ],
+        id: "b_8", prize: 400, source: "99 教檢(中) 第14題",
+        stem: "教師在課堂上與學生訂定班級公約，強調「若有人違反公約造成他人受損，重點不在單純懲罰，而是讓犯錯者承擔責任、修復與受害者的關係」，此理念稱為？",
+        options: ["A. 應報式正義", "B. 修復式正義（Restorative Justice）", "C. 零容忍政策", "D. 形式正義"],
         ans: 1,
-        explain: "荀子主張性惡論與「化性起偽」，高度重視後天教育、環境與師法引導；孟子則主張性善論與四端之心。"
+        explain: "「修復式正義」強調透過真誠對話、承擔責任與彌補傷害來修復人際與社群關係，是當代校園輔導與正向管教的重要理念。"
       }
     ];
 
@@ -2627,15 +1919,18 @@
       document.getElementById("r2-play").classList.remove("hidden");
 
       const boxNum = ROUND2_QUESTIONS.findIndex(x => x.id === q.id) + 1;
-      document.getElementById("r2-q-badge").textContent = `#${boxNum}　${q.kw}`;
+      document.getElementById("r2-q-badge").textContent = `寶箱 ${boxNum}｜${q.kw}`;
       document.getElementById("r2-prize-badge").textContent = state.r2.revealed ? `🎉 隱藏獎金：$${q.prize}！` : "🎁 隱藏獎金：???";
 
       const kwStage = document.getElementById("r2-kw-stage");
       const stemEl = document.getElementById("r2-stem");
       const optsEl = document.getElementById("r2-opts");
 
-      document.getElementById("r2-kw-num").textContent = `#${boxNum}`;
       document.getElementById("r2-kw-big").textContent = q.kw;
+      const tags = Array.isArray(q.tags) ? q.tags : [];
+      document.getElementById("r2-kw-tags").innerHTML = tags.map(tag => `
+        <span style="font-size:38px; font-weight:900; color:#B45309; background:#FFFFFF; border:3px solid #F59E0B; padding:6px 26px; border-radius:999px; box-shadow:0 4px 0 #FDE68A;">${tag}</span>
+      `).join("");
 
       kwStage.classList.toggle("hidden", state.r2.questionShown);
       stemEl.classList.toggle("hidden", !state.r2.questionShown);
@@ -2765,7 +2060,15 @@
       state.pendingSettle = onSettle;
       document.getElementById("exp-tag").textContent = q.kw ? `🎁 隱藏獎金 $${q.prize}` : `★ 獎金 $${q.prize}`;
       document.getElementById("exp-ans").textContent = `✅ 正確答案：${q.options[q.ans]}`;
-      document.getElementById("exp-body").textContent = q.explain;
+      document.getElementById("exp-body-text").textContent = q.explain;
+      const srcEl = document.getElementById("exp-source");
+      if (q.source && q.source.trim()) {
+        srcEl.textContent = `📚 題目來源：${q.source}`;
+        srcEl.classList.remove("hidden");
+      } else {
+        srcEl.textContent = "";
+        srcEl.classList.add("hidden");
+      }
       document.getElementById("exp-close-btn").textContent = onSettle ? "🪙 講解完畢，結算分數！" : "👌 關閉詳解";
       document.getElementById("modal-explain").classList.remove("hidden");
     }
@@ -2845,16 +2148,6 @@
       }).join("");
       document.getElementById("bonus-reveal-btn").textContent = "🔍 再次查看詳解";
       openExplainModal(q, null);
-    }
-
-    function bonusStep(dir) {
-      state.bonus.idx = (state.bonus.idx + dir + BONUS_QUESTIONS.length) % BONUS_QUESTIONS.length;
-      state.bonus.showAns = false;
-      renderBonus();
-    }
-    function bonusToggleAns() {
-      state.bonus.showAns = !state.bonus.showAns;
-      document.getElementById("bonus-ans-box").classList.toggle("hidden", !state.bonus.showAns);
     }
 
     function renderPodium() {
