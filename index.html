@@ -777,8 +777,8 @@
               <div id="cf-sub-title" style="font-size:20px; font-weight:800; color:#64748B;"></div>
             </div>
             <div style="display:flex; align-items:center; gap:8px;">
-              <button id="cf-mode-r1" class="btn btn-blue" style="font-size:19px;" onclick="setCFMode(1)">🔨 一賽：純分數</button>
-              <button id="cf-mode-r2" class="btn btn-ghost" style="font-size:19px;" onclick="setCFMode(2)">🎁 二賽：派代表遊戲</button>
+              <button id="cf-mode-r1" class="btn btn-blue" style="font-size:19px;" onclick="setCFMode(1)">🔨 一賽</button>
+              <button id="cf-mode-r2" class="btn btn-ghost" style="font-size:19px;" onclick="setCFMode(2)">🎁 二賽</button>
               <button class="btn btn-ghost" style="font-size:19px;" onclick="closeCF()">✖ 結束抽卡</button>
             </div>
           </div>
@@ -2775,7 +2775,7 @@
 
     function renderCFHeader() {
       const isR2 = state.cf.mode === 2;
-      document.getElementById("cf-main-title").textContent = isR2 ? "機會與命運（二賽・派代表大翻盤）" : "機會與命運（一賽・純分數）";
+      document.getElementById("cf-main-title").textContent = isR2 ? "機會與命運（派代表大翻盤）" : "機會與命運（純分數）";
       document.getElementById("cf-sub-title").textContent = isR2
         ? "由低至高翻盤抽卡！包含終極密碼、搶筆、圈圈叉叉、盲測 30 秒等高波動遊戲！"
         : "依目前資金「由低至高」輪流翻盤抽卡！";
