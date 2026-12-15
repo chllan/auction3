@@ -472,7 +472,7 @@
       background: #FFFFFF;
       border-radius: 24px;
       border: 4px solid #E2E8F0;
-      padding: 18px 22px;
+      padding: 16px 22px;
       display: flex;
       flex-direction: column;
       gap: 12px;
@@ -482,17 +482,17 @@
     .right-col {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
       min-height: 0;
     }
     .side-box {
       background: #FFFFFF;
       border-radius: 20px;
       border: 3px solid #E2E8F0;
-      padding: 10px 12px;
+      padding: 8px 10px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 6px;
     }
 
     .q-header {
@@ -505,7 +505,7 @@
     .q-badge {
       font-size: 24px;
       font-weight: 900;
-      padding: 6px 16px;
+      padding: 5px 16px;
       border-radius: 999px;
       background: #EFF6FF;
       color: #0369A1;
@@ -515,22 +515,22 @@
     .q-stem {
       font-weight: 900;
       color: #0F172A;
-      line-height: 1.28;
-      padding: 10px 14px;
+      line-height: 1.25;
+      padding: 12px 18px;
       border-radius: 18px;
       background: #FFFBEB;
       border: 3px solid #FDE68A;
       flex-shrink: 0;
     }
-    .q-stem.sz-xl { font-size: 56px; }
-    .q-stem.sz-lg { font-size: 48px; }
-    .q-stem.sz-md { font-size: 40px; }
-    .q-stem.sz-sm { font-size: 34px; }
+    .q-stem.sz-xl { font-size: 62px; }
+    .q-stem.sz-lg { font-size: 54px; }
+    .q-stem.sz-md { font-size: 46px; }
+    .q-stem.sz-sm { font-size: 40px; }
 
     .opts-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 10px;
+      gap: 12px;
       flex: 1;
       min-height: 0;
       align-content: center;
@@ -541,32 +541,32 @@
     .opt-card {
       display: flex;
       align-items: center;
-      gap: 14px;
-      padding: 10px 16px;
+      gap: 16px;
+      padding: 12px 18px;
       border-radius: 18px;
       border: 3px solid #CBD5E1;
       background: #F8FAFC;
       font-weight: 900;
       color: #0F172A;
-      line-height: 1.22;
+      line-height: 1.2;
       transition: all 0.2s ease;
     }
-    .opt-card.sz-lg { font-size: 48px; }
-    .opt-card.sz-md { font-size: 39px; }
-    .opt-card.sz-sm { font-size: 32px; }
+    .opt-card.sz-lg { font-size: 52px; }
+    .opt-card.sz-md { font-size: 45px; }
+    .opt-card.sz-sm { font-size: 38px; }
     .opt-card.correct {
       background: linear-gradient(135deg, #ECFDF5, #D1FAE5);
       border-color: #059669;
       box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.3);
     }
     .opt-letter {
-      width: 58px;
-      height: 58px;
+      width: 62px;
+      height: 62px;
       border-radius: 50%;
       background: linear-gradient(135deg, #FDE047, #F59E0B);
       border: 3px solid #B45309;
       color: #0F172A;
-      font-size: 34px;
+      font-size: 36px;
       font-weight: 900;
       display: flex;
       align-items: center;
@@ -577,15 +577,15 @@
     /* 緊湊倒數計時器（僅保留 -5秒 / +5秒） */
     .timer-display {
       font-family: var(--font-num);
-      font-size: 54px;
+      font-size: 46px;
       font-weight: 900;
       text-align: center;
       color: #0F172A;
       background: #F8FAFC;
       border: 3px solid #CBD5E1;
-      border-radius: 16px;
-      padding: 4px 0;
-      line-height: 1.1;
+      border-radius: 14px;
+      padding: 2px 0;
+      line-height: 1.08;
     }
     .timer-display.warn {
       background: #FFF1F2;
@@ -600,33 +600,34 @@
     }
     .timer-row .btn {
       flex: 1;
-      padding: 6px 4px;
-      font-size: 19px;
+      padding: 5px 4px;
+      font-size: 18px;
     }
 
-    /* 右側 5 組作答／下注控台 */
+    /* 右側 5 組作答／下注控台（精準高度分配，5 組完整顯示不裁切） */
     .team-ctrl-list {
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 5px;
       flex: 1;
       min-height: 0;
-      overflow-y: auto;
+      justify-content: space-between;
     }
     .tc-row {
-      border-radius: 14px;
+      border-radius: 13px;
       border: 2px solid #CBD5E1;
-      padding: 6px 8px;
+      padding: 5px 8px;
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 4px;
     }
     .tc-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 20px;
+      font-size: 19px;
       font-weight: 900;
+      line-height: 1.1;
     }
     .tc-opts {
       display: grid;
@@ -635,10 +636,10 @@
     }
     .tc-opt-btn {
       font-family: var(--font-main);
-      font-size: 20px;
+      font-size: 19px;
       font-weight: 900;
-      padding: 5px 0;
-      border-radius: 9px;
+      padding: 3px 0;
+      border-radius: 8px;
       border: 2px solid #CBD5E1;
       background: #FFFFFF;
       color: #334155;
@@ -1136,9 +1137,9 @@
                 <div class="set-row">
                   <span>⏳ 預設討論倒數</span>
                   <div class="seg-group">
-                    <button id="time-30" class="seg-btn" onclick="setDefaultTime(30)">30 秒</button>
-                    <button id="time-45" class="seg-btn active-blue" onclick="setDefaultTime(45)">45 秒</button>
-                    <button id="time-60" class="seg-btn" onclick="setDefaultTime(60)">60 秒</button>
+                    <button id="time-15" class="seg-btn" onclick="setDefaultTime(15)">15 秒</button>
+                    <button id="time-20" class="seg-btn" onclick="setDefaultTime(20)">20 秒</button>
+                    <button id="time-30" class="seg-btn active-blue" onclick="setDefaultTime(30)">30 秒</button>
                   </div>
                 </div>
               </div>
@@ -1219,7 +1220,7 @@
 
             <div class="right-col">
               <div class="side-box">
-                <div id="r1-timer" class="timer-display">45</div>
+                <div id="r1-timer" class="timer-display">30</div>
                 <div class="timer-row">
                   <button class="btn btn-ghost" onclick="adjustTimer(-5)">-5秒</button>
                   <button id="r1-t-toggle" class="btn btn-blue" onclick="toggleTimer('r1')">▶️ 開始</button>
@@ -1228,12 +1229,12 @@
               </div>
 
               <div class="side-box" style="flex:1; min-height:0;">
-                <div style="display:flex; align-items:center; justify-content:space-between; font-size:22px; font-weight:900;">
+                <div style="display:flex; align-items:center; justify-content:space-between; font-size:20px; font-weight:900;">
                   <span>📝 各組作答</span>
-                  <button class="btn btn-ghost" style="padding:3px 10px; font-size:17px;" onclick="r1ClearChoices()">清空</button>
+                  <button class="btn btn-ghost" style="padding:2px 10px; font-size:16px;" onclick="r1ClearChoices()">清空</button>
                 </div>
                 <div id="r1-team-ctrls" class="team-ctrl-list"></div>
-                <button id="r1-reveal-btn" class="btn btn-pink" style="padding:12px 10px; font-size:25px; width:100%;" onclick="r1Reveal()">📢 公布答案與詳解</button>
+                <button id="r1-reveal-btn" class="btn btn-pink" style="padding:10px 8px; font-size:23px; width:100%;" onclick="r1Reveal()">📢 公布答案與詳解</button>
               </div>
             </div>
           </div>
@@ -1260,13 +1261,20 @@
                 </div>
                 <button class="btn btn-ghost" style="padding:6px 16px; font-size:22px;" onclick="r2BackLobby()">↩️ 回 12 格寶箱</button>
               </div>
-              <div id="r2-stem" class="q-stem sz-lg"></div>
-              <div id="r2-opts" class="opts-grid"></div>
+              <!-- 第二賽制：先看關鍵字與下注階段（大標＝關鍵字、小標＝#編號） -->
+              <div id="r2-kw-stage" style="flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:20px; border-radius:22px; background:linear-gradient(155deg, #FFFBEB 0%, #FEF3C7 100%); border:4px solid #F59E0B; padding:24px; text-align:center;">
+                <div id="r2-kw-num" style="font-size:38px; font-weight:900; color:#B45309; background:#FFFFFF; border:3px solid #F59E0B; padding:4px 26px; border-radius:999px;">#1</div>
+                <div id="r2-kw-big" style="font-size:112px; font-weight:900; color:#0F172A; line-height:1.1; letter-spacing:4px;">關鍵字</div>
+                <div style="font-size:30px; font-weight:900; color:#92400E;">💰 請各組先依關鍵字於右側完成下注，再揭曉題目！</div>
+                <button class="btn btn-pink" style="padding:18px 46px; font-size:34px; margin-top:8px;" onclick="r2ShowQuestion()">📖 揭曉題目並開始倒數！</button>
+              </div>
+              <div id="r2-stem" class="q-stem sz-lg hidden"></div>
+              <div id="r2-opts" class="opts-grid hidden"></div>
             </div>
 
             <div class="right-col">
               <div class="side-box">
-                <div id="r2-timer" class="timer-display">45</div>
+                <div id="r2-timer" class="timer-display">30</div>
                 <div class="timer-row">
                   <button class="btn btn-ghost" onclick="adjustTimer(-5)">-5秒</button>
                   <button id="r2-t-toggle" class="btn btn-blue" onclick="toggleTimer('r2')">▶️ 開始</button>
@@ -1275,12 +1283,12 @@
               </div>
 
               <div class="side-box" style="flex:1; min-height:0;">
-                <div style="display:flex; align-items:center; justify-content:space-between; font-size:21px; font-weight:900;">
+                <div style="display:flex; align-items:center; justify-content:space-between; font-size:20px; font-weight:900;">
                   <span>💰 下注與作答</span>
-                  <button class="btn btn-ghost" style="padding:3px 10px; font-size:17px;" onclick="r2ClearChoices()">清空</button>
+                  <button class="btn btn-ghost" style="padding:2px 10px; font-size:16px;" onclick="r2ClearChoices()">清空</button>
                 </div>
                 <div id="r2-team-ctrls" class="team-ctrl-list"></div>
-                <button id="r2-reveal-btn" class="btn btn-purple" style="padding:12px 10px; font-size:24px; width:100%;" onclick="r2Reveal()">🎁 開獎與詳解</button>
+                <button id="r2-reveal-btn" class="btn btn-purple" style="padding:10px 8px; font-size:23px; width:100%;" onclick="r2Reveal()">🎁 開獎與詳解</button>
               </div>
             </div>
           </div>
@@ -1297,8 +1305,8 @@
                   <button class="btn btn-ghost" style="padding:6px 14px; font-size:22px;" onclick="bonusStep(1)">下一題 ➡️</button>
                 </div>
               </div>
-              <div id="bonus-stem" class="q-stem sz-xl" style="flex:1; display:flex; align-items:center;"></div>
-              <div id="bonus-ans-box" class="hidden" style="padding:18px 22px; border-radius:20px; background:#ECFDF5; border:4px solid #10B981; font-size:36px; font-weight:900; color:#065F46; line-height:1.35;"></div>
+              <div id="bonus-stem" class="q-stem sz-lg" style="flex:1; min-height:0; overflow-y:auto; display:flex; align-items:center; justify-content:center; padding:24px 28px; line-height:1.4;"></div>
+              <div id="bonus-ans-box" class="hidden" style="flex-shrink:0; padding:18px 24px; border-radius:20px; background:#ECFDF5; border:4px solid #10B981; font-size:36px; font-weight:900; color:#065F46; line-height:1.35;"></div>
             </div>
 
             <div class="right-col">
@@ -1311,9 +1319,9 @@
                 </div>
               </div>
               <div class="side-box" style="flex:1; min-height:0;">
-                <div style="font-size:22px; font-weight:900;">⚡ 哪組搶答成功？（+$400）</div>
+                <div style="font-size:21px; font-weight:900;">⚡ 哪組搶答成功？（+$400）</div>
                 <div id="bonus-team-btns" style="display:flex; flex-direction:column; gap:8px; flex:1; justify-content:center;"></div>
-                <button class="btn btn-mint" style="padding:12px; font-size:24px; width:100%;" onclick="bonusToggleAns()">👀 顯示／隱藏正確改法</button>
+                <button class="btn btn-mint" style="padding:10px; font-size:23px; width:100%;" onclick="bonusToggleAns()">👀 顯示／隱藏正確改法</button>
               </div>
             </div>
           </div>
@@ -1484,7 +1492,7 @@
       let bgmOn = false;
       let bgmTimer = null;
       let bgmStep = 0;
-      let bgmDuck = 1.0; // 1.0 正常, 0.3 倒數壓低, 0.0 最後5秒完全靜音
+      let bgmDuck = 1.0;
 
       const MELODY = [
         659, 659, 0, 659, 0, 523, 659, 0, 784, 0, 0, 0, 392, 0, 0, 0,
@@ -1558,7 +1566,6 @@
           [523, 659, 784, 1046].forEach((f, i) => playTone(f, 0.18, "square", 0.2, i * 0.1));
         },
         tick(urgent = false) {
-          // 倒數提示音特別放大！最後 5 秒雙重急促滴答
           if (urgent) {
             playTone(1180, 0.08, "square", 0.34, 0);
             playTone(880, 0.08, "square", 0.3, 0.12);
@@ -1578,7 +1585,6 @@
        2. 完整題庫（第一賽制 12 題 + 第二賽制 12 題 + 除錯搶答 8 題 = 32 題）
        ========================================================================= */
     const ROUND1_QUESTIONS = [
-      // ★ 基礎題（4 題，獎金 $300）
       {
         id: "r1_1", tier: 1, prize: 300, source: "教檢經典・諾丁斯關懷倫理",
         stem: "諾丁斯（N. Noddings）提倡的關懷倫理學中，推動品德教育的「四大方法」依序為身教、對話、實踐與下列何者？",
@@ -1607,8 +1613,6 @@
         ans: 1,
         explain: "他律期兒童採「道德現實論」，認為規則不可更改，並依結果大小（例如打破 15 個杯子比故意打破 1 個杯子壞）來判斷嚴重性。"
       },
-
-      // ★★ 進階題（4 題，獎金 $500）
       {
         id: "r1_5", tier: 2, prize: 500, source: "歷屆教甄・姬莉根關懷倫理",
         stem: "姬莉根（C. Gilligan）反對柯爾柏格偏重男性正義觀點，她提出女性關懷道德發展的三階段，最高階段為何？",
@@ -1637,8 +1641,6 @@
         ans: 1,
         explain: "康德「目的王國（人性公式）」強調人具有內在尊嚴與理性，必須把人視為目的本身，不可工具化。"
       },
-
-      // ★★★ 魔王題（4 題，獎金 $800）
       {
         id: "r1_9", tier: 3, prize: 800, source: "最新教檢・柯爾柏格道德討論法",
         stem: "柯爾柏格（L. Kohlberg）運用「道德兩難故事（如漢斯偷藥）」進行教學時，強調提供比學生現有階段高一階的論點以引發認知失衡，此稱為？",
@@ -1895,12 +1897,12 @@
     const state = {
       view: "home",
       startMoney: 1000,
-      defaultTime: 45,
+      defaultTime: 30,
       teams: DEFAULT_TEAMS.map(t => ({ ...t, money: 1000, doubleNext: false, loan: 0 })),
       r1: { doneIds: [], currentQ: null, choices: {}, revealed: false },
-      r2: { doneIds: [], currentQ: null, choices: {}, bets: {}, revealed: false },
+      r2: { doneIds: [], currentQ: null, questionShown: false, choices: {}, bets: {}, revealed: false },
       bonus: { idx: 0, showAns: false },
-      timer: { mode: null, left: 45, running: false, handle: null },
+      timer: { mode: null, left: 30, running: false, handle: null },
       pendingSettle: null,
       cf: {
         open: false,
@@ -1947,7 +1949,7 @@
         const d = JSON.parse(raw);
         if (!d || !Array.isArray(d.teams)) return false;
         state.startMoney = d.startMoney || 1000;
-        state.defaultTime = d.defaultTime || 45;
+        state.defaultTime = [15, 20, 30].includes(d.defaultTime) ? d.defaultTime : 30;
         state.teams.forEach(t => {
           const saved = d.teams.find(x => x.id === t.id);
           if (saved) {
@@ -1958,7 +1960,8 @@
         });
         state.r1.doneIds = Array.isArray(d.r1Done) ? d.r1Done : [];
         state.r2.doneIds = Array.isArray(d.r2Done) ? d.r2Done : [];
-        state.bonus.idx = d.bonusIdx || 0;
+        const rawBonusIdx = Number(d.bonusIdx) || 0;
+        state.bonus.idx = ((rawBonusIdx % BONUS_QUESTIONS.length) + BONUS_QUESTIONS.length) % BONUS_QUESTIONS.length;
         return (state.r1.doneIds.length > 0 || state.r2.doneIds.length > 0);
       } catch (e) {
         return false;
@@ -2027,7 +2030,6 @@
       renderHome();
       saveState();
 
-      // 在對應計分卡上方飄出浮動加減分
       Object.entries(deltas).forEach(([tid, delta]) => {
         const d = Math.round(Number(delta) || 0);
         if (!d) return;
@@ -2093,8 +2095,9 @@
       document.getElementById("home-start-badge").textContent = `起始資金 $${state.startMoney.toLocaleString()}`;
       document.getElementById("start-1000").className = `seg-btn ${state.startMoney === 1000 ? "active-gold" : ""}`;
       document.getElementById("start-2000").className = `seg-btn ${state.startMoney === 2000 ? "active-gold" : ""}`;
-      [30, 45, 60].forEach(s => {
-        document.getElementById(`time-${s}`).className = `seg-btn ${state.defaultTime === s ? "active-blue" : ""}`;
+      [15, 20, 30].forEach(s => {
+        const el = document.getElementById(`time-${s}`);
+        if (el) el.className = `seg-btn ${state.defaultTime === s ? "active-blue" : ""}`;
       });
 
       const ht = document.getElementById("home-teams");
@@ -2149,7 +2152,7 @@
       localStorage.removeItem(STORAGE_KEY);
       state.teams.forEach(t => { t.money = state.startMoney; t.doubleNext = false; t.loan = 0; });
       state.r1 = { doneIds: [], currentQ: null, choices: {}, revealed: false };
-      state.r2 = { doneIds: [], currentQ: null, choices: {}, bets: {}, revealed: false };
+      state.r2 = { doneIds: [], currentQ: null, questionShown: false, choices: {}, bets: {}, revealed: false };
       state.bonus = { idx: 0, showAns: false };
       renderHome();
       renderScoreboard();
@@ -2200,7 +2203,7 @@
     }
 
     function adjustTimer(delta) {
-      state.timer.left = Math.max(5, state.timer.left + delta);
+      state.timer.left = Math.min(30, Math.max(5, state.timer.left + delta));
       updateTimerUI();
     }
 
@@ -2210,7 +2213,7 @@
         return;
       }
       state.timer.mode = mode;
-      if (state.timer.left <= 0) state.timer.left = (mode === "bonus" ? 30 : state.defaultTime);
+      if (state.timer.left <= 0) state.timer.left = state.defaultTime;
       state.timer.running = true;
       SoundEngine.jump();
       SoundEngine.setDuck(state.timer.left <= 5 ? 0.0 : 0.3);
@@ -2226,7 +2229,7 @@
           return;
         }
         if (state.timer.left <= 5) {
-          SoundEngine.setDuck(0.0); // 最後 5 秒背景音完全靜音
+          SoundEngine.setDuck(0.0);
           setRedAlert("urgent");
           SoundEngine.tick(true);
         } else if (state.timer.left <= 10) {
@@ -2246,7 +2249,7 @@
         const d = document.getElementById(`${m}-timer`);
         const b = document.getElementById(`${m}-t-toggle`);
         if (!d || !b) return;
-        const val = (state.timer.mode === m) ? state.timer.left : (m === "bonus" ? 30 : state.defaultTime);
+        const val = (state.timer.mode === m) ? state.timer.left : state.defaultTime;
         d.textContent = val;
         d.classList.toggle("warn", state.timer.running && state.timer.mode === m && val <= 10);
         b.textContent = (state.timer.running && state.timer.mode === m) ? "⏸️ 暫停" : "▶️ 開始";
@@ -2259,15 +2262,15 @@
 
     function getStemSizeClass(text) {
       const n = text.length;
-      if (n <= 32) return "sz-xl";
-      if (n <= 52) return "sz-lg";
-      if (n <= 75) return "sz-md";
+      if (n <= 35) return "sz-xl";
+      if (n <= 55) return "sz-lg";
+      if (n <= 78) return "sz-md";
       return "sz-sm";
     }
     function getOptSizeClass(opts) {
       const maxLen = Math.max(...opts.map(o => o.length));
-      if (maxLen <= 14) return "sz-lg";
-      if (maxLen <= 24) return "sz-md";
+      if (maxLen <= 13) return "sz-lg";
+      if (maxLen <= 25) return "sz-md";
       return "sz-sm";
     }
 
@@ -2306,8 +2309,9 @@
       state.r1.currentQ = pool[0];
       state.r1.choices = {};
       state.r1.revealed = false;
-      resetMainTimer("r1", state.defaultTime);
       renderR1Play();
+      resetMainTimer("r1", state.defaultTime);
+      toggleTimer("r1");
     }
 
     function r1BackLobby() {
@@ -2352,7 +2356,7 @@
           <div class="tc-row" style="background:${t.bg}; border-color:${t.border};">
             <div class="tc-head">
               <span>${t.avatar} ${t.name} ${t.doubleNext ? "⭐2×" : ""}</span>
-              <span style="font-size:17px; color:#64748B;">${picked !== undefined ? `已選 ${["A","B","C","D"][picked]}` : "未選"}</span>
+              <span style="font-size:16px; color:#64748B;">${picked !== undefined ? `已選 ${["A","B","C","D"][picked]}` : "未選"}</span>
             </div>
             <div class="tc-opts">
               ${["A","B","C","D"].map((l, i) => {
@@ -2399,7 +2403,6 @@
       state.r1.revealed = true;
       if (!state.r1.doneIds.includes(q.id)) state.r1.doneIds.push(q.id);
 
-      // 先計算各組應得獎金，但等「關閉詳解視窗」才真正跳動結算！
       const deltas = {};
       const usedDouble = [];
       state.teams.forEach(t => {
@@ -2434,12 +2437,118 @@
         const kCls = q.kw.length <= 3 ? "k-lg" : q.kw.length <= 4 ? "k-md" : "k-sm";
         return `
           <div class="r2-box ${done ? "done" : ""}" onclick="${done ? "" : `r2PickBox('${q.id}')`}">
-            <div class="r2-num">#${idx + 1}</div>
+            <div class="r2-num">${idx + 1}</div>
             <div class="r2-kw ${kCls}">${q.kw}</div>
             <div class="r2-hint">${done ? `✅ $${q.prize}` : "🎁 隱藏獎金"}</div>
           </div>
         `;
       }).join("");
+    }
+
+    function r2PickBox(id) {
+      const q = ROUND2_QUESTIONS.find(x => x.id === id);
+      if (!q) return;
+      SoundEngine.jump();
+      state.r2.currentQ = q;
+      state.r2.questionShown = false;
+      state.r2.choices = {};
+      state.r2.bets = {};
+      state.teams.forEach(t => { state.r2.bets[t.id] = Math.min(200, t.money); });
+      state.r2.revealed = false;
+      resetMainTimer("r2", state.defaultTime);
+      renderR2Play();
+    }
+
+    function r2ShowQuestion() {
+      if (!state.r2.currentQ) return;
+      state.r2.questionShown = true;
+      renderR2Play();
+      resetMainTimer("r2", state.defaultTime);
+      toggleTimer("r2");
+    }
+
+    function r2BackLobby() {
+      stopMainTimer();
+      state.r2.currentQ = null;
+      state.r2.questionShown = false;
+      renderR2Lobby();
+    }
+
+    function renderR2Play() {
+      const q = state.r2.currentQ;
+      if (!q) return renderR2Lobby();
+      document.getElementById("r2-lobby").classList.add("hidden");
+      document.getElementById("r2-play").classList.remove("hidden");
+
+      const boxNum = ROUND2_QUESTIONS.findIndex(x => x.id === q.id) + 1;
+      document.getElementById("r2-q-badge").textContent = `#${boxNum}　${q.kw}`;
+      document.getElementById("r2-prize-badge").textContent = state.r2.revealed ? `🎉 隱藏獎金：$${q.prize}！` : "🎁 隱藏獎金：???";
+
+      const kwStage = document.getElementById("r2-kw-stage");
+      const stemEl = document.getElementById("r2-stem");
+      const optsEl = document.getElementById("r2-opts");
+
+      document.getElementById("r2-kw-num").textContent = `#${boxNum}`;
+      document.getElementById("r2-kw-big").textContent = q.kw;
+
+      kwStage.classList.toggle("hidden", state.r2.questionShown);
+      stemEl.classList.toggle("hidden", !state.r2.questionShown);
+      optsEl.classList.toggle("hidden", !state.r2.questionShown);
+
+      if (state.r2.questionShown) {
+        stemEl.className = `q-stem ${getStemSizeClass(q.stem)}`;
+        stemEl.textContent = q.stem;
+
+        const optCls = getOptSizeClass(q.options);
+        optsEl.className = `opts-grid ${optCls === "sz-lg" ? "two-col" : ""}`;
+        optsEl.innerHTML = q.options.map((text, idx) => {
+          const clean = text.replace(/^[A-D]\.\s*/, "");
+          const letter = ["A", "B", "C", "D"][idx];
+          const isCorrect = state.r2.revealed && idx === q.ans;
+          return `
+            <div class="opt-card ${optCls} ${isCorrect ? "correct" : ""}">
+              <div class="opt-letter">${letter}</div>
+              <div>${clean}</div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      const ctrlEl = document.getElementById("r2-team-ctrls");
+      ctrlEl.innerHTML = state.teams.map(t => {
+        const picked = state.r2.choices[t.id];
+        const bet = state.r2.bets[t.id] || 0;
+        return `
+          <div class="tc-row" style="background:${t.bg}; border-color:${t.border};">
+            <div class="tc-head">
+              <span>${t.avatar} ${t.name}</span>
+              ${t.money <= 0
+                ? `<button class="btn btn-gold" style="padding:2px 8px; font-size:15px;" onclick="openBank(${t.id})">🏦 借錢挑戰</button>`
+                : `<div style="display:flex; align-items:center; gap:4px;">
+                     <button style="font-size:15px; padding:1px 6px; border-radius:6px; border:1px solid #CBD5E1; cursor:pointer;" onclick="r2AdjBet(${t.id}, -100)">-</button>
+                     <span style="font-size:16px; color:#B45309;">$${bet}</span>
+                     <button style="font-size:15px; padding:1px 6px; border-radius:6px; border:1px solid #CBD5E1; cursor:pointer;" onclick="r2AdjBet(${t.id}, 100)">+</button>
+                   </div>`
+              }
+            </div>
+            <div class="tc-opts">
+              ${["A","B","C","D"].map((l, i) => {
+                let c = "";
+                if (state.r2.revealed) {
+                  if (i === q.ans && picked === i) c = "right";
+                  else if (picked === i) c = "wrong";
+                } else if (picked === i) {
+                  c = "picked";
+                }
+                return `<button class="tc-opt-btn ${c}" onclick="r2SelectOpt(${t.id}, ${i})">${l}</button>`;
+              }).join("")}
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      const revBtn = document.getElementById("r2-reveal-btn");
+      revBtn.textContent = !state.r2.questionShown ? "📖 先揭曉題目" : state.r2.revealed ? "🔍 再次查看詳解" : "🎁 開獎與詳解";
     }
 
     function r2PickBox(id) {
@@ -2501,7 +2610,7 @@
                 ? `<button class="btn btn-gold" style="padding:2px 8px; font-size:15px;" onclick="openBank(${t.id})">🏦 借錢挑戰</button>`
                 : `<div style="display:flex; align-items:center; gap:4px;">
                      <button style="font-size:15px; padding:1px 6px; border-radius:6px; border:1px solid #CBD5E1; cursor:pointer;" onclick="r2AdjBet(${t.id}, -100)">-</button>
-                     <span style="font-size:17px; color:#B45309;">$${bet}</span>
+                     <span style="font-size:16px; color:#B45309;">$${bet}</span>
                      <button style="font-size:15px; padding:1px 6px; border-radius:6px; border:1px solid #CBD5E1; cursor:pointer;" onclick="r2AdjBet(${t.id}, 100)">+</button>
                    </div>`
               }
@@ -2547,6 +2656,10 @@
     function r2Reveal() {
       const q = state.r2.currentQ;
       if (!q) return;
+      if (!state.r2.questionShown) {
+        r2ShowQuestion();
+        return;
+      }
       stopMainTimer();
 
       if (state.r2.revealed) {
@@ -2607,19 +2720,23 @@
        12. 除錯搶答賽與頒獎台
        ========================================================================= */
     function renderBonus() {
+      if (!BONUS_QUESTIONS[state.bonus.idx]) state.bonus.idx = 0;
       const q = BONUS_QUESTIONS[state.bonus.idx];
       document.getElementById("bonus-badge").textContent = `⚡ 除錯搶答 第 ${state.bonus.idx + 1} / ${BONUS_QUESTIONS.length} 題（答對 +$400）`;
-      document.getElementById("bonus-stem").textContent = q.stem;
+      const stemEl = document.getElementById("bonus-stem");
+      stemEl.className = `q-stem ${getStemSizeClass(q.stem)}`;
+      stemEl.textContent = q.stem;
       const ab = document.getElementById("bonus-ans-box");
       ab.textContent = q.ans;
       ab.classList.toggle("hidden", !state.bonus.showAns);
 
       document.getElementById("bonus-team-btns").innerHTML = state.teams.map(t => `
-        <button class="btn btn-ghost" style="background:${t.bg}; border-color:${t.border}; padding:10px 14px; font-size:24px; width:100%;" onclick="applyDeltas({[${t.id}]:400}, true); showToast('⚡ ${t.name} 除錯搶答成功 +$400！');">
+        <button class="btn btn-ghost" style="background:${t.bg}; border-color:${t.border}; padding:10px 14px; font-size:23px; width:100%;" onclick="applyDeltas({[${t.id}]:400}, true); showToast('⚡ ${t.name} 除錯搶答成功 +$400！');">
           ${t.avatar} ${t.name} 搶答成功 +$400
         </button>
       `).join("");
-      resetMainTimer("bonus", 30);
+      resetMainTimer("bonus", state.defaultTime);
+      toggleTimer("bonus");
     }
 
     function bonusStep(dir) {
@@ -2808,7 +2925,6 @@
       stopMainTimer();
       state.cf.open = true;
       state.cf.mode = (state.view === "r2") ? 2 : 1;
-      // 依資金「由低至高」排列抽卡順位
       state.cf.queue = [...state.teams].sort((a, b) => a.money - b.money).map(t => t.id);
       state.cf.idx = 0;
       state.cf.usedIds = [];
@@ -2853,7 +2969,7 @@
 
     function renderCFTurn() {
       clearCFMiniTimers();
-      renderScoreboard(); // 觸發上方聚光燈＋他組半透明
+      renderScoreboard();
 
       const qEl = document.getElementById("cf-queue");
       qEl.innerHTML = state.cf.queue.map((tid, i) => {
@@ -2911,7 +3027,6 @@
       const act = document.getElementById("cf-res-actions");
       act.innerHTML = "";
 
-      // --- 實體擲硬幣（由主持人擲實體硬幣後直接點選結果！） ---
       if (card.id === "f1_7" || card.id === "f2_coin") {
         const winAmt = card.id === "f2_coin" ? 600 : 400;
         const loseAmt = card.id === "f2_coin" ? -300 : -200;
@@ -2921,7 +3036,6 @@
           <button class="btn btn-pink" style="padding:16px 32px; font-size:30px;" onclick="cfFinishTurn({[${t.id}]:${loseAmt}}, '🪙 實體硬幣【反面】！${t.name} 扣除 -$${Math.abs(loseAmt)}！')">🌑 實體硬幣：反面（-$${Math.abs(loseAmt)}）</button>
         `;
       }
-      // --- 結盟紅包 ---
       else if (card.id === "c1_10") {
         state.teams.filter(o => o.id !== t.id).forEach(o => {
           const b = document.createElement("button");
@@ -2932,7 +3046,6 @@
           act.appendChild(b);
         });
       }
-      // --- 資金大交換 ---
       else if (card.id === "f1_4" || card.id === "f2_1") {
         const skipAmt = card.id === "f2_1" ? 150 : 100;
         state.teams.filter(o => o.id !== t.id).forEach(o => {
@@ -2953,7 +3066,6 @@
         skip.onclick = () => cfFinishTurn({ [t.id]: skipAmt }, `✋ ${t.name} 放棄交換，改領 +$${skipAmt}！`);
         act.appendChild(skip);
       }
-      // --- 指定扣分 ---
       else if (card.id === "f1_8") {
         state.teams.filter(o => o.id !== t.id).forEach(o => {
           const b = document.createElement("button");
@@ -2964,7 +3076,6 @@
           act.appendChild(b);
         });
       }
-      // --- 拉霸機 ---
       else if (card.id === "f1_10" || card.id === "c2_2") {
         const prizes = card.id === "c2_2" ? [300, 450, 600, 800] : [200, 350, 500, 600];
         const b = document.createElement("button");
@@ -2981,7 +3092,6 @@
         };
         act.appendChild(b);
       }
-      // --- 風險輪盤 ---
       else if (card.id === "f2_5") {
         const b = document.createElement("button");
         b.className = "btn btn-purple";
@@ -2998,7 +3108,6 @@
         };
         act.appendChild(b);
       }
-      // --- 第二賽制：1v1 猜拳搶 $400 ---
       else if (card.id === "c2_g1") {
         state.teams.filter(o => o.id !== t.id).forEach(o => {
           const b = document.createElement("button");
@@ -3015,7 +3124,6 @@
           act.appendChild(b);
         });
       }
-      // --- 第二賽制：五組代表純猜拳大亂鬥 ---
       else if (card.id === "c2_g3") {
         act.innerHTML = `<div style="width:100%; font-size:25px; font-weight:900; color:#0369A1;">👇 點選最後存活的猜拳冠軍組（獨得 +$700）：</div>`;
         state.teams.forEach(o => {
@@ -3027,7 +3135,6 @@
           act.appendChild(b);
         });
       }
-      // --- 第二賽制：超大骰子對決（畫面停留確認） ---
       else if (card.id === "c2_g4") {
         state.teams.filter(o => o.id !== t.id).forEach(o => {
           const b = document.createElement("button");
@@ -3038,7 +3145,6 @@
           act.appendChild(b);
         });
       }
-      // --- 第二賽制：10 秒真誠讚美大挑戰 ---
       else if (card.id === "c2_g5") {
         state.teams.filter(o => o.id !== t.id).forEach(o => {
           const b = document.createElement("button");
@@ -3049,11 +3155,9 @@
           act.appendChild(b);
         });
       }
-      // --- 第二賽制：終極密碼 ---
       else if (card.id === "c2_g6") {
         cfRenderUltimatePassword();
       }
-      // --- 第二賽制：圈圈叉叉 3×3 ---
       else if (card.id === "c2_g7") {
         act.innerHTML = `<div style="width:100%; font-size:25px; font-weight:900; color:#BE123C;">👇 選擇圈圈叉叉對手（本組執 ⭕ 先手，贏 +$500、輸 -$200）：</div>`;
         state.teams.filter(o => o.id !== t.id).forEach(o => {
@@ -3065,15 +3169,12 @@
           act.appendChild(b);
         });
       }
-      // --- 第二賽制：盲測 30 秒 ---
       else if (card.id === "c2_g8") {
         cfInitBlind30();
       }
-      // --- 第二賽制：搶筆大作戰 ---
       else if (card.id === "f2_g6") {
         cfRenderGrabPen();
       }
-      // --- 第二賽制：宿命 1v1（直接隨機指定好單一 PK 項目） ---
       else if (card.id === "f2_g1") {
         const pickedGame = DUEL_FIXED_GAMES[Math.floor(Math.random() * DUEL_FIXED_GAMES.length)];
         act.innerHTML = `
@@ -3096,7 +3197,6 @@
           act.appendChild(b);
         });
       }
-      // --- 其餘一鍵直接套用卡 ---
       else {
         const b = document.createElement("button");
         b.className = "btn btn-mint";
@@ -3176,10 +3276,7 @@
 
     /* =========================================================================
        15. 第二賽制互動小遊戲實作
-           (A) 10 秒真誠讚美  (B) 超大停留式骰子  (C) 終極密碼
-           (D) 搶筆大作戰     (E) 圈圈叉叉 3×3    (F) 盲測 30 秒
        ========================================================================= */
-    // (A) 10 秒真誠讚美大挑戰（含壓低背景音＋最後 5 秒靜音紅框）
     function cfStartPraise10(t, o) {
       clearCFMiniTimers();
       let left = 10;
@@ -3212,7 +3309,6 @@
       }, 1000);
     }
 
-    // (B) 超大骰子點數大對決（126px 骰子＋畫面停留確認）
     function cfRunDiceDuel(t, o) {
       const faces = ["", "⚀", "⚁", "⚂", "⚃", "⚄", "⚅"];
       const act = document.getElementById("cf-res-actions");
@@ -3234,7 +3330,7 @@
           clearInterval(roll);
           let f1 = Math.floor(Math.random() * 6) + 1;
           let f2 = Math.floor(Math.random() * 6) + 1;
-          if (f1 === f2) f1 = (f1 % 6) + 1; // 避免平手，必分勝負
+          if (f1 === f2) f1 = (f1 % 6) + 1;
           const winT = f1 > f2 ? t : o;
           const loseT = f1 > f2 ? o : t;
           SoundEngine.fanfare();
@@ -3250,7 +3346,6 @@
       }, 90);
     }
 
-    // (C) 終極密碼：最接近大贏家
     function cfRenderUltimatePassword() {
       const act = document.getElementById("cf-res-actions");
       document.getElementById("cf-res-desc").textContent = "";
@@ -3306,7 +3401,6 @@
       `;
     }
 
-    // (D) 搶筆大作戰（隨機倒數喊「🔥 搶！！！」）
     function cfRenderGrabPen() {
       state.cf.grabPen = {};
       state.teams.forEach(t => { state.cf.grabPen[t.id] = true; });
@@ -3364,7 +3458,6 @@
       cfFinishTurn(deltas, `🖊️ 搶筆大作戰！${wins.join("、")} 各 +$400 ${tail}`);
     }
 
-    // (E) 圈圈叉叉 3×3 井字大對決
     function cfStartTTT(t, o) {
       SoundEngine.jump();
       document.getElementById("cf-res-desc").textContent = "";
@@ -3435,7 +3528,6 @@
       `;
     }
 
-    // (F) 盲測 30 秒大挑戰（前 5 秒顯示，5 秒後隱藏時鐘，喊停鎖定不劇透）
     function cfInitBlind30() {
       clearCFMiniTimers();
       state.cf.blind30 = { running: false, revealed: false, startTime: 0, records: {} };
