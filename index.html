@@ -233,10 +233,13 @@
     .seg-btn.active-gold { background: #FEF08A; border-color: #D97706; color: #78350F; }
     .seg-btn.active-blue { background: #DBEAFE; border-color: #0284C7; color: #075985; }
 
-    /* 第一賽制大廳 */
+    /* 第一賽制與第二賽制大廳標題（標題一行、小標一行） */
     .lobby-head {
-      display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px;
+      display: flex; flex-direction: column; align-items: flex-start; gap: 4px;
+      margin-bottom: 10px; flex-shrink: 0;
     }
+    .lobby-head > div:first-child { line-height: 1.2; white-space: nowrap; }
+    .lobby-head > div:last-child { line-height: 1.25; }
     .tier-grid {
       flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; min-height: 0;
     }
@@ -256,29 +259,79 @@
       border-radius: 999px; background: rgba(255,255,255,0.85); color: #334155;
     }
 
-    /* 第二賽制 12 格寶箱大廳 */
+    /* 第二賽制 12 格寶箱大廳（立體木紋金邊寶箱版） */
     .r2-grid {
       flex: 1; display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(3, 1fr);
-      gap: 14px; min-height: 0;
+      gap: 12px; min-height: 0;
     }
     .r2-box {
       position: relative; border-radius: 22px; border: 4px solid #A855F7;
-      background: linear-gradient(145deg, #FAF5FF 0%, #EDE9FE 100%);
-      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
-      cursor: pointer; transition: transform 0.14s ease, box-shadow 0.14s ease;
-      box-shadow: 0 6px 0 #7C3AED; padding: 10px;
+      background: linear-gradient(180deg, #FAF5FF 0%, #F3E8FF 100%);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      cursor: pointer; transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+      box-shadow: 0 6px 0 #7C3AED; padding: 8px 10px; overflow: hidden;
     }
-    .r2-box:hover:not(.done) { transform: translateY(-4px); background: linear-gradient(145deg, #FEF9C3, #FDE68A); border-color: #D97706; box-shadow: 0 8px 0 #B45309; }
-    .r2-box.done { opacity: 0.45; cursor: not-allowed; background: #F1F5F9; border-color: #CBD5E1; box-shadow: none; }
+    .r2-box:hover:not(.done) {
+      transform: translateY(-5px) scale(1.015);
+      background: linear-gradient(180deg, #FFFBEB 0%, #FEF3C7 100%);
+      border-color: #D97706; box-shadow: 0 10px 20px rgba(180, 83, 9, 0.28), 0 6px 0 #B45309;
+    }
+    .r2-box.done {
+      cursor: not-allowed;
+      background: linear-gradient(180deg, #FFFBEB 0%, #F8FAFC 100%);
+      border-color: #CBD5E1; box-shadow: 0 4px 0 #CBD5E1;
+    }
     .r2-num {
-      position: absolute; top: 8px; left: 12px;
-      font-family: var(--font-num); font-size: 26px; font-weight: 900; color: #7C3AED;
+      position: absolute; top: 8px; left: 10px; z-index: 4;
+      width: 38px; height: 38px; border-radius: 50%;
+      background: linear-gradient(135deg, #FEF08A 0%, #F59E0B 100%);
+      border: 3px solid #92400E; color: #451A03;
+      box-shadow: 0 2px 0 #78350F;
+      font-family: var(--font-num); font-size: 21px; font-weight: 900;
+      display: flex; align-items: center; justify-content: center;
     }
-    .r2-kw { font-weight: 900; color: #0F172A; text-align: center; line-height: 1.15; }
-    .r2-kw.k-lg { font-size: 46px; }
-    .r2-kw.k-md { font-size: 42px; }
-    .r2-kw.k-sm { font-size: 36px; }
-    .r2-hint { font-size: 20px; font-weight: 900; color: #6D28D9; }
+    .r2-box.done .r2-num {
+      background: linear-gradient(135deg, #FDE68A 0%, #D97706 100%);
+      opacity: 0.78;
+    }
+    .chest-svg {
+      position: absolute; inset: 4px 10px; width: calc(100% - 20px); height: calc(100% - 8px);
+      z-index: 1; pointer-events: none;
+      filter: drop-shadow(0 5px 6px rgba(69, 26, 3, 0.22));
+      transition: transform 0.16s ease;
+    }
+    .r2-box:hover:not(.done) .chest-svg { transform: scale(1.03); }
+    .r2-content {
+      position: relative; z-index: 3;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      width: 100%; height: 100%; padding-top: 6px;
+    }
+    .r2-kw {
+      font-weight: 900; text-align: center; line-height: 1.12;
+      color: #FFFBEB;
+      text-shadow: 0 2px 0 #451A03, 0 -1px 0 #451A03, 2px 0 0 #451A03, -2px 0 0 #451A03, 0 4px 8px rgba(0,0,0,0.45);
+      margin-top: -12px; padding: 2px 10px;
+    }
+    .r2-kw.k-lg { font-size: 42px; }
+    .r2-kw.k-md { font-size: 38px; }
+    .r2-kw.k-sm { font-size: 32px; }
+    .r2-box.done .r2-kw {
+      color: #78350F;
+      text-shadow: 0 2px 0 #FEF3C7, 0 0 10px rgba(254, 240, 138, 0.95);
+      margin-top: 6px;
+    }
+    .r2-hint {
+      position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%);
+      z-index: 4; white-space: nowrap;
+      font-size: 18px; font-weight: 900; padding: 3px 16px; border-radius: 999px;
+      background: linear-gradient(180deg, #FEF9C3 0%, #FDE047 100%);
+      color: #78350F; border: 2px solid #B45309;
+      box-shadow: 0 2px 0 #92400E;
+    }
+    .r2-box.done .r2-hint {
+      background: linear-gradient(180deg, #34D399 0%, #059669 100%);
+      color: #FFFFFF; border-color: #047857; box-shadow: 0 2px 0 #065F46;
+    }
 
     /* 76% / 24% 教室超大字作答區（第一賽制、第二賽制、除錯搶答共用） */
     .play-split {
@@ -2140,6 +2193,77 @@
     /* =========================================================================
        10. 第二賽制：12 格超大字寶箱＋下注作答（關閉詳解後才跳動結算）
        ========================================================================= */
+    function getChestSVG(opened) {
+      if (!opened) {
+        return `
+          <svg class="chest-svg" viewBox="0 0 320 176" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+            <defs>
+              <linearGradient id="woodTop" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#B4692D"/><stop offset="100%" stop-color="#7C3F14"/>
+              </linearGradient>
+              <linearGradient id="woodBody" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#9A531E"/><stop offset="100%" stop-color="#6B3410"/>
+              </linearGradient>
+              <linearGradient id="goldBand" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#FEF08A"/><stop offset="45%" stop-color="#F59E0B"/><stop offset="100%" stop-color="#B45309"/>
+              </linearGradient>
+            </defs>
+            <!-- 寶箱上蓋 -->
+            <path d="M 38 78 Q 38 14 78 14 L 242 14 Q 282 14 282 78 Z" fill="url(#woodTop)" stroke="#451A03" stroke-width="5"/>
+            <line x1="44" y1="42" x2="276" y2="42" stroke="#5C2B0C" stroke-width="3" opacity="0.65"/>
+            <!-- 寶箱下身 -->
+            <rect x="34" y="78" width="252" height="84" rx="12" fill="url(#woodBody)" stroke="#451A03" stroke-width="5"/>
+            <line x1="38" y1="112" x2="282" y2="112" stroke="#451A03" stroke-width="3" opacity="0.5"/>
+            <line x1="38" y1="138" x2="282" y2="138" stroke="#451A03" stroke-width="3" opacity="0.5"/>
+            <!-- 左右金色鐵帶 -->
+            <path d="M 62 14 L 84 14 L 84 162 L 62 162 Z" fill="url(#goldBand)" stroke="#451A03" stroke-width="4"/>
+            <path d="M 236 14 L 258 14 L 258 162 L 236 162 Z" fill="url(#goldBand)" stroke="#451A03" stroke-width="4"/>
+            <!-- 中央橫向金條 -->
+            <rect x="28" y="72" width="264" height="16" rx="6" fill="url(#goldBand)" stroke="#451A03" stroke-width="4"/>
+            <!-- 鉚釘 -->
+            <circle cx="73" cy="30" r="3.5" fill="#78350F"/><circle cx="73" cy="56" r="3.5" fill="#78350F"/>
+            <circle cx="73" cy="102" r="3.5" fill="#78350F"/><circle cx="73" cy="144" r="3.5" fill="#78350F"/>
+            <circle cx="247" cy="30" r="3.5" fill="#78350F"/><circle cx="247" cy="56" r="3.5" fill="#78350F"/>
+            <circle cx="247" cy="102" r="3.5" fill="#78350F"/><circle cx="247" cy="144" r="3.5" fill="#78350F"/>
+            <!-- 中央名牌木板（襯托關鍵字） -->
+            <rect x="66" y="40" width="188" height="62" rx="14" fill="#6B3410" stroke="#F59E0B" stroke-width="4"/>
+            <!-- 金色鎖頭 -->
+            <rect x="142" y="102" width="36" height="32" rx="8" fill="url(#goldBand)" stroke="#451A03" stroke-width="3.5"/>
+            <circle cx="160" cy="115" r="4.5" fill="#451A03"/>
+            <path d="M 157 118 L 163 118 L 164 127 L 156 127 Z" fill="#451A03"/>
+          </svg>`;
+      }
+      return `
+        <svg class="chest-svg" viewBox="0 0 320 176" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+          <defs>
+            <radialGradient id="openGlow" cx="50%" cy="52%" r="50%">
+              <stop offset="0%" stop-color="#FEF08A" stop-opacity="0.95"/>
+              <stop offset="65%" stop-color="#FDE047" stop-opacity="0.45"/>
+              <stop offset="100%" stop-color="#FEF9C3" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="woodOpen" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#D99B58"/><stop offset="100%" stop-color="#A6652A"/>
+            </linearGradient>
+            <linearGradient id="goldOpen" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#FEF9C3"/><stop offset="100%" stop-color="#D97706"/>
+            </linearGradient>
+          </defs>
+          <!-- 開啟的箱蓋 -->
+          <path d="M 48 64 L 64 14 L 256 14 L 272 64 Z" fill="url(#woodOpen)" stroke="#78350F" stroke-width="4" opacity="0.88"/>
+          <path d="M 76 14 L 94 14 L 88 64 L 68 64 Z" fill="url(#goldOpen)" stroke="#78350F" stroke-width="3"/>
+          <path d="M 226 14 L 244 14 L 252 64 L 232 64 Z" fill="url(#goldOpen)" stroke="#78350F" stroke-width="3"/>
+          <!-- 金光溢出 -->
+          <ellipse cx="160" cy="86" rx="126" ry="52" fill="url(#openGlow)"/>
+          <!-- 寶箱下身 -->
+          <rect x="40" y="88" width="240" height="74" rx="12" fill="url(#woodOpen)" stroke="#78350F" stroke-width="4" opacity="0.92"/>
+          <rect x="64" y="88" width="20" height="74" fill="url(#goldOpen)" stroke="#78350F" stroke-width="3"/>
+          <rect x="236" y="88" width="20" height="74" fill="url(#goldOpen)" stroke="#78350F" stroke-width="3"/>
+          <rect x="34" y="84" width="252" height="14" rx="5" fill="url(#goldOpen)" stroke="#78350F" stroke-width="3.5"/>
+          <rect x="144" y="98" width="32" height="26" rx="6" fill="url(#goldOpen)" stroke="#78350F" stroke-width="3"/>
+          <circle cx="160" cy="110" r="3.5" fill="#78350F"/>
+        </svg>`;
+    }
+
     function renderR2Lobby() {
       document.getElementById("r2-lobby").classList.remove("hidden");
       document.getElementById("r2-play").classList.add("hidden");
@@ -2152,8 +2276,11 @@
         return `
           <div class="r2-box ${done ? "done" : ""}" onclick="${done ? "" : `r2PickBox('${q.id}')`}">
             <div class="r2-num">${idx + 1}</div>
-            <div class="r2-kw ${kCls}">${q.kw}</div>
-            <div class="r2-hint">${done ? `✅ $${q.prize}` : "🎁 隱藏獎金"}</div>
+            ${getChestSVG(done)}
+            <div class="r2-content">
+              <div class="r2-kw ${kCls}">${q.kw}</div>
+            </div>
+            <div class="r2-hint">${done ? `✅ $${q.prize} 已完成` : "🎁 隱藏獎金"}</div>
           </div>
         `;
       }).join("");
