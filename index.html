@@ -352,24 +352,24 @@
     .pill-tag.gold { background: #FEF3C7; color: #B45309; border-color: #F59E0B; }
 
     .q-stem {
+      flex: 1; min-height: 0;
       background: #FFFBEB; border: 3px solid #FDE68A; border-radius: 18px;
-      padding: 12px 18px; font-weight: 900; color: #0F172A; line-height: 1.32;
-      font-size: 36px;
-      flex-shrink: 0; max-height: 330px; overflow-y: auto;
+      padding: 16px 20px; font-weight: 900; color: #0F172A; line-height: 1.36;
+      font-size: 36px; overflow-y: auto;
     }
     .q-stem.sz-xl, .q-stem.sz-lg, .q-stem.sz-md, .q-stem.sz-sm { font-size: 36px; }
 
     .opts-grid {
-      flex: 1; display: grid; grid-template-columns: 1fr; grid-template-rows: repeat(4, minmax(0, 1fr));
-      gap: 8px; min-height: 0; align-content: stretch;
+      flex: 0 0 auto; display: grid; grid-template-columns: 1fr; grid-auto-rows: minmax(68px, auto);
+      gap: 10px;
     }
     .opts-grid.two-col {
-      grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(2, minmax(0, 1fr));
-      gap: 12px;
+      grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(2, 1fr);
+      height: 280px; gap: 12px;
     }
     .opt-card {
-      display: flex; align-items: center; gap: 14px; min-height: 0;
-      padding: 6px 16px; border-radius: 16px;
+      display: flex; align-items: center; gap: 14px; min-height: 68px;
+      padding: 10px 18px; border-radius: 16px;
       background: #F8FAFC; border: 3px solid #CBD5E1;
       font-weight: 900; color: #0F172A; line-height: 1.24;
     }
@@ -431,15 +431,91 @@
     .tc-opt-btn.right { background: #10B981; border-color: #047857; color: #FFFFFF; }
     .tc-opt-btn.wrong { background: #E11D48; border-color: #9F1239; color: #FFFFFF; }
 
-    /* 頒獎台 */
-    #podium-stage {
-      flex: 1; display: flex; align-items: flex-end; justify-content: center; gap: 36px; padding-bottom: 16px;
+    /* 頒獎台與揭曉動畫 */
+    #view-podium { position: relative; overflow: hidden; }
+    #confetti-canvas {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      pointer-events: none; z-index: 40;
     }
-    .podium-col { display: flex; flex-direction: column; align-items: center; gap: 8px; width: 290px; }
+    #podium-repay-box {
+      flex: 1; width: 100%; max-width: 1120px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px;
+      background: #FFFBEB; border: 5px solid #F59E0B; border-radius: 28px;
+      padding: 28px 36px; box-shadow: 0 16px 40px rgba(180, 83, 9, 0.16);
+      z-index: 10;
+    }
+    .repay-list {
+      display: flex; flex-direction: column; gap: 12px; width: 100%; max-width: 860px;
+    }
+    .repay-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      padding: 14px 22px; border-radius: 18px; border: 3px solid #CBD5E1;
+      font-size: 28px; font-weight: 900;
+    }
+    #podium-ceremony {
+      flex: 1; width: 100%; display: flex; flex-direction: column;
+      align-items: center; justify-content: space-between; gap: 8px; z-index: 10;
+    }
+    #podium-banner {
+      min-height: 54px; display: flex; align-items: center; justify-content: center; gap: 14px;
+      font-size: 32px; font-weight: 900; color: #BE123C;
+    }
+    .drum-shake {
+      display: inline-block; animation: drumShake 0.16s infinite alternate;
+    }
+    @keyframes drumShake {
+      0% { transform: rotate(-12deg) scale(1.06); }
+      100% { transform: rotate(12deg) scale(1.18); }
+    }
+    #podium-stage {
+      flex: 1; display: flex; align-items: flex-end; justify-content: center; gap: 38px; padding-bottom: 10px;
+    }
+    .podium-col {
+      display: flex; flex-direction: column; align-items: center; gap: 6px; width: 300px;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+    .podium-col.mystery .podium-info {
+      opacity: 0; transform: translateY(36px) scale(0.8); pointer-events: none;
+    }
+    .podium-col.mystery .podium-block {
+      filter: grayscale(0.45) brightness(0.92); opacity: 0.55;
+    }
+    .podium-info {
+      display: flex; flex-direction: column; align-items: center; gap: 4px;
+    }
+    .podium-col.revealed .podium-info {
+      animation: podiumPop 0.65s cubic-bezier(0.22, 1.35, 0.36, 1) forwards;
+    }
+    .podium-col.champ-win .podium-block {
+      box-shadow: 0 0 36px rgba(251, 191, 36, 0.9), 0 14px 32px rgba(180, 83, 9, 0.35);
+      animation: champGlow 1.1s ease-in-out infinite alternate;
+    }
+    .podium-col.champ-win .podium-avatar {
+      animation: champBounce 0.7s ease-in-out infinite alternate;
+    }
+    @keyframes podiumPop {
+      0% { opacity: 0; transform: translateY(50px) scale(0.55); }
+      70% { opacity: 1; transform: translateY(-10px) scale(1.08); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes champGlow {
+      0% { box-shadow: 0 0 22px rgba(251, 191, 36, 0.65), 0 12px 28px rgba(180, 83, 9, 0.3); }
+      100% { box-shadow: 0 0 48px rgba(250, 204, 21, 1), 0 14px 34px rgba(217, 119, 6, 0.45); }
+    }
+    @keyframes champBounce {
+      0% { transform: translateY(0) scale(1); }
+      100% { transform: translateY(-12px) scale(1.1); }
+    }
     .podium-block {
       width: 100%; border-radius: 22px 22px 0 0; color: #FFFFFF; font-weight: 900;
       display: flex; align-items: center; justify-content: center;
       box-shadow: 0 12px 28px rgba(15, 23, 42, 0.22);
+      transition: all 0.4s ease;
+    }
+    #podium-rest {
+      min-height: 62px; display: flex; gap: 18px; flex-wrap: wrap;
+      justify-content: center; align-items: center;
+      transition: opacity 0.5s ease;
     }
 
     /* 通用 Modal */
@@ -808,10 +884,20 @@
         </section>
 
         <!-- 5. 頒獎台 -->
-        <section id="view-podium" class="view-pane hidden" style="justify-content:space-between; align-items:center; padding:12px 0;">
-          <div style="font-size:54px; font-weight:900; color:#B45309;">🏆 教育倫理學挑戰賽・榮耀頒獎台 🏆</div>
-          <div id="podium-stage"></div>
-          <div id="podium-rest" style="display:flex; gap:18px; flex-wrap:wrap; justify-content:center;"></div>
+        <section id="view-podium" class="view-pane hidden" style="justify-content:space-between; align-items:center; padding:8px 0; gap:8px;">
+          <canvas id="confetti-canvas"></canvas>
+          <div style="font-size:50px; font-weight:900; color:#B45309; z-index:10;">🏆 教育倫理學挑戰賽・榮耀頒獎台 🏆</div>
+
+          <!-- 頒獎前：銀行借款結算畫面 -->
+          <div id="podium-repay-box" class="hidden"></div>
+
+          <!-- 頒獎典禮揭曉畫面 -->
+          <div id="podium-ceremony" class="hidden">
+            <div id="podium-banner"></div>
+            <div id="podium-stage"></div>
+            <div id="podium-rest"></div>
+            <div id="podium-controls" style="display:flex; align-items:center; justify-content:center; gap:14px; padding-bottom:4px; z-index:10;"></div>
+          </div>
         </section>
       <!-- Modal 4：機會與命運 -->
       <div id="modal-cf" class="modal-backdrop hidden">
@@ -883,7 +969,7 @@
       <div id="modal-bank" class="modal-backdrop hidden">
         <div class="modal-card" style="max-width:1260px; border-color:#F59E0B;">
           <div style="display:flex; align-items:center; justify-content:space-between;">
-            <div style="font-size:38px; font-weight:900; color:#B45309;">🏦 倫理學中央銀行：15 秒分級快問快答借款</div>
+            <div style="font-size:36px; font-weight:900; color:#B45309;">🏦 倫理學中央銀行：15 秒快問快答借款（限本錢 &lt; $500）</div>
             <button class="btn btn-ghost" style="font-size:22px;" onclick="closeBank()">✖ 關閉銀行</button>
           </div>
 
@@ -909,19 +995,22 @@
                   <span id="bank-q-tier" class="pill-tag gold" style="font-size:22px;">★★ 進階題（借款 $500）</span>
                   <div style="display:flex; align-items:center; gap:10px;">
                     <span id="bank-timer" style="padding:6px 18px; border-radius:12px; background:#0F172A; color:#FDE047; font-family:var(--font-num); font-size:28px; font-weight:900;">15 秒</span>
-                    <button class="btn btn-blue" style="font-size:20px;" onclick="startBankTimer()">⏱️ 開始 15 秒</button>
-                    <button class="btn btn-ghost" style="font-size:20px;" onclick="nextBankQuestion()">🔄 換一題</button>
+                    <button id="bank-start-btn" class="btn btn-blue" style="font-size:20px;" onclick="startBankTimer()">⏱️ 開始 15 秒</button>
+                    <button id="bank-next-btn" class="btn btn-ghost" style="font-size:20px;" onclick="nextBankQuestion()">🔄 換一題</button>
                   </div>
                 </div>
                 <div id="bank-q-text" style="font-size:36px; font-weight:900; line-height:1.4; color:#0F172A;"></div>
                 <div id="bank-q-exp" class="hidden" style="font-size:36px; font-weight:900; line-height:1.45; color:#065F46; background:#ECFDF5; border:3px solid #10B981; border-radius:16px; padding:14px 20px;"></div>
               </div>
 
+              <div id="bank-limit-warn" class="hidden" style="padding:10px 16px; border-radius:14px; background:#FFF1F2; border:3px solid #FB7185; font-size:24px; font-weight:900; color:#BE123C; text-align:center;">
+                ⚠️ 需本錢小於 $500 才可向銀行借款挑戰！
+              </div>
               <div style="display:flex; align-items:center; justify-content:space-between; gap:12px;">
-                <button class="btn btn-ghost" style="font-size:22px;" onclick="toggleBankExp()">👀 查看詳解</button>
+                <button id="bank-exp-btn" class="btn btn-ghost" style="font-size:22px;" onclick="toggleBankExp()">👀 查看詳解</button>
                 <div style="display:flex; gap:12px;">
-                  <button class="btn btn-mint" style="padding:12px 26px; font-size:26px;" onclick="settleBank(true)">✅ 答對！立即撥款</button>
-                  <button class="btn btn-pink" style="padding:12px 26px; font-size:26px;" onclick="settleBank(false)">❌ 答錯（不撥款）</button>
+                  <button id="bank-win-btn" class="btn btn-mint" style="padding:12px 26px; font-size:26px;" onclick="settleBank(true)">✅ 答對！立即撥款</button>
+                  <button id="bank-lose-btn" class="btn btn-pink" style="padding:12px 26px; font-size:26px;" onclick="settleBank(false)">❌ 答錯（不撥款）</button>
                 </div>
               </div>
             </div>
@@ -1046,6 +1135,104 @@
         },
         playNote(freq, dur = 0.13, type = "square", gain = 0.11) {
           if (freq > 0) tone(freq, dur, type, gain, 0, true);
+        },
+        // 頒獎配樂「咚隆咚隆」鼓聲漸強
+        drumroll(durationMs = 1800) {
+          const c = ensureCtx();
+          if (!c || masterVol <= 0) return;
+          const totalHits = Math.max(12, Math.floor(durationMs / 75));
+          const now = c.currentTime;
+          for (let i = 0; i < totalHits; i++) {
+            const t = now + (i * 0.075);
+            const prog = i / totalHits;
+            const vol = masterVol * (0.06 + prog * 0.16);
+            // 低音鼓「咚／隆」交替
+            const osc = c.createOscillator();
+            const g = c.createGain();
+            osc.type = "triangle";
+            const baseFreq = (i % 2 === 0) ? 115 : 95;
+            osc.frequency.setValueAtTime(baseFreq + prog * 18, t);
+            osc.frequency.exponentialRampToValueAtTime(52, t + 0.075);
+            g.gain.setValueAtTime(vol, t);
+            g.gain.exponentialRampToValueAtTime(0.0001, t + 0.085);
+            osc.connect(g);
+            g.connect(c.destination);
+            osc.start(t);
+            osc.stop(t + 0.09);
+
+            // 輕微軍鼓沙沙聲
+            const bufSize = Math.floor(c.sampleRate * 0.055);
+            const buf = c.createBuffer(1, bufSize, c.sampleRate);
+            const data = buf.getChannelData(0);
+            for (let j = 0; j < bufSize; j++) data[j] = (Math.random() * 2 - 1) * (1 - j / bufSize);
+            const noise = c.createBufferSource();
+            noise.buffer = buf;
+            const bp = c.createBiquadFilter();
+            bp.type = "bandpass";
+            bp.frequency.value = 1400;
+            const ng = c.createGain();
+            ng.gain.setValueAtTime(vol * 0.45, t);
+            ng.gain.exponentialRampToValueAtTime(0.0001, t + 0.055);
+            noise.connect(bp);
+            bp.connect(ng);
+            ng.connect(c.destination);
+            noise.start(t);
+          }
+        },
+        // 揭曉重音（第 3、2、1 名）
+        revealHit(rank = 3) {
+          const c = ensureCtx();
+          if (!c || masterVol <= 0) return;
+          if (rank === 1) {
+            // 第一名盛大頒獎號角
+            const seq = [
+              [523.25, 0.00, 0.14], [659.25, 0.12, 0.14], [783.99, 0.24, 0.14],
+              [1046.5, 0.36, 0.55], [783.99, 0.36, 0.55], [523.25, 0.36, 0.55]
+            ];
+            seq.forEach(([f, d, dur]) => tone(f, dur, "square", 0.13, d, true));
+          } else {
+            // 第三名、第二名揭曉重音「登！」
+            [523.25, 659.25, 783.99].forEach(f => tone(f, 0.38, "triangle", 0.14, 0, true));
+            tone(1046.5, 0.42, "square", 0.08, 0.06, true);
+          }
+        },
+        // 第一名拍手＋歡呼音效
+        applauseAndCheer() {
+          const c = ensureCtx();
+          if (!c || masterVol <= 0) return;
+          const now = c.currentTime;
+          // 模擬多雙手拍手聲（持續約 3.4 秒）
+          const clapCount = 68;
+          for (let i = 0; i < clapCount; i++) {
+            const offset = Math.random() * 3.1;
+            const t = now + offset;
+            const envFade = offset < 0.3 ? (offset / 0.3) : offset > 2.3 ? Math.max(0.1, (3.2 - offset) / 0.9) : 1.0;
+            const bufSize = Math.floor(c.sampleRate * 0.065);
+            const buf = c.createBuffer(1, bufSize, c.sampleRate);
+            const data = buf.getChannelData(0);
+            for (let j = 0; j < bufSize; j++) {
+              const decay = Math.exp(-j / (c.sampleRate * 0.014));
+              data[j] = (Math.random() * 2 - 1) * decay;
+            }
+            const src = c.createBufferSource();
+            src.buffer = buf;
+            const bp = c.createBiquadFilter();
+            bp.type = "bandpass";
+            bp.frequency.value = 1100 + Math.random() * 1400;
+            bp.Q.value = 1.6;
+            const g = c.createGain();
+            g.gain.setValueAtTime(masterVol * 0.18 * envFade, t);
+            g.gain.exponentialRampToValueAtTime(0.0001, t + 0.065);
+            src.connect(bp);
+            bp.connect(g);
+            g.connect(c.destination);
+            src.start(t);
+          }
+          // 搭配歡呼上升音調
+          const cheerNotes = [
+            [659.25, 0.25], [783.99, 0.42], [1046.5, 0.60], [1318.5, 0.85], [1046.5, 1.10], [1318.5, 1.35]
+          ];
+          cheerNotes.forEach(([f, d]) => tone(f, 0.28, "triangle", 0.09, d, true));
         }
       };
     })();
@@ -1695,6 +1882,7 @@
       timer: { mode: null, left: 30, running: false, handle: null },
       gameClock: { elapsedSec: 0, running: false, handle: null },
       pendingSettle: null,
+      podium: { step: 0, rolling: false, sorted: [], timer: null, confettiRaf: null, particles: [] },
       cf: {
         open: false,
         mode: 1,
@@ -2010,6 +2198,7 @@
        ========================================================================= */
     function switchView(v) {
       stopMainTimer();
+      stopPodiumEffects();
       state.view = v;
       if ((v === "r1" || v === "r2" || v === "bonus") && !state.gameClock.running && state.gameClock.elapsedSec === 0) {
         startGameClock();
@@ -2638,30 +2827,257 @@
       openExplainModal(q, null);
     }
 
+    function stopPodiumEffects() {
+      if (state.podium.timer) { clearTimeout(state.podium.timer); state.podium.timer = null; }
+      if (state.podium.confettiRaf) { cancelAnimationFrame(state.podium.confettiRaf); state.podium.confettiRaf = null; }
+      state.podium.rolling = false;
+      state.podium.particles = [];
+      const cv = document.getElementById("confetti-canvas");
+      if (cv) {
+        const c2 = cv.getContext("2d");
+        if (c2) c2.clearRect(0, 0, cv.width, cv.height);
+      }
+      SoundEngine.setDuck(1.0);
+    }
+
     function renderPodium() {
-      const sorted = [...state.teams].sort((a, b) => b.money - a.money);
-      const order = [sorted[1], sorted[0], sorted[2]];
-      const heights = [220, 310, 165];
-      const colors = ["linear-gradient(135deg,#94A3B8,#64748B)", "linear-gradient(135deg,#FBBF24,#D97706)", "linear-gradient(135deg,#FB923C,#C2410C)"];
-      const medals = ["🥈 亞軍", "🥇 總冠軍", "🥉 季軍"];
+      stopPodiumEffects();
+      // 頒獎時暫時壓低背景音樂，讓鼓聲與拍手歡呼更清楚
+      SoundEngine.setDuck(0.0);
 
-      document.getElementById("podium-stage").innerHTML = order.map((t, i) => `
-        <div class="podium-col">
-          <div style="font-size:84px; line-height:1;">${t.avatar}</div>
-          <div style="font-size:40px; font-weight:900;">${t.name}</div>
-          <div style="font-size:38px; font-weight:900; color:#B45309;">$${t.money.toLocaleString()}</div>
-          <div class="podium-block" style="height:${heights[i]}px; background:${colors[i]};">
-            <div style="font-size:42px;">${medals[i]}</div>
+      const debtors = state.teams.filter(t => t.loan > 0);
+      const repayBox = document.getElementById("podium-repay-box");
+      const ceremony = document.getElementById("podium-ceremony");
+
+      if (debtors.length > 0) {
+        repayBox.classList.remove("hidden");
+        ceremony.classList.add("hidden");
+        repayBox.innerHTML = `
+          <div style="font-size:40px; font-weight:900; color:#B45309;">🏦 頒獎前最後一步：先清償銀行借款！</div>
+          <div style="font-size:25px; font-weight:800; color:#475569;">以下組別仍有尚未歸還的倫理學中央銀行借款，結清後將依最終淨資金揭曉名次：</div>
+          <div class="repay-list">
+            ${debtors.map(t => {
+              const after = Math.max(0, t.money - t.loan);
+              return `
+                <div class="repay-row" style="background:${t.bg}; border-color:${t.border};">
+                  <span>${t.avatar} ${t.name}</span>
+                  <span>目前 $${t.money.toLocaleString()} <span style="color:#E11D48;">－ 還款 $${t.loan.toLocaleString()}</span> ＝ <span style="color:#047857;">$${after.toLocaleString()}</span></span>
+                </div>
+              `;
+            }).join("")}
           </div>
-        </div>
-      `).join("");
+          <button class="btn btn-pink" style="padding:16px 40px; font-size:32px; border-radius:20px;" onclick="podiumSettleAllLoans()">💸 一鍵清償所有借款，開始頒獎典禮！</button>
+        `;
+        return;
+      }
 
-      document.getElementById("podium-rest").innerHTML = sorted.slice(3).map((t, i) => `
-        <div style="padding:12px 26px; border-radius:18px; background:${t.bg}; border:3px solid ${t.border}; font-size:28px; font-weight:900;">
-          第 ${i + 4} 名：${t.avatar} ${t.name}（$${t.money.toLocaleString()}）
-        </div>
-      `).join("");
-      SoundEngine.fanfare();
+      repayBox.classList.add("hidden");
+      ceremony.classList.remove("hidden");
+      startPodiumCeremony();
+    }
+
+    function podiumSettleAllLoans() {
+      const deltas = {};
+      state.teams.forEach(t => {
+        if (t.loan > 0) {
+          const pay = Math.min(t.money, t.loan);
+          deltas[t.id] = -pay;
+          t.loan = 0;
+        }
+      });
+      applyDeltas(deltas, true);
+      showToast("🏦 所有銀行借款已全數結清！頒獎典禮正式開始！");
+      document.getElementById("podium-repay-box").classList.add("hidden");
+      document.getElementById("podium-ceremony").classList.remove("hidden");
+      startPodiumCeremony();
+    }
+
+    function startPodiumCeremony() {
+      stopPodiumEffects();
+      SoundEngine.setDuck(0.0);
+      state.podium.sorted = [...state.teams].sort((a, b) => b.money - a.money);
+      state.podium.step = 0;
+      state.podium.rolling = false;
+      renderPodiumStage();
+    }
+
+    function renderPodiumStage() {
+      const sorted = state.podium.sorted;
+      // 畫面由左到右：第 2 名（亞軍）、第 1 名（總冠軍）、第 3 名（季軍）
+      const slots = [
+        { rank: 2, team: sorted[1], height: 210, color: "linear-gradient(135deg,#94A3B8,#64748B)", medal: "🥈 亞軍", revealed: state.podium.step >= 2 },
+        { rank: 1, team: sorted[0], height: 295, color: "linear-gradient(135deg,#FBBF24,#D97706)", medal: "🥇 總冠軍", revealed: state.podium.step >= 3 },
+        { rank: 3, team: sorted[2], height: 155, color: "linear-gradient(135deg,#FB923C,#C2410C)", medal: "🥉 季軍", revealed: state.podium.step >= 1 }
+      ];
+
+      document.getElementById("podium-stage").innerHTML = slots.map(s => {
+        const cls = s.revealed ? (s.rank === 1 ? "revealed champ-win" : "revealed") : "mystery";
+        return `
+          <div class="podium-col ${cls}">
+            <div class="podium-info">
+              <div class="podium-avatar" style="font-size:80px; line-height:1;">${s.revealed ? s.team.avatar : "❓"}</div>
+              <div style="font-size:38px; font-weight:900;">${s.revealed ? s.team.name : "？？？"}</div>
+              <div style="font-size:36px; font-weight:900; color:#B45309;">${s.revealed ? `$${s.team.money.toLocaleString()}` : "$ ???"}</div>
+            </div>
+            <div class="podium-block" style="height:${s.height}px; background:${s.color};">
+              <div style="font-size:40px;">${s.medal}</div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      const restEl = document.getElementById("podium-rest");
+      if (state.podium.step >= 3) {
+        restEl.style.opacity = "1";
+        restEl.innerHTML = sorted.slice(3).map((t, i) => `
+          <div style="padding:10px 24px; border-radius:18px; background:${t.bg}; border:3px solid ${t.border}; font-size:26px; font-weight:900;">
+            第 ${i + 4} 名：${t.avatar} ${t.name}（$${t.money.toLocaleString()}）
+          </div>
+        `).join("");
+      } else {
+        restEl.style.opacity = "0";
+        restEl.innerHTML = "";
+      }
+
+      const banner = document.getElementById("podium-banner");
+      const ctrls = document.getElementById("podium-controls");
+
+      if (state.podium.rolling) {
+        const targetLabel = state.podium.step === 0 ? "第三名（季軍）" : state.podium.step === 1 ? "第二名（亞軍）" : "第一名（總冠軍）";
+        banner.innerHTML = `<span class="drum-shake">🥁</span> 咚隆咚隆咚隆…… 即將揭曉【${targetLabel}】！ <span class="drum-shake">🥁</span>`;
+        ctrls.innerHTML = `<button class="btn btn-gold" disabled style="padding:14px 36px; font-size:28px;">🥁 鼓聲響起，屏息以待……</button>`;
+        return;
+      }
+
+      if (state.podium.step === 0) {
+        banner.innerHTML = `<span style="color:#475569;">✨ 銀行借款已全數結清，準備從第三名開始揭曉！</span>`;
+        ctrls.innerHTML = `
+          <button class="btn btn-pink" style="padding:14px 38px; font-size:30px; border-radius:18px;" onclick="podiumRevealNext()">🥁 揭曉第三名（季軍）！</button>
+          <button class="btn btn-ghost" style="padding:12px 22px; font-size:22px;" onclick="podiumRevealAll()">⏩ 一次全部揭曉</button>
+        `;
+      } else if (state.podium.step === 1) {
+        banner.innerHTML = `<span style="color:#C2410C;">🥉 恭喜 ${sorted[2].avatar} ${sorted[2].name} 獲得季軍！</span>`;
+        ctrls.innerHTML = `
+          <button class="btn btn-blue" style="padding:14px 38px; font-size:30px; border-radius:18px;" onclick="podiumRevealNext()">🥁 揭曉第二名（亞軍）！</button>
+          <button class="btn btn-ghost" style="padding:12px 22px; font-size:22px;" onclick="podiumRevealAll()">⏩ 一次全部揭曉</button>
+        `;
+      } else if (state.podium.step === 2) {
+        banner.innerHTML = `<span style="color:#475569;">🥈 恭喜 ${sorted[1].avatar} ${sorted[1].name} 獲得亞軍！接下來是……</span>`;
+        ctrls.innerHTML = `
+          <button class="btn btn-gold" style="padding:16px 42px; font-size:32px; border-radius:20px;" onclick="podiumRevealNext()">🥁 揭曉第一名（總冠軍）！</button>
+        `;
+      } else {
+        banner.innerHTML = `<span style="color:#D97706; font-size:38px;">🎉👏 恭喜 ${sorted[0].avatar} ${sorted[0].name} 勇奪總冠軍！全場掌聲鼓勵！👏🎉</span>`;
+        ctrls.innerHTML = `
+          <button class="btn btn-gold" style="padding:12px 28px; font-size:25px;" onclick="podiumCelebrateAgain()">🎉 再撒花拍手一次！</button>
+          <button class="btn btn-ghost" style="padding:12px 24px; font-size:22px;" onclick="startPodiumCeremony()">🔄 重播頒獎動畫</button>
+        `;
+      }
+    }
+
+    function podiumRevealNext() {
+      if (state.podium.rolling || state.podium.step >= 3) return;
+      state.podium.rolling = true;
+      const isChamp = (state.podium.step === 2);
+      const dur = isChamp ? 2350 : 1750;
+      renderPodiumStage();
+      SoundEngine.drumroll(dur);
+
+      state.podium.timer = setTimeout(() => {
+        state.podium.timer = null;
+        state.podium.rolling = false;
+        state.podium.step++;
+        const revealedRank = state.podium.step === 1 ? 3 : state.podium.step === 2 ? 2 : 1;
+        renderPodiumStage();
+        SoundEngine.revealHit(revealedRank);
+        if (revealedRank === 1) {
+          SoundEngine.applauseAndCheer();
+          launchConfetti();
+        }
+      }, dur);
+    }
+
+    function podiumRevealAll() {
+      if (state.podium.timer) { clearTimeout(state.podium.timer); state.podium.timer = null; }
+      state.podium.rolling = false;
+      state.podium.step = 3;
+      renderPodiumStage();
+      SoundEngine.revealHit(1);
+      SoundEngine.applauseAndCheer();
+      launchConfetti();
+    }
+
+    function podiumCelebrateAgain() {
+      SoundEngine.revealHit(1);
+      SoundEngine.applauseAndCheer();
+      launchConfetti();
+    }
+
+    function launchConfetti() {
+      const cv = document.getElementById("confetti-canvas");
+      if (!cv) return;
+      cv.width = 1564;
+      cv.height = 810;
+      const ctx2 = cv.getContext("2d");
+      const colors = ["#F59E0B", "#EC4899", "#38BDF8", "#10B981", "#A855F7", "#FDE047", "#FB7185"];
+
+      // 左右雙炮發射 + 上方飄落彩帶
+      for (let i = 0; i < 160; i++) {
+        const mode = i % 3;
+        let x, y, vx, vy;
+        if (mode === 0) {
+          x = 40; y = cv.height * 0.72;
+          vx = 6 + Math.random() * 11;
+          vy = -(10 + Math.random() * 11);
+        } else if (mode === 1) {
+          x = cv.width - 40; y = cv.height * 0.72;
+          vx = -(6 + Math.random() * 11);
+          vy = -(10 + Math.random() * 11);
+        } else {
+          x = Math.random() * cv.width; y = -20 - Math.random() * 220;
+          vx = (Math.random() - 0.5) * 4;
+          vy = 2.5 + Math.random() * 4;
+        }
+        state.podium.particles.push({
+          x, y, vx, vy,
+          w: 9 + Math.random() * 10,
+          h: 6 + Math.random() * 8,
+          color: colors[i % colors.length],
+          rot: Math.random() * Math.PI * 2,
+          vRot: (Math.random() - 0.5) * 0.25,
+          life: 1.0
+        });
+      }
+
+      if (state.podium.confettiRaf) return;
+      const loop = () => {
+        ctx2.clearRect(0, 0, cv.width, cv.height);
+        const list = state.podium.particles;
+        for (let i = list.length - 1; i >= 0; i--) {
+          const p = list[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.24;
+          p.vx *= 0.992;
+          p.rot += p.vRot;
+          if (p.y > cv.height + 40) {
+            list.splice(i, 1);
+            continue;
+          }
+          ctx2.save();
+          ctx2.translate(p.x, p.y);
+          ctx2.rotate(p.rot);
+          ctx2.fillStyle = p.color;
+          ctx2.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx2.restore();
+        }
+        if (list.length > 0 && state.view === "podium") {
+          state.podium.confettiRaf = requestAnimationFrame(loop);
+        } else {
+          state.podium.confettiRaf = null;
+        }
+      };
+      state.podium.confettiRaf = requestAnimationFrame(loop);
     }
 
     /* =========================================================================
@@ -2716,6 +3132,11 @@
     }
 
     function startBankTimer() {
+      const currT = getTeam(state.bank.teamId);
+      if (!currT || currT.money >= 500) {
+        showToast("⚠️ 需本錢小於 $500 才可向銀行借款挑戰！");
+        return;
+      }
       stopBankTimer();
       state.bank.left = 15;
       SoundEngine.jump();
@@ -2779,12 +3200,30 @@
       const expEl = document.getElementById("bank-q-exp");
       expEl.textContent = item.exp;
       expEl.classList.toggle("hidden", !state.bank.showExp);
+
+      const canPlay = !!(currT && currT.money < 500);
+      const warnEl = document.getElementById("bank-limit-warn");
+      if (warnEl) {
+        warnEl.classList.toggle("hidden", canPlay);
+        if (!canPlay && currT) {
+          warnEl.textContent = `⚠️ ${currT.name} 目前資金 $${currT.money.toLocaleString()}，需本錢小於 $500 才可借款挑戰！`;
+        }
+      }
+      ["bank-start-btn", "bank-next-btn", "bank-exp-btn", "bank-win-btn", "bank-lose-btn"].forEach(id => {
+        const btn = document.getElementById(id);
+        if (btn) btn.disabled = !canPlay;
+      });
+
       renderBankTimer();
     }
 
     function settleBank(win) {
       stopBankTimer();
       const t = getTeam(state.bank.teamId);
+      if (!t || t.money >= 500) {
+        showToast("⚠️ 需本錢小於 $500 才可向銀行借款！");
+        return;
+      }
       if (win) {
         t.loan += state.bank.amount;
         applyDeltas({ [t.id]: state.bank.amount }, true);
@@ -2935,7 +3374,7 @@
 
       document.getElementById("cf-res-emoji").textContent = card.emoji;
       document.getElementById("cf-res-title").textContent = card.title;
-      document.getElementById("cf-res-desc").textContent = card.desc.replace(/！(?!$)/g, "！\n");
+      document.getElementById("cf-res-desc").textContent = card.desc.replace(/([！，])(?!$)/g, "$1\n");
 
       const act = document.getElementById("cf-res-actions");
       act.innerHTML = "";
@@ -3456,7 +3895,7 @@
     function cfRenderGrabPen() {
       state.cf.grabPen = {};
       state.teams.forEach(t => { state.cf.grabPen[t.id] = true; });
-      document.getElementById("cf-res-desc").textContent = "5 組各派 1 人圍桌、放 4 支筆！\n播放音樂時準備，音樂一停立刻抓！";
+      document.getElementById("cf-res-desc").textContent = "5 組各派 1 人圍桌、放 4 支筆！\n播放音樂時準備，\n音樂一停立刻抓！";
       cfUpdateGrabPenUI("準備就緒，點擊右側按鈕播放音樂！", false);
     }
 
