@@ -154,9 +154,9 @@
     }
     .nav-btn {
       font-family: var(--font-main);
-      font-size: 20px;
+      font-size: 19px;
       font-weight: 900;
-      padding: 6px 12px;
+      padding: 6px 10px;
       border-radius: 12px;
       border: 2px solid #CBD5E1;
       background: #FFFFFF;
@@ -202,9 +202,30 @@
       font-size: 18px;
     }
     .vol-pill input[type="range"] {
-      width: 64px;
+      width: 58px;
       accent-color: #EC4899;
       cursor: pointer;
+    }
+    .clock-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #0F172A;
+      color: #FDE047;
+      border: 2px solid #F59E0B;
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-family: var(--font-num);
+      font-size: 19px;
+      font-weight: 900;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .clock-pill.paused {
+      background: #475569;
+      color: #E2E8F0;
+      border-color: #94A3B8;
     }
 
     /* 糖果立體按鈕 */
@@ -1098,13 +1119,14 @@
         </nav>
 
         <div class="top-actions">
-          <button class="btn btn-gold" style="padding:7px 13px; font-size:19px;" onclick="openBank()">🏦 銀行</button>
-          <button class="btn btn-mint" style="padding:7px 13px; font-size:19px;" onclick="openCF()">🃏 機會命運</button>
+          <div id="game-clock" class="clock-pill" title="遊戲已進行時間（點擊可暫停／繼續）" onclick="toggleGameClock()">⏱️ 00:00</div>
+          <button class="btn btn-gold" style="padding:7px 12px; font-size:19px;" onclick="openBank()">🏦 銀行</button>
+          <button class="btn btn-mint" style="padding:7px 12px; font-size:19px;" onclick="openCF()">🃏 機會命運</button>
           <div class="vol-pill" title="調整背景音樂與音效音量">
             <span id="bgm-toggle" style="cursor:pointer;" onclick="toggleBGM()">🎵</span>
             <input id="vol-slider" type="range" min="0" max="1" step="0.05" value="0.5" oninput="setVolume(this.value)" />
           </div>
-          <button id="fs-btn" class="btn btn-ghost" style="padding:7px 12px; font-size:19px;" onclick="toggleFullscreen()">🖥️ 全螢幕</button>
+          <button id="fs-btn" class="btn btn-ghost" style="padding:7px 11px; font-size:19px;" onclick="toggleFullscreen()">🖥️ 全螢幕</button>
         </div>
       </header>
 
@@ -1299,14 +1321,17 @@
           <div class="play-split">
             <div class="left-col">
               <div class="q-header">
-                <span id="bonus-badge" class="q-badge" style="background:#FEF3C7; color:#92400E; border-color:#F59E0B;">⚡ 除錯搶答 第 1 / 8 題（搶答成功 +$400）</span>
+                <div style="display:flex; align-items:center; gap:10px;">
+                  <span id="bonus-badge" class="q-badge" style="background:#FEF3C7; color:#92400E; border-color:#F59E0B;">⚡ 除錯搶答 第 1 / 8 題（搶答成功 +$400）</span>
+                  <span id="bonus-source" style="font-size:22px; font-weight:900; color:#64748B;"></span>
+                </div>
                 <div style="display:flex; gap:8px;">
                   <button class="btn btn-ghost" style="padding:6px 14px; font-size:22px;" onclick="bonusStep(-1)">⬅️ 上一題</button>
                   <button class="btn btn-ghost" style="padding:6px 14px; font-size:22px;" onclick="bonusStep(1)">下一題 ➡️</button>
                 </div>
               </div>
-              <div id="bonus-stem" class="q-stem sz-lg" style="flex:1; min-height:0; overflow-y:auto; display:flex; align-items:center; justify-content:center; padding:24px 28px; line-height:1.4;"></div>
-              <div id="bonus-ans-box" class="hidden" style="flex-shrink:0; padding:18px 24px; border-radius:20px; background:#ECFDF5; border:4px solid #10B981; font-size:36px; font-weight:900; color:#065F46; line-height:1.35;"></div>
+              <div id="bonus-stem" class="q-stem sz-lg"></div>
+              <div id="bonus-opts" class="opts-grid"></div>
             </div>
 
             <div class="right-col">
@@ -1321,7 +1346,7 @@
               <div class="side-box" style="flex:1; min-height:0;">
                 <div style="font-size:21px; font-weight:900;">⚡ 哪組搶答成功？（+$400）</div>
                 <div id="bonus-team-btns" style="display:flex; flex-direction:column; gap:8px; flex:1; justify-content:center;"></div>
-                <button class="btn btn-mint" style="padding:10px; font-size:23px; width:100%;" onclick="bonusToggleAns()">👀 顯示／隱藏正確改法</button>
+                <button id="bonus-reveal-btn" class="btn btn-mint" style="padding:10px; font-size:23px; width:100%;" onclick="bonusRevealAns()">📢 公布答案與詳解</button>
               </div>
             </div>
           </div>
@@ -1760,36 +1785,100 @@
 
     const BONUS_QUESTIONS = [
       {
-        stem: "❌ 找錯字／改觀念：「諾丁斯的關懷倫理學主張以『嚴格公平的普遍法則』作為解決道德衝突的最高標準。」",
-        ans: "✅ 錯誤在「嚴格公平的普遍法則」！這屬於康德／柯爾柏格的正義倫理；諾丁斯關懷倫理強調「具體情境脈絡、情感連結與關係回應」。"
+        id: "b_1", prize: 400, source: "歷屆教檢・關懷倫理學",
+        stem: "下列關於諾丁斯（N. Noddings）關懷倫理學的敘述，何者最為正確？",
+        options: [
+          "A. 主張以普遍抽象的正義原則作為最高判斷標準",
+          "B. 強調具體情境脈絡中的情感連結與關係回應",
+          "C. 認為品德教育應以嚴格懲戒建立外在規範",
+          "D. 要求關懷者永遠犧牲自我且不可顧及自身需求"
+        ],
+        ans: 1,
+        explain: "諾丁斯關懷倫理學重視具體人際脈絡、情感共鳴與「專注、動機替代」，反對過度抽象冷漠的普遍法則。"
       },
       {
-        stem: "❌ 找錯字／改觀念：「邊沁提出質的效益論，認為寧可做不滿足的蘇格拉底，也不願做滿足的豬。」",
-        ans: "✅ 錯誤在「邊沁」！主張快樂有『質』的差異並說出名言的是「彌爾（J. S. Mill）」；邊沁是『量』的效益論。"
+        id: "b_2", prize: 400, source: "歷屆教檢・效益論比較",
+        stem: "彌爾（J. S. Mill）說「寧做不滿足的蘇格拉底，不做滿足的豬」，這句名言主要在強調什麼倫理主張？",
+        options: [
+          "A. 快樂只能計算數量多寡",
+          "B. 心靈與理性的快樂在「質」上高於感官快樂",
+          "C. 道德判斷完全不應考慮行為後果",
+          "D. 人生應追求禁慾並拒絕所有快樂"
+        ],
+        ans: 1,
+        explain: "彌爾修正邊沁「量的效益論」，提出「質的效益論」，認為精神與理智層面的高層次快樂優於單純的感官享樂。"
       },
       {
-        stem: "❌ 找錯字／改觀念：「康德認為只要結果能為大多數人帶來幸福，就算說謊欺騙也是符合無上命令的善行。」",
-        ans: "✅ 錯誤！康德是嚴格義務論者，反對以結果合理化不道德手段，說謊無法普遍化，違反無上命令。"
+        id: "b_3", prize: 400, source: "歷屆教檢・康德義務論",
+        stem: "依據康德（I. Kant）的「無上命令（定言令式）」，教師在面對教學兩難時應秉持下列何種立場？",
+        options: [
+          "A. 只要大多數學生受惠，偶爾欺騙家長也無妨",
+          "B. 依校方考績獎金高低決定是否幫助學生",
+          "C. 堅守能普遍化為道德法則的義務，且不把學生當工具",
+          "D. 完全順從社會習俗與多數人的意見即可"
+        ],
+        ans: 2,
+        explain: "康德義務論強調「普遍化原則」與「把人當目的而非手段」，反對以功利結果合理化說謊或工具化他人。"
       },
       {
-        stem: "❌ 找錯字／改觀念：「皮亞傑認為處於『自律道德期』的孩子只看行為造成的破壞結果，不看行為背後的動機。」",
-        ans: "✅ 錯誤在「自律道德期」！只看結果不看動機的是「他律道德期」；自律期會考量動機並認為規則可協商修改。"
+        id: "b_4", prize: 400, source: "歷屆教檢・皮亞傑道德發展",
+        stem: "小華認為「班規是大家一起討論出來的，如果大家同意就可以修改」，依皮亞傑理論，小華處於哪個階段？",
+        options: [
+          "A. 無律期",
+          "B. 他律道德期",
+          "C. 自律道德期",
+          "D. 避罰服從期"
+        ],
+        ans: 2,
+        explain: "自律道德期兒童理解規則是人際合作與民主協商的產物，可以經由共同同意修改，且判斷對錯會考量動機。"
       },
       {
-        stem: "❌ 找錯字／改觀念：「羅爾斯的『差異原則』要求社會上每個人的財富與資源必須完全一模一樣，不能有任何差別。」",
-        ans: "✅ 錯誤！差異原則允許不平等存在，但前提是這種安排必須讓「處境最不利的弱勢者」獲得最大利益。"
+        id: "b_5", prize: 400, source: "歷屆教檢・羅爾斯正義論",
+        stem: "依據羅爾斯（J. Rawls）的「差異原則」，下列哪一種教育資源分配方式最符合社會正義？",
+        options: [
+          "A. 所有學校不論城鄉一律發放完全相同的經費",
+          "B. 經費優先撥給升學率最高的明星學校",
+          "C. 容許資源分配不均，但必須讓最弱勢的學生獲得最大利益",
+          "D. 完全交由市場自由競爭決定學校資源"
+        ],
+        ans: 2,
+        explain: "羅爾斯差異原則主張：社會與經濟上的不平等唯有在「對處境最不利者最有利」的前提下才具備正當性。"
       },
       {
-        stem: "❌ 找錯字／改觀念：「柯爾柏格使用漢斯偷藥故事教學時，應該給學生高出 3 個階段的論點才能進步最快。」",
-        ans: "✅ 錯誤在「高出 3 個階段」！柯爾柏格主張「加一原則（+1）」，高出一階最能引發認知失衡，高太多反而聽不懂。"
+        id: "b_6", prize: 400, source: "歷屆教檢・柯爾柏格道德教學",
+        stem: "教師運用柯爾柏格道德兩難故事進行班級討論時，下列哪一種引導策略最能促進學生道德階段提升？",
+        options: [
+          "A. 直接宣布老師認為唯一正確的標準答案",
+          "B. 提供比學生現有道德階段高出一階的論點引發思考",
+          "C. 給予比學生高出三階以上的哲學理論直接講授",
+          "D. 避免任何觀點衝突以維持課堂和諧"
+        ],
+        ans: 1,
+        explain: "柯爾柏格「加一原則（+1 Principle）」指出，高於學生現階段一階的道德推理最能引發認知失衡並促進成長。"
       },
       {
-        stem: "❌ 找錯字／改觀念：「姬莉根認為女性關懷道德發展的最高階段是『無條件自我犧牲』，完全忘記自己的需求。」",
-        ans: "✅ 錯誤！自我犧牲只是第二階段；最高（第三）階段是「均等與不傷害的關懷」，懂得兼顧自己與他人。"
+        id: "b_7", prize: 400, source: "歷屆教甄・姬莉根關懷階段",
+        stem: "姬莉根（C. Gilligan）認為女性關懷倫理發展到最高階段時，其核心特徵為何？",
+        options: [
+          "A. 只顧及自身利益與生存安全",
+          "B. 無條件犧牲自我以迎合他人期待",
+          "C. 兼顧自己與他人的需求，落實均等與不傷害的關懷",
+          "D. 嚴格遵守法律條文不帶私人情感"
+        ],
+        ans: 2,
+        explain: "姬莉根最高（第三）階段超越了第二階段的單向自我犧牲，強調在關係中同時善待自己與他人（均等與不傷害）。"
       },
       {
-        stem: "❌ 找錯字／改觀念：「荀子主張性善論，認為人天生具有惻隱、羞惡、辭讓、是非四端之心。」",
-        ans: "✅ 錯誤在「荀子」！提出性善論與四端之心的是「孟子」；荀子主張性惡論與「化性起偽」。"
+        id: "b_8", prize: 400, source: "歷屆教檢・中西方品德教育",
+        stem: "下列哪一位學者主張「人之性惡，其善者偽也」，強調必須透過後天禮法與師長教化才能積善成德？",
+        options: [
+          "A. 孟子",
+          "B. 荀子",
+          "C. 盧梭",
+          "D. 莊子"
+        ],
+        ans: 1,
+        explain: "荀子主張性惡論與「化性起偽」，高度重視後天教育、環境與師法引導；孟子則主張性善論與四端之心。"
       }
     ];
 
@@ -1903,6 +1992,7 @@
       r2: { doneIds: [], currentQ: null, questionShown: false, choices: {}, bets: {}, revealed: false },
       bonus: { idx: 0, showAns: false },
       timer: { mode: null, left: 30, running: false, handle: null },
+      gameClock: { elapsedSec: 0, running: false, handle: null },
       pendingSettle: null,
       cf: {
         open: false,
@@ -1936,7 +2026,8 @@
           teams: state.teams.map(t => ({ id: t.id, money: t.money, doubleNext: t.doubleNext, loan: t.loan })),
           r1Done: state.r1.doneIds,
           r2Done: state.r2.doneIds,
-          bonusIdx: state.bonus.idx
+          bonusIdx: state.bonus.idx,
+          elapsedSec: state.gameClock.elapsedSec
         };
         localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
       } catch (e) {}
@@ -1950,6 +2041,7 @@
         if (!d || !Array.isArray(d.teams)) return false;
         state.startMoney = d.startMoney || 1000;
         state.defaultTime = [15, 20, 30].includes(d.defaultTime) ? d.defaultTime : 30;
+        state.gameClock.elapsedSec = Math.max(0, Number(d.elapsedSec) || 0);
         state.teams.forEach(t => {
           const saved = d.teams.find(x => x.id === t.id);
           if (saved) {
@@ -2000,6 +2092,50 @@
       const on = SoundEngine.toggleBGM();
       document.getElementById("bgm-toggle").textContent = on ? "🎶" : "🎵";
       showToast(on ? "🎶 背景音樂已開啟！" : "🔇 背景音樂已關閉");
+    }
+
+    function formatClock(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function renderGameClock() {
+      const el = document.getElementById("game-clock");
+      if (!el) return;
+      el.textContent = `⏱️ ${formatClock(state.gameClock.elapsedSec)}`;
+      el.classList.toggle("paused", !state.gameClock.running && state.gameClock.elapsedSec > 0);
+    }
+
+    function startGameClock() {
+      if (state.gameClock.running) return;
+      state.gameClock.running = true;
+      renderGameClock();
+      state.gameClock.handle = setInterval(() => {
+        state.gameClock.elapsedSec++;
+        renderGameClock();
+        if (state.gameClock.elapsedSec % 10 === 0) saveState();
+      }, 1000);
+    }
+
+    function pauseGameClock() {
+      state.gameClock.running = false;
+      if (state.gameClock.handle) {
+        clearInterval(state.gameClock.handle);
+        state.gameClock.handle = null;
+      }
+      renderGameClock();
+      saveState();
+    }
+
+    function toggleGameClock() {
+      if (state.gameClock.running) {
+        pauseGameClock();
+        showToast("⏸️ 遊戲總計時已暫停");
+      } else {
+        startGameClock();
+        showToast("▶️ 遊戲總計時繼續進行");
+      }
     }
 
     function toggleFullscreen() {
@@ -2145,11 +2281,15 @@
 
     function startNewGame() {
       SoundEngine.fanfare();
+      startGameClock();
       switchView("r1");
     }
 
     function resetAllProgress() {
       localStorage.removeItem(STORAGE_KEY);
+      pauseGameClock();
+      state.gameClock.elapsedSec = 0;
+      renderGameClock();
       state.teams.forEach(t => { t.money = state.startMoney; t.doubleNext = false; t.loan = 0; });
       state.r1 = { doneIds: [], currentQ: null, choices: {}, revealed: false };
       state.r2 = { doneIds: [], currentQ: null, questionShown: false, choices: {}, bets: {}, revealed: false };
@@ -2165,6 +2305,12 @@
     function switchView(v) {
       stopMainTimer();
       state.view = v;
+      if ((v === "r1" || v === "r2" || v === "bonus") && !state.gameClock.running && state.gameClock.elapsedSec === 0) {
+        startGameClock();
+      }
+      if (v === "podium" && state.gameClock.running) {
+        pauseGameClock();
+      }
       ["home", "r1", "r2", "bonus", "podium"].forEach(k => {
         document.getElementById(`view-${k}`).classList.toggle("hidden", k !== v);
         const nb = document.getElementById(`nav-${k}`);
@@ -2551,89 +2697,6 @@
       revBtn.textContent = !state.r2.questionShown ? "📖 先揭曉題目" : state.r2.revealed ? "🔍 再次查看詳解" : "🎁 開獎與詳解";
     }
 
-    function r2PickBox(id) {
-      const q = ROUND2_QUESTIONS.find(x => x.id === id);
-      if (!q) return;
-      SoundEngine.jump();
-      state.r2.currentQ = q;
-      state.r2.choices = {};
-      state.r2.bets = {};
-      state.teams.forEach(t => { state.r2.bets[t.id] = Math.min(200, t.money); });
-      state.r2.revealed = false;
-      resetMainTimer("r2", state.defaultTime);
-      renderR2Play();
-    }
-
-    function r2BackLobby() {
-      stopMainTimer();
-      state.r2.currentQ = null;
-      renderR2Lobby();
-    }
-
-    function renderR2Play() {
-      const q = state.r2.currentQ;
-      if (!q) return renderR2Lobby();
-      document.getElementById("r2-lobby").classList.add("hidden");
-      document.getElementById("r2-play").classList.remove("hidden");
-
-      document.getElementById("r2-q-badge").textContent = `🎁 寶箱【${q.kw}】`;
-      document.getElementById("r2-prize-badge").textContent = state.r2.revealed ? `🎉 隱藏獎金：$${q.prize}！` : "🎁 隱藏獎金：???";
-
-      const stemEl = document.getElementById("r2-stem");
-      stemEl.className = `q-stem ${getStemSizeClass(q.stem)}`;
-      stemEl.textContent = q.stem;
-
-      const optCls = getOptSizeClass(q.options);
-      const optsEl = document.getElementById("r2-opts");
-      optsEl.className = `opts-grid ${optCls === "sz-lg" ? "two-col" : ""}`;
-      optsEl.innerHTML = q.options.map((text, idx) => {
-        const clean = text.replace(/^[A-D]\.\s*/, "");
-        const letter = ["A", "B", "C", "D"][idx];
-        const isCorrect = state.r2.revealed && idx === q.ans;
-        return `
-          <div class="opt-card ${optCls} ${isCorrect ? "correct" : ""}">
-            <div class="opt-letter">${letter}</div>
-            <div>${clean}</div>
-          </div>
-        `;
-      }).join("");
-
-      const ctrlEl = document.getElementById("r2-team-ctrls");
-      ctrlEl.innerHTML = state.teams.map(t => {
-        const picked = state.r2.choices[t.id];
-        const bet = state.r2.bets[t.id] || 0;
-        return `
-          <div class="tc-row" style="background:${t.bg}; border-color:${t.border};">
-            <div class="tc-head">
-              <span>${t.avatar} ${t.name}</span>
-              ${t.money <= 0
-                ? `<button class="btn btn-gold" style="padding:2px 8px; font-size:15px;" onclick="openBank(${t.id})">🏦 借錢挑戰</button>`
-                : `<div style="display:flex; align-items:center; gap:4px;">
-                     <button style="font-size:15px; padding:1px 6px; border-radius:6px; border:1px solid #CBD5E1; cursor:pointer;" onclick="r2AdjBet(${t.id}, -100)">-</button>
-                     <span style="font-size:16px; color:#B45309;">$${bet}</span>
-                     <button style="font-size:15px; padding:1px 6px; border-radius:6px; border:1px solid #CBD5E1; cursor:pointer;" onclick="r2AdjBet(${t.id}, 100)">+</button>
-                   </div>`
-              }
-            </div>
-            <div class="tc-opts">
-              ${["A","B","C","D"].map((l, i) => {
-                let c = "";
-                if (state.r2.revealed) {
-                  if (i === q.ans && picked === i) c = "right";
-                  else if (picked === i) c = "wrong";
-                } else if (picked === i) {
-                  c = "picked";
-                }
-                return `<button class="tc-opt-btn ${c}" onclick="r2SelectOpt(${t.id}, ${i})">${l}</button>`;
-              }).join("")}
-            </div>
-          </div>
-        `;
-      }).join("");
-
-      document.getElementById("r2-reveal-btn").textContent = state.r2.revealed ? "🔍 再次查看詳解" : "🎁 開獎與詳解";
-    }
-
     function r2AdjBet(teamId, delta) {
       if (state.r2.revealed) return;
       const t = getTeam(teamId);
@@ -2723,20 +2786,65 @@
       if (!BONUS_QUESTIONS[state.bonus.idx]) state.bonus.idx = 0;
       const q = BONUS_QUESTIONS[state.bonus.idx];
       document.getElementById("bonus-badge").textContent = `⚡ 除錯搶答 第 ${state.bonus.idx + 1} / ${BONUS_QUESTIONS.length} 題（答對 +$400）`;
+      document.getElementById("bonus-source").textContent = q.source || "";
+
       const stemEl = document.getElementById("bonus-stem");
       stemEl.className = `q-stem ${getStemSizeClass(q.stem)}`;
       stemEl.textContent = q.stem;
-      const ab = document.getElementById("bonus-ans-box");
-      ab.textContent = q.ans;
-      ab.classList.toggle("hidden", !state.bonus.showAns);
+
+      const optCls = getOptSizeClass(q.options);
+      const optsEl = document.getElementById("bonus-opts");
+      optsEl.className = `opts-grid ${optCls === "sz-lg" ? "two-col" : ""}`;
+      optsEl.innerHTML = q.options.map((text, idx) => {
+        const clean = text.replace(/^[A-D]\.\s*/, "");
+        const letter = ["A", "B", "C", "D"][idx];
+        const isCorrect = state.bonus.showAns && idx === q.ans;
+        return `
+          <div class="opt-card ${optCls} ${isCorrect ? "correct" : ""}">
+            <div class="opt-letter">${letter}</div>
+            <div>${clean}</div>
+          </div>
+        `;
+      }).join("");
 
       document.getElementById("bonus-team-btns").innerHTML = state.teams.map(t => `
         <button class="btn btn-ghost" style="background:${t.bg}; border-color:${t.border}; padding:10px 14px; font-size:23px; width:100%;" onclick="applyDeltas({[${t.id}]:400}, true); showToast('⚡ ${t.name} 除錯搶答成功 +$400！');">
           ${t.avatar} ${t.name} 搶答成功 +$400
         </button>
       `).join("");
+
+      document.getElementById("bonus-reveal-btn").textContent = state.bonus.showAns ? "🔍 再次查看詳解" : "📢 公布答案與詳解";
       resetMainTimer("bonus", state.defaultTime);
       toggleTimer("bonus");
+    }
+
+    function bonusStep(dir) {
+      state.bonus.idx = (state.bonus.idx + dir + BONUS_QUESTIONS.length) % BONUS_QUESTIONS.length;
+      state.bonus.showAns = false;
+      renderBonus();
+    }
+
+    function bonusRevealAns() {
+      const q = BONUS_QUESTIONS[state.bonus.idx];
+      if (!q) return;
+      stopMainTimer();
+      state.bonus.showAns = true;
+      const optCls = getOptSizeClass(q.options);
+      const optsEl = document.getElementById("bonus-opts");
+      optsEl.className = `opts-grid ${optCls === "sz-lg" ? "two-col" : ""}`;
+      optsEl.innerHTML = q.options.map((text, idx) => {
+        const clean = text.replace(/^[A-D]\.\s*/, "");
+        const letter = ["A", "B", "C", "D"][idx];
+        const isCorrect = idx === q.ans;
+        return `
+          <div class="opt-card ${optCls} ${isCorrect ? "correct" : ""}">
+            <div class="opt-letter">${letter}</div>
+            <div>${clean}</div>
+          </div>
+        `;
+      }).join("");
+      document.getElementById("bonus-reveal-btn").textContent = "🔍 再次查看詳解";
+      openExplainModal(q, null);
     }
 
     function bonusStep(dir) {
@@ -3663,6 +3771,7 @@
       fitStage();
       window.addEventListener("resize", fitStage);
       window.addEventListener("orientationchange", () => setTimeout(fitStage, 120));
+      renderGameClock();
       renderScoreboard();
       renderHome();
     }
