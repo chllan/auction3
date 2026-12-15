@@ -6,8 +6,8 @@
   <title>教育倫理學挑戰賽：瑪利歐音效 × 教室超大字投影版</title>
   <style>
     :root {
-      --font-main: "DFKai-SB", "BiauKai", "標楷體", "Kaiti TC", "STKaiti", "PingFang TC", "Microsoft JhengHei", serif;
-      --font-num: "Trebuchet MS", "Arial Rounded MT Bold", "Segoe UI", sans-serif;
+      --font-main: "Times New Roman", Times, "DFKai-SB", "BiauKai", "標楷體", "Kaiti TC", "STKaiti", "PingFang TC", "Microsoft JhengHei", serif;
+      --font-num: "Times New Roman", Times, "DFKai-SB", "BiauKai", "標楷體", serif;
       --ink: #0F172A;
       --muted: #475569;
       --card: #FFFFFF;
@@ -278,6 +278,7 @@
     }
     .r2-box.done {
       cursor: not-allowed;
+      opacity: 0.48; filter: grayscale(0.55);
       background: linear-gradient(180deg, #FFFBEB 0%, #F8FAFC 100%);
       border-color: #CBD5E1; box-shadow: 0 4px 0 #CBD5E1;
     }
@@ -486,8 +487,52 @@
       background: #FFFBEB; border: 4px solid #FDE68A; border-radius: 22px; padding: 20px 26px; text-align: center;
     }
     .cf-title-row { display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; }
+    #cf-res-desc { white-space: pre-line; }
     #cf-res-actions {
       display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 12px; width: 100%;
+    }
+
+    /* 拉霸機動態樣式 */
+    .slot-box {
+      display: flex; align-items: center; justify-content: center; gap: 14px;
+      padding: 16px 24px; border-radius: 24px;
+      background: linear-gradient(180deg, #FEF3C7 0%, #FDE68A 100%);
+      border: 5px solid #D97706; box-shadow: 0 10px 0 #92400E;
+    }
+    .slot-reel {
+      width: 210px; height: 112px; border-radius: 18px;
+      background: #FFFFFF; border: 4px solid #F59E0B;
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-num); font-size: 46px; font-weight: 900; color: #0F172A;
+      box-shadow: inset 0 6px 12px rgba(15, 23, 42, 0.12);
+      transition: transform 0.08s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+    .slot-reel.rolling { transform: scale(1.04); color: #B45309; }
+    .slot-reel.win {
+      background: #ECFDF5; border-color: #10B981; color: #047857;
+      box-shadow: 0 0 0 5px rgba(16, 185, 129, 0.32); transform: scale(1.06);
+    }
+
+    /* 風險輪盤動態樣式 */
+    .wheel-stage {
+      display: flex; align-items: center; justify-content: center; gap: 36px; width: 100%;
+    }
+    .wheel-wrap {
+      position: relative; width: 276px; height: 276px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .wheel-pointer {
+      position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
+      z-index: 10; width: 0; height: 0;
+      border-left: 18px solid transparent; border-right: 18px solid transparent;
+      border-top: 34px solid #E11D48;
+      filter: drop-shadow(0 3px 3px rgba(0,0,0,0.35));
+    }
+    .wheel-disc {
+      width: 264px; height: 264px; border-radius: 50%;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.28);
+      transform: rotate(0deg);
+      will-change: transform;
     }
 
     /* 大骰子對決 */
@@ -850,11 +895,13 @@
             </div>
 
             <div style="display:flex; flex-direction:column; gap:14px;">
-              <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
-                <span style="font-size:22px; font-weight:900;">2️⃣ 借款金額（對應難度）：</span>
-                <button id="bank-amt-300" class="btn btn-ghost" onclick="selectBankAmt(300)">$300（★ 基礎）</button>
-                <button id="bank-amt-500" class="btn btn-gold" onclick="selectBankAmt(500)">$500（★★ 進階）</button>
-                <button id="bank-amt-800" class="btn btn-ghost" onclick="selectBankAmt(800)">$800（★★★ 魔王）</button>
+              <div style="display:flex; flex-direction:column; gap:8px;">
+                <div style="font-size:22px; font-weight:900;">2️⃣ 借款金額（對應難度）：</div>
+                <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                  <button id="bank-amt-300" class="btn btn-ghost" onclick="selectBankAmt(300)">$300（★ 基礎）</button>
+                  <button id="bank-amt-500" class="btn btn-gold" onclick="selectBankAmt(500)">$500（★★ 進階）</button>
+                  <button id="bank-amt-800" class="btn btn-ghost" onclick="selectBankAmt(800)">$800（★★★ 魔王）</button>
+                </div>
               </div>
 
               <div style="background:#FFFBEB; border:3px solid #F59E0B; border-radius:20px; padding:20px 24px; display:flex; flex-direction:column; gap:12px;">
@@ -867,7 +914,7 @@
                   </div>
                 </div>
                 <div id="bank-q-text" style="font-size:36px; font-weight:900; line-height:1.4; color:#0F172A;"></div>
-                <div id="bank-q-exp" class="hidden" style="font-size:26px; font-weight:800; color:#065F46; background:#ECFDF5; border:2px solid #10B981; border-radius:14px; padding:12px 16px;"></div>
+                <div id="bank-q-exp" class="hidden" style="font-size:36px; font-weight:900; line-height:1.45; color:#065F46; background:#ECFDF5; border:3px solid #10B981; border-radius:16px; padding:14px 20px;"></div>
               </div>
 
               <div style="display:flex; align-items:center; justify-content:space-between; gap:12px;">
@@ -949,7 +996,7 @@
               if (!bgmOn || duckFactor <= 0.01) return;
               const f = BGM_NOTES[bgmStep % BGM_NOTES.length];
               bgmStep++;
-              if (f > 0) tone(f, 0.12, "square", 0.065, 0, false);
+              if (f > 0) tone(f, 0.12, "square", 0.085, 0, false);
             }, 155);
           } else {
             clearInterval(bgmTimer);
@@ -958,8 +1005,8 @@
           return bgmOn;
         },
         jump() {
-          tone(440, 0.08, "square", 0.13, 0, true);
-          tone(660, 0.10, "square", 0.13, 0.06, true);
+          tone(440, 0.07, "triangle", 0.038, 0, true);
+          tone(660, 0.09, "triangle", 0.038, 0.05, true);
         },
         coin() {
           tone(987.77, 0.09, "square", 0.16, 0, true);
@@ -983,6 +1030,12 @@
         },
         timeUp() {
           [880, 659.25, 523.25, 392].forEach((f, i) => tone(f, 0.22, "sawtooth", 0.22, i * 0.12, true));
+        },
+        spinTick() {
+          tone(760, 0.04, "triangle", 0.11, 0, true);
+        },
+        playNote(freq, dur = 0.13, type = "square", gain = 0.11) {
+          if (freq > 0) tone(freq, dur, type, gain, 0, true);
         }
       };
     })();
@@ -1572,7 +1625,7 @@
       { id: "f1_4", theory: "羅爾斯・原初立場互換", emoji: "🔄", title: "換位思考・資金大交換", desc: "設身處地體驗他人處境！指定任一組交換全部資金（或放棄改領 +$100）！" },
       { id: "f1_5", theory: "教育正義・補償性正義", emoji: "🛡️", title: "補償性正義資源挹注", desc: "向第一名抽取 $200 並由系統加碼 +$150 給本組（若本組即第一名改獲 +$250）！" },
       { id: "f1_6", theory: "主外派・外在懲罰威嚇", emoji: "⚡", title: "外在懲罰威嚇效應", desc: "全場震撼！除本組外，其餘 4 組全部扣除 -$150！" },
-      { id: "f1_7", theory: "當代倫理・道德運氣", emoji: "🪙", title: "道德運氣・實體擲硬幣", desc: "由主持人現場擲實體硬幣！正面本組 +$400，反面本組 -$200！" },
+      { id: "f1_7", rep: "🪙 派 1 人代表擲幣", theory: "當代倫理・道德運氣", emoji: "🪙", title: "道德運氣・實體擲硬幣", desc: "請小組派 1 人代表現場擲實體硬幣！正面本組 +$400，反面本組 -$200！" },
       { id: "f1_8", theory: "柏拉圖・節制與制衡", emoji: "🎯", title: "制衡獨大・指定扣分", desc: "防止權力過度集中！指定場上任一他組扣除 -$250！" },
       { id: "f1_9", theory: "麥金泰・社群共善", emoji: "🌈", title: "社群共善大團結", desc: "分享即是美德！本組捐出 -$200，其餘 4 組各得 +$100！" },
       { id: "f1_10", theory: "彌爾・快樂計算機", emoji: "🎰", title: "彌爾的快樂拉霸機", desc: "啟動快樂計算機，隨機抽出 +$200 / +$350 / +$500 / +$600！" }
@@ -1591,9 +1644,9 @@
     ];
 
     const FATE_CARDS_R2 = [
-      { id: "f2_g6", rep: "🖊️ 五組各派 1 人上台", theory: "霍布斯・自然狀態資源爭奪", emoji: "🖊️", title: "搶筆大作戰", desc: "5 組各派 1 人圍桌，桌上放 4 支筆（比人數少 1 支）！聽到「搶！」開抓，搶到的組別各 +$400，沒搶到不加分！" },
+      { id: "f2_g6", rep: "🖊️ 五組各派 1 人上台", theory: "霍布斯・自然狀態資源爭奪", emoji: "🖊️", title: "搶筆大作戰", desc: "5 組各派 1 人圍桌，桌上放 4 支筆（比人數少 1 支）！播放音樂時準備，音樂一停立刻開抓，搶到的組別各 +$400！" },
       { id: "f2_g1", rep: "⚔️ 派 1 人代表 1v1", theory: "亞里斯多德・勇敢之德", emoji: "⚔️", title: "宿命 1v1・$500 奪分決鬥", desc: "由系統直接指定單一對決項目！點名任一組代表上台決勝負，贏家直接搶走輸家 $500！" },
-      { id: "f2_coin", theory: "當代倫理・道德運氣", emoji: "🪙", title: "道德運氣・實體擲硬幣", desc: "由主持人現場擲實體硬幣！正面本組直接 +$600，反面本組扣除 -$300！" },
+      { id: "f2_coin", rep: "🪙 派 1 人代表擲幣", theory: "當代倫理・道德運氣", emoji: "🪙", title: "道德運氣・實體擲硬幣", desc: "請小組派 1 人代表現場擲實體硬幣！正面本組直接 +$600，反面本組扣除 -$300！" },
       { id: "f2_1", theory: "羅爾斯・原初立場互換", emoji: "🔄", title: "換位思考・資金大交換", desc: "震撼翻盤！指定任一組直接交換全部資金（或放棄交換改領 +$150）！" },
       { id: "f2_2", theory: "教育正義・平等主義", emoji: "⚖️", title: "平等主義・全場均富重分配", desc: "全場 5 組資金集中平均分配，所有人立刻重回同一起跑線！" },
       { id: "f2_3", theory: "羅爾斯・無知之幕", emoji: "🎭", title: "無知之幕・平分第一名差額", desc: "忘掉身分地位！若非第一名，與目前第一名平分雙方差額（若本組即第一名 +$350）！" },
@@ -1640,6 +1693,9 @@
         usedIds: [],
         activeCard: null,
         miniTimer: null,
+        spinTimer: null,
+        grabMusicTimer: null,
+        grabStopTimeout: null,
         ttt: null,
         blind30: null,
         blind30Timer: null,
@@ -2165,7 +2221,6 @@
     function r1SelectOpt(teamId, optIdx) {
       if (state.r1.revealed) return;
       state.r1.choices[teamId] = optIdx;
-      SoundEngine.jump();
       renderR1Play();
     }
     function r1ClearChoices() {
@@ -2423,7 +2478,6 @@
     function r2SelectOpt(teamId, optIdx) {
       if (state.r2.revealed) return;
       state.r2.choices[teamId] = optIdx;
-      SoundEngine.jump();
       renderR2Play();
     }
     function r2ClearChoices() {
@@ -2768,6 +2822,9 @@
 
     function clearCFMiniTimers() {
       if (state.cf.miniTimer) { clearInterval(state.cf.miniTimer); state.cf.miniTimer = null; }
+      if (state.cf.spinTimer) { clearTimeout(state.cf.spinTimer); state.cf.spinTimer = null; }
+      if (state.cf.grabMusicTimer) { clearInterval(state.cf.grabMusicTimer); state.cf.grabMusicTimer = null; }
+      if (state.cf.grabStopTimeout) { clearTimeout(state.cf.grabStopTimeout); state.cf.grabStopTimeout = null; }
       if (state.cf.blind30Timer) { clearInterval(state.cf.blind30Timer); state.cf.blind30Timer = null; }
       SoundEngine.setDuck(1.0);
       setRedAlert(null);
@@ -2847,7 +2904,7 @@
 
       document.getElementById("cf-res-emoji").textContent = card.emoji;
       document.getElementById("cf-res-title").textContent = card.title;
-      document.getElementById("cf-res-desc").textContent = card.desc;
+      document.getElementById("cf-res-desc").textContent = card.desc.replace(/！(?!$)/g, "！\n");
 
       const act = document.getElementById("cf-res-actions");
       act.innerHTML = "";
@@ -2856,7 +2913,7 @@
         const winAmt = card.id === "f2_coin" ? 600 : 400;
         const loseAmt = card.id === "f2_coin" ? -300 : -200;
         act.innerHTML = `
-          <div style="width:100%; font-size:26px; font-weight:900; color:#92400E;">🪙 請主持人現場擲出實體硬幣，並直接點選擲出的結果：</div>
+          <div style="width:100%; font-size:26px; font-weight:900; color:#92400E;">🪙 請小組派 1 人代表現場擲實體硬幣，並點選擲出的結果：</div>
           <button class="btn btn-mint" style="padding:16px 32px; font-size:30px;" onclick="cfFinishTurn({[${t.id}]:${winAmt}}, '🪙 實體硬幣【正面】！${t.name} 獲得 +$${winAmt}！')">☀️ 實體硬幣：正面（+$${winAmt}）</button>
           <button class="btn btn-pink" style="padding:16px 32px; font-size:30px;" onclick="cfFinishTurn({[${t.id}]:${loseAmt}}, '🪙 實體硬幣【反面】！${t.name} 扣除 -$${Math.abs(loseAmt)}！')">🌑 實體硬幣：反面（-$${Math.abs(loseAmt)}）</button>
         `;
@@ -2903,35 +2960,10 @@
       }
       else if (card.id === "f1_10" || card.id === "c2_2") {
         const prizes = card.id === "c2_2" ? [300, 450, 600, 800] : [200, 350, 500, 600];
-        const b = document.createElement("button");
-        b.className = "btn btn-gold";
-        b.style.cssText = "padding:16px 38px; font-size:32px;";
-        b.textContent = "🎰 按下啟動拉霸機！";
-        b.onclick = () => {
-          const win = prizes[Math.floor(Math.random() * prizes.length)];
-          SoundEngine.fanfare();
-          act.innerHTML = `
-            <div style="font-size:48px; font-weight:900; color:#047857; width:100%;">🎉 拉霸抽出大獎：+$${win}！</div>
-            <button class="btn btn-mint" style="padding:14px 34px; font-size:28px;" onclick="cfFinishTurn({[${t.id}]:${win}}, '🎰 快樂拉霸機！${t.name} 獲得 +$${win}！')">✅ 確認入帳 +$${win}</button>
-          `;
-        };
-        act.appendChild(b);
+        cfRenderSlotMachine(t, prizes);
       }
       else if (card.id === "f2_5") {
-        const b = document.createElement("button");
-        b.className = "btn btn-purple";
-        b.style.cssText = "padding:16px 38px; font-size:32px;";
-        b.textContent = "🎡 轉動風險輪盤！";
-        b.onclick = () => {
-          const pool = [700, 250, -250, -350];
-          const val = pool[Math.floor(Math.random() * pool.length)];
-          if (val > 0) SoundEngine.fanfare(); else SoundEngine.pipeFail();
-          act.innerHTML = `
-            <div style="font-size:48px; font-weight:900; color:${val > 0 ? "#047857" : "#BE123C"}; width:100%;">🎡 輪盤停在：${val > 0 ? `+$${val}` : `-$${Math.abs(val)}`}！</div>
-            <button class="btn ${val > 0 ? "btn-mint" : "btn-pink"}" style="padding:14px 34px; font-size:28px;" onclick="cfFinishTurn({[${t.id}]:${val}}, '🎡 風險輪盤！${t.name} ${val > 0 ? `+$${val}` : `-$${Math.abs(val)}`}！')">✅ 確認結算</button>
-          `;
-        };
-        act.appendChild(b);
+        cfRenderRiskWheel(t);
       }
       else if (card.id === "c2_g1") {
         state.teams.filter(o => o.id !== t.id).forEach(o => {
@@ -3226,36 +3258,196 @@
       `;
     }
 
+    function cfRenderSlotMachine(t, prizes) {
+      const act = document.getElementById("cf-res-actions");
+      act.innerHTML = `
+        <div style="display:flex; flex-direction:column; align-items:center; gap:14px; width:100%;">
+          <div class="slot-box">
+            <div id="slot-r0" class="slot-reel">🎰</div>
+            <div id="slot-r1" class="slot-reel">?</div>
+            <div id="slot-r2" class="slot-reel">🎰</div>
+          </div>
+          <div id="slot-ctrl">
+            <button class="btn btn-gold" style="padding:14px 38px; font-size:30px;" onclick="cfSpinSlotMachine(${t.id}, ${JSON.stringify(prizes)})">🎰 拉下拉桿啟動拉霸機！</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function cfSpinSlotMachine(teamId, prizes) {
+      const t = getTeam(teamId);
+      if (!t) return;
+      clearCFMiniTimers();
+      document.getElementById("cf-res-desc").textContent = "";
+      document.getElementById("slot-ctrl").innerHTML = `<div style="font-size:28px; font-weight:900; color:#B45309;">🎰 拉霸轉動中……</div>`;
+
+      const winIdx = Math.floor(Math.random() * prizes.length);
+      const win = prizes[winIdx];
+      const totalSteps = 22;
+      let step = 0;
+
+      const tick = () => {
+        if (!state.cf.open) return;
+        const r0 = document.getElementById("slot-r0");
+        const r1 = document.getElementById("slot-r1");
+        const r2 = document.getElementById("slot-r2");
+        if (!r0 || !r1 || !r2) return;
+
+        const isLast = step >= totalSteps;
+        const v0 = isLast ? win : prizes[(step + 0) % prizes.length];
+        const v1 = isLast ? win : prizes[(step + 1) % prizes.length];
+        const v2 = isLast ? win : prizes[(step + 2) % prizes.length];
+
+        r0.textContent = `+$${v0}`;
+        r1.textContent = `+$${v1}`;
+        r2.textContent = `+$${v2}`;
+
+        if (!isLast) {
+          [r0, r1, r2].forEach(el => { el.classList.remove("win"); el.classList.add("rolling"); });
+          SoundEngine.spinTick();
+          step++;
+          const progress = step / totalSteps;
+          const delay = Math.round(55 + progress * progress * 240);
+          state.cf.spinTimer = setTimeout(tick, delay);
+        } else {
+          [r0, r1, r2].forEach(el => { el.classList.remove("rolling"); el.classList.add("win"); });
+          SoundEngine.fanfare();
+          document.getElementById("slot-ctrl").innerHTML = `
+            <div style="font-size:38px; font-weight:900; color:#047857; margin-bottom:8px;">🎉 拉霸抽出大獎：+$${win}！</div>
+            <button class="btn btn-mint" style="padding:14px 36px; font-size:28px;" onclick="cfFinishTurn({[${t.id}]:${win}}, '🎰 快樂拉霸機！${t.name} 獲得 +$${win}！')">✅ 確認入帳 +$${win}</button>
+          `;
+        }
+      };
+      tick();
+    }
+
+    function cfRenderRiskWheel(t) {
+      const act = document.getElementById("cf-res-actions");
+      act.innerHTML = `
+        <div class="wheel-stage">
+          <div class="wheel-wrap">
+            <div class="wheel-pointer"></div>
+            <svg id="risk-wheel-disc" class="wheel-disc" viewBox="0 0 260 260">
+              <circle cx="130" cy="130" r="126" fill="#0F172A" />
+              <!-- Slice 0: 12點到3點 (+$700) -->
+              <path d="M 130 130 L 130 8 A 122 122 0 0 1 252 130 Z" fill="#10B981" stroke="#FFFFFF" stroke-width="4" />
+              <!-- Slice 1: 3點到6點 (-$250) -->
+              <path d="M 130 130 L 252 130 A 122 122 0 0 1 130 252 Z" fill="#F43F5E" stroke="#FFFFFF" stroke-width="4" />
+              <!-- Slice 2: 6點到9點 (+$250) -->
+              <path d="M 130 130 L 130 252 A 122 122 0 0 1 8 130 Z" fill="#38BDF8" stroke="#FFFFFF" stroke-width="4" />
+              <!-- Slice 3: 9點到12點 (-$350) -->
+              <path d="M 130 130 L 8 130 A 122 122 0 0 1 130 8 Z" fill="#8B5CF6" stroke="#FFFFFF" stroke-width="4" />
+              <!-- 區塊金額文字 -->
+              <text x="184" y="86" text-anchor="middle" fill="#FFFFFF" font-size="28" font-weight="900" font-family="Times New Roman, Times, serif">+$700</text>
+              <text x="184" y="190" text-anchor="middle" fill="#FFFFFF" font-size="28" font-weight="900" font-family="Times New Roman, Times, serif">-$250</text>
+              <text x="76" y="190" text-anchor="middle" fill="#FFFFFF" font-size="28" font-weight="900" font-family="Times New Roman, Times, serif">+$250</text>
+              <text x="76" y="86" text-anchor="middle" fill="#FFFFFF" font-size="28" font-weight="900" font-family="Times New Roman, Times, serif">-$350</text>
+              <!-- 中心圓軸 -->
+              <circle cx="130" cy="130" r="24" fill="#FEF08A" stroke="#B45309" stroke-width="5" />
+              <circle cx="130" cy="130" r="8" fill="#B45309" />
+            </svg>
+          </div>
+          <div id="wheel-ctrl" style="display:flex; flex-direction:column; align-items:center; gap:14px; min-width:340px;">
+            <button class="btn btn-purple" style="padding:16px 38px; font-size:32px;" onclick="cfSpinRiskWheel(${t.id})">🎡 按下轉動風險輪盤！</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function cfSpinRiskWheel(teamId) {
+      const t = getTeam(teamId);
+      if (!t) return;
+      clearCFMiniTimers();
+      document.getElementById("cf-res-desc").textContent = "";
+      const slices = [700, -250, 250, -350];
+      const pickIdx = Math.floor(Math.random() * slices.length);
+      const val = slices[pickIdx];
+
+      const disc = document.getElementById("risk-wheel-disc");
+      const ctrl = document.getElementById("wheel-ctrl");
+      if (!disc || !ctrl) return;
+
+      ctrl.innerHTML = `<div style="font-size:30px; font-weight:900; color:#7C3AED;">🎡 輪盤高速旋轉中……</div>`;
+
+      const sliceCenter = pickIdx * 90 + 45;
+      const jitter = Math.floor(Math.random() * 44) - 22;
+      const targetAngle = 360 * 6 + (360 - sliceCenter) + jitter;
+
+      disc.style.transition = "transform 3.4s cubic-bezier(0.12, 0.85, 0.2, 1)";
+      requestAnimationFrame(() => {
+        disc.style.transform = `rotate(${targetAngle}deg)`;
+      });
+
+      // 配合減速播放滴答聲
+      const tickTimes = [100, 210, 330, 460, 610, 780, 970, 1180, 1420, 1700, 2020, 2380, 2780, 3150];
+      tickTimes.forEach(ms => {
+        setTimeout(() => { if (state.cf.open && document.getElementById("risk-wheel-disc")) SoundEngine.spinTick(); }, ms);
+      });
+
+      state.cf.spinTimer = setTimeout(() => {
+        if (!state.cf.open || !document.getElementById("wheel-ctrl")) return;
+        if (val > 0) SoundEngine.fanfare(); else SoundEngine.pipeFail();
+        document.getElementById("wheel-ctrl").innerHTML = `
+          <div style="font-size:44px; font-weight:900; color:${val > 0 ? "#047857" : "#BE123C"};">🎡 停在：${val > 0 ? `+$${val}` : `-$${Math.abs(val)}`}！</div>
+          <button class="btn ${val > 0 ? "btn-mint" : "btn-pink"}" style="padding:14px 34px; font-size:28px;" onclick="cfFinishTurn({[${t.id}]:${val}}, '🎡 風險輪盤！${t.name} ${val > 0 ? `+$${val}` : `-$${Math.abs(val)}`}！')">✅ 確認結算</button>
+        `;
+      }, 3450);
+    }
+
     function cfRenderGrabPen() {
       state.cf.grabPen = {};
       state.teams.forEach(t => { state.cf.grabPen[t.id] = true; });
-      document.getElementById("cf-res-desc").textContent = "5 組各派 1 人圍桌、放 4 支筆！按下隨機喊「搶！」，再點掉沒搶到筆的組別即可結算！";
-      cfUpdateGrabPenUI("準備就緒，點擊右側按鈕開始！");
+      document.getElementById("cf-res-desc").textContent = "5 組各派 1 人圍桌、放 4 支筆！\n播放音樂時準備，音樂一停立刻開抓，點掉沒搶到筆的組別即可結算！";
+      cfUpdateGrabPenUI("準備就緒，點擊右側按鈕播放音樂！", false);
     }
 
     function cfTriggerGrabShout() {
-      SoundEngine.jump();
-      cfUpdateGrabPenUI("🤫 預備……屏息等待……");
-      const delay = 1400 + Math.floor(Math.random() * 2600);
-      setTimeout(() => {
-        if (!state.cf.open) return;
-        SoundEngine.fanfare();
-        cfUpdateGrabPenUI("🔥 搶！！！快抓筆！！！");
+      clearCFMiniTimers();
+      SoundEngine.setDuck(0.0);
+      cfUpdateGrabPenUI("🎵 音樂播放中…準備好，音樂停就搶！", true);
+
+      const melody = [
+        523.25, 659.25, 783.99, 1046.5, 783.99, 659.25,
+        587.33, 698.46, 880.00, 1174.66, 880.00, 698.46,
+        523.25, 783.99, 659.25, 1046.5, 987.77, 783.99
+      ];
+      let mStep = 0;
+      SoundEngine.playNote(melody[0], 0.13, "square", 0.12);
+      mStep++;
+      state.cf.grabMusicTimer = setInterval(() => {
+        if (!state.cf.open) return clearCFMiniTimers();
+        SoundEngine.playNote(melody[mStep % melody.length], 0.13, "square", 0.12);
+        mStep++;
+      }, 150);
+
+      const delay = 3400 + Math.floor(Math.random() * 3800);
+      state.cf.grabStopTimeout = setTimeout(() => {
+        cfStopGrabMusic();
       }, delay);
+    }
+
+    function cfStopGrabMusic() {
+      if (state.cf.grabMusicTimer) { clearInterval(state.cf.grabMusicTimer); state.cf.grabMusicTimer = null; }
+      if (state.cf.grabStopTimeout) { clearTimeout(state.cf.grabStopTimeout); state.cf.grabStopTimeout = null; }
+      if (!state.cf.open) return;
+      cfUpdateGrabPenUI("🔥 音樂停！快搶筆！！！", false);
     }
 
     function cfToggleGrabTeam(tid) {
       state.cf.grabPen[tid] = !state.cf.grabPen[tid];
       SoundEngine.jump();
-      cfUpdateGrabPenUI("👇 點一下切換【✅ 搶到 +$400 / ❌ 沒搶到 $0】");
+      cfUpdateGrabPenUI("👇 點一下切換【✅ 搶到 +$400 / ❌ 沒搶到 $0】", false);
     }
 
-    function cfUpdateGrabPenUI(banner) {
+    function cfUpdateGrabPenUI(banner, playing = false) {
       const act = document.getElementById("cf-res-actions");
       act.innerHTML = `
         <div style="display:flex; align-items:center; justify-content:center; gap:14px; width:100%;">
-          <div style="padding:10px 24px; border-radius:16px; background:#FFF1F2; border:3px solid #FB7185; font-size:30px; font-weight:900; color:#BE123C;">${banner}</div>
-          <button class="btn btn-pink" style="padding:12px 24px; font-size:25px;" onclick="cfTriggerGrabShout()">🔊 隨機倒數喊「搶！」</button>
+          <div style="padding:10px 24px; border-radius:16px; background:${playing ? "#EFF6FF" : "#FFF1F2"}; border:3px solid ${playing ? "#38BDF8" : "#FB7185"}; font-size:30px; font-weight:900; color:${playing ? "#0369A1" : "#BE123C"};">${banner}</div>
+          ${playing
+            ? `<button class="btn btn-pink" style="padding:12px 24px; font-size:25px;" onclick="cfStopGrabMusic()">⏹️ 手動停音樂！</button>`
+            : `<button class="btn btn-pink" style="padding:12px 24px; font-size:25px;" onclick="cfTriggerGrabShout()">🎵 播放音樂（停了就搶！）</button>`
+          }
         </div>
         <div style="display:grid; grid-template-columns:repeat(5,1fr); gap:10px; width:100%;">
           ${state.teams.map(t => {
@@ -3363,6 +3555,7 @@
       const g = state.cf.blind30;
       if (!g || g.running) return;
       SoundEngine.jump();
+      SoundEngine.setDuck(0.0);
       document.getElementById("cf-res-desc").textContent = "";
       g.running = true;
       g.revealed = false;
