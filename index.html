@@ -757,7 +757,7 @@
           <div id="r1-lobby" class="view-pane">
             <div class="lobby-head">
               <div style="font-size:36px; font-weight:900;">🔨 第一賽制：考古題難度拍賣會（已完成 <span id="r1-done-count" style="color:#0284C7;">0</span> / 12 題）</div>
-              <div style="font-size:22px; font-weight:900; color:#64748B;">每完成 3 題可開啟「🃏 機會命運」翻盤！</div>
+              <div style="font-size:22px; font-weight:900; color:#64748B;">不分賽制，每累計完成 3 題自動開啟「🃏 機會命運」翻盤！</div>
             </div>
             <div id="r1-tier-grid" class="tier-grid"></div>
           </div>
@@ -1878,7 +1878,7 @@
       teams: DEFAULT_TEAMS.map(t => ({ ...t, money: 1000, doubleNext: false, loan: 0 })),
       r1: { doneIds: [], currentQ: null, choices: {}, revealed: false },
       r2: { doneIds: [], currentQ: null, questionShown: false, choices: {}, bets: {}, revealed: false },
-      bonus: { idx: 0, showAns: false },
+      bonus: { idx: 0, showAns: false, doneIds: [] },
       timer: { mode: null, left: 30, running: false, handle: null },
       gameClock: { elapsedSec: 0, running: false, handle: null },
       pendingSettle: null,
@@ -1920,6 +1920,7 @@
           teams: state.teams.map(t => ({ id: t.id, money: t.money, doubleNext: t.doubleNext, loan: t.loan })),
           r1Done: state.r1.doneIds,
           r2Done: state.r2.doneIds,
+          bonusDone: state.bonus.doneIds,
           bonusIdx: state.bonus.idx,
           elapsedSec: state.gameClock.elapsedSec
         };
@@ -1946,6 +1947,7 @@
         });
         state.r1.doneIds = Array.isArray(d.r1Done) ? d.r1Done : [];
         state.r2.doneIds = Array.isArray(d.r2Done) ? d.r2Done : [];
+        state.bonus.doneIds = Array.isArray(d.bonusDone) ? d.bonusDone : [];
         const rawBonusIdx = Number(d.bonusIdx) || 0;
         state.bonus.idx = ((rawBonusIdx % BONUS_QUESTIONS.length) + BONUS_QUESTIONS.length) % BONUS_QUESTIONS.length;
         return (state.r1.doneIds.length > 0 || state.r2.doneIds.length > 0);
@@ -2187,7 +2189,7 @@
       state.teams.forEach(t => { t.money = state.startMoney; t.doubleNext = false; t.loan = 0; });
       state.r1 = { doneIds: [], currentQ: null, choices: {}, revealed: false };
       state.r2 = { doneIds: [], currentQ: null, questionShown: false, choices: {}, bets: {}, revealed: false };
-      state.bonus = { idx: 0, showAns: false };
+      state.bonus = { idx: 0, showAns: false, doneIds: [] };
       renderHome();
       renderScoreboard();
       showToast("🔄 已重置所有分數與進度！");
@@ -2457,10 +2459,7 @@
       openExplainModal(q, () => {
         usedDouble.forEach(id => { getTeam(id).doubleNext = false; });
         applyDeltas(deltas, true);
-        if (state.r1.doneIds.length > 0 && state.r1.doneIds.length % 3 === 0) {
-          showToast(`🃏 第一賽制已完成 ${state.r1.doneIds.length} 題！自動開啟「機會命運」！`);
-          setTimeout(() => openCF(), 900);
-        }
+        checkAutoCF();
       });
     }
 
@@ -2723,10 +2722,7 @@
       openExplainModal(q, () => {
         usedDouble.forEach(id => { getTeam(id).doubleNext = false; });
         applyDeltas(deltas, true);
-        if (state.r2.doneIds.length > 0 && state.r2.doneIds.length % 3 === 0) {
-          showToast(`🃏 第二賽制已完成 ${state.r2.doneIds.length} 題！自動開啟「機會命運」！`);
-          setTimeout(() => openCF(), 900);
-        }
+        checkAutoCF();
       });
     }
 
@@ -2823,8 +2819,21 @@
           </div>
         `;
       }).join("");
+      const isNewDone = !state.bonus.doneIds.includes(q.id);
+      if (isNewDone) {
+        state.bonus.doneIds.push(q.id);
+        saveState();
+      }
       document.getElementById("bonus-reveal-btn").textContent = "🔍 再次查看詳解";
-      openExplainModal(q, null);
+      openExplainModal(q, isNewDone ? () => { checkAutoCF(); } : null);
+    }
+
+    function checkAutoCF() {
+      const total = state.r1.doneIds.length + state.r2.doneIds.length + state.bonus.doneIds.length;
+      if (total > 0 && total % 3 === 0) {
+        showToast(`🃏 累計已完成 ${total} 題！自動開啟「機會命運」！`);
+        setTimeout(() => openCF(), 900);
+      }
     }
 
     function stopPodiumEffects() {
